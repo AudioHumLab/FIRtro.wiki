@@ -48,59 +48,59 @@ __NOTOC__
 
 - Control de cambios3
 
-1 - S.O. Linux4
+1 - S.O. Linux
 
-:1.1 - Instalación nueva4
+:1.1 - Instalación nueva
 
-:1.2 - Usuarios Linux4
+:1.2 - Usuarios Linux
 
-2 - Actualizar el sistema de paquetes5
+2 - Actualizar el sistema de paquetes
 
-3 - Paquetes de software de utilidad general5
+3 - Paquetes de software de utilidad general
 
-4 - Paquetes de software necesarios para FIRtro5
+4 - Paquetes de software necesarios para FIRtro
 
-:4.1 - OpenSSH5
+:4.1 - OpenSSH
 
-:4.2 - Python 2.75
+:4.2 - Python 2.7
 
-:4.3 - Jack5
+:4.3 - Jack
 
-:4.4 - Brutefir6
+:4.4 - Brutefir
 
-:4.5 - Ecasound7
+:4.5 - Ecasound
 
-:4.6 - Para máquinas con eXcritorio (Pulseaudio)7
+:4.6 - Para máquinas con eXcritorio (Pulseaudio)
 
-:4.7 - Otro software7
+:4.7 - Otro software
 
-:4.8 - Página web de control remoto8
+:4.8 - Página web de control remoto
 
-:4.9 - Servidor de música MPD (Music Player Daemon)8
+:4.9 - Servidor de música MPD (Music Player Daemon)
 
-:4.10 - El reproductor multimedia Mplayer10
+:4.10 - El reproductor multimedia Mplayer
 
-:4.11 - Mopidy10
+:4.11 - Mopidy
 
-:4.12 - Cliente Spotify de escritorio10
+:4.12 - Cliente Spotify de escritorio
 
-:4.13 - Carpetas de red SMB (samba)11
+:4.13 - Carpetas de red SMB (samba)
 
-5 - Software FIRtro11
+5 - Software FIRtro
 
-:5.1 - Descarga del ZIP desde GitHub11
+:5.1 - Descarga del ZIP desde GitHub
 
-:5.2 - Usuarios avanzados: clon GitHub11
+:5.2 - Usuarios avanzados: clon GitHub
 
-:5.3 - Estructura del software FIRtro12
+:5.3 - Estructura del software FIRtro
 
-:5.4 - Permisos de ejecución12
+:5.4 - Permisos de ejecución
 
-:5.5 - Configuración inicial12
+:5.5 - Configuración inicial
 
-6 - Arranque de FIRtro12
+6 - Arranque de FIRtro
 
-7 - Anexo. Servicio para el arranque (daemon) /etc/init.d/firtro12
+7 - Anexo. Servicio para el arranque (daemon) /etc/init.d/firtro
 
 = Control de cambios =
 
@@ -818,6 +818,11 @@ esac
 
 
 exit 0
+
+
+
+
+
 
 
 
