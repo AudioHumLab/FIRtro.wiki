@@ -400,27 +400,39 @@ Es de interés para conectar con el servico Spotify de internet, Mopidy es manej
 ## 4.12 Cliente Spotify de escritorio
 
 Ver la información en:
+
     https://www.spotify.com/es/download/other/
     https://www.spotify.com/es/download/linux/
 
 Que se reduce a:
+
 1. Add the Spotify repository signing key to be able to verify downloaded packages
+
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys BBEBDCB318AD50EC6865090613B00F1FD2C19886
+
 2. Add the Spotify repository
+
     echo deb http://repository.spotify.com stable non-free | sudo tee /etc/apt/sources.list.d/spotify.list
+
 3. Update list of available packages
+
     sudo apt-get update
+
 4. Install Spotify
+
    sudo apt-get install spotify-client
 
 
 ## 4.13 Carpetas de red SMB (samba)
 
    sudo apt-get install cifs-utils
+
    sudo nano /etc/fstab
+
         //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
 
 Las credenciales las guardamos en /root
+
     sudo su
     cd
     echo username=mywindowsusername > .smbpasswd   (the NAS user)
