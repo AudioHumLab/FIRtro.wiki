@@ -18,21 +18,21 @@ Un ejemplo:
     firtro@firtro:~$ tree lspk/mialtavoz/
     lspk/mialtavoz/
     ├── 44100
-    │   ├── **brutefir_config**
-    │   ├── **drc-1**
+    │   ├── [brutefir_config]
+    │   ├── drc-1
     │   │   ├── L escucha_3m.ini
     │   │   ├── L escucha_3m.pcm
     │   │   ├── R escucha_3m.ini
     │   │   └── R escucha_3m.pcm
-    │   ├── _drc-1-L.pcm (softlink --->  drc-1/L escucha_3m.pcm )_
-    │   ├── _drc-1-R.pcm (softlink --->  drc-1/R escucha_3m.pcm )_
-    │   ├── **drc-2**
+    │   ├── drc-1-L.pcm (softlink --->  drc-1/L escucha_3m.pcm )
+    │   ├── drc-1-R.pcm (softlink --->  drc-1/R escucha_3m.pcm )
+    │   ├── drc-2
     │   │   ├── L escucha_2m.ini
     │   │   ├── L escucha_2m.pcm
     │   │   ├── R escucha_2m.ini
     │   │   └── R escucha_2m.pcm
-    │   ├── _drc-2-L.pcm (softlink --->  drc-2/L escucha_2m.pcm )_
-    │   ├── _drc-2-R.pcm (softlink --->  drc-2/R escucha_2m.pcm )_
+    │   ├── drc-2-L.pcm (softlink --->  drc-2/L escucha_2m.pcm )
+    │   ├── drc-2-R.pcm (softlink --->  drc-2/R escucha_2m.pcm )
     … 
     … … 
     │   ├── filters.ini
@@ -50,8 +50,8 @@ Un ejemplo:
     ├── left_peq.png
     ├── right_peq.png
     ├── peqdump.txt
-    ├── **presets.ini**
-    └── **speaker**
+    ├── [presets.ini]
+    └── [speaker]
 
 A continuación comentamos `resaltados` los archivos que debemos incorporar en la carpeta y subcarpetas.
 
