@@ -44,16 +44,16 @@ El nombre FIRtro es elegido conjuntamente por RR y mentero, foreros de www.che.e
 
 ## Documento histórico fundacional:
 
-_Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución._
+Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución.
 
-_Programable desde un portátil externo, por conexión USB. _
+Programable desde un portátil externo, por conexión USB. 
 
-_- Hard: Caja negra_
+- Hard: Caja negra
 
-    _- Tarjeta base Pentium (?) y sin ventilador_
-    _- Fuente de alimentación_
-    _- Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
-    _- Lector CD/DVD_
+    - Tarjeta base Pentium (?) y sin ventilador
+    - Fuente de alimentación
+    - Tarjeta de sonido en condiciones (tal vez con su propia fuente)
+    - Lector CD/DVD
 
 - Soft:
 
