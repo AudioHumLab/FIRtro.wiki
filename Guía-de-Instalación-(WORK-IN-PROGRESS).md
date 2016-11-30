@@ -156,9 +156,9 @@ Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (
 
 Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
 
-\#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
+> \#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
 
-\#y modulo "eq" para el EQ del preamplificador de FIRtro
+> \#y modulo "eq" para el EQ del preamplificador de FIRtro
 
 > logic:
 
