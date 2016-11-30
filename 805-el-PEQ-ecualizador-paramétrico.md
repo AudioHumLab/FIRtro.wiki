@@ -86,5 +86,5 @@ Podemos visualizar las curvas aplicadas en curso con el comando especial PEQplot
 
     peq_control.py PEQplot
 
-IMAGENES
+![PEQ](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/peq.png)
 
