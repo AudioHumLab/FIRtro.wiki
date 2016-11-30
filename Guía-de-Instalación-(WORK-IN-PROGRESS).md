@@ -401,8 +401,9 @@ Es de interés para conectar con el servico Spotify de internet, Mopidy es manej
 
 Ver la información en:
 
-    https://www.spotify.com/es/download/other/
-    https://www.spotify.com/es/download/linux/
+https://www.spotify.com/es/download/other/
+
+https://www.spotify.com/es/download/linux/
 
 Que se reduce a:
 
@@ -435,7 +436,7 @@ Las credenciales las guardamos en /root
 
     sudo su
     cd
-    echo username=mywindowsusername > .smbpasswd   (the NAS user)
+    echo username=mywindowsusername > .smbpasswd   # (the NAS user here)
     echo password=mywindowspassword >> .smbpasswd
     chmod 600 .smbpasswd
     exit
