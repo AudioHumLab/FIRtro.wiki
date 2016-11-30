@@ -31,7 +31,7 @@ Una vez comprobado que funciona, lo añadimos al boot:
 
     sudo update-rc.d firtro defaults 
 
-## Máquina  con escritorio
+# Máquina  con escritorio
 
 Para autoarrancar FIRtro al inicio de la sesión de escritorio, consultar la documentación del gestor de escritorio de la máquina.
 
