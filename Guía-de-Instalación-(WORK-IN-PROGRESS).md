@@ -343,9 +343,7 @@ Si optamos por alguna de las soluciones mencionadas que en definitiva introducen
 
     follow_outside_symlinks "yes"
 
-Preparamos un directorio para uso interno del 
-
-    # servidor MPD que será iniciado por el usuario firtro:
+Preparamos un directorio para uso interno del servidor MPD que será iniciado por el usuario firtro:
     mkdir -p /home/firtro/.mpd
 
 Preparamos el directorio de playlists de MPD:
@@ -357,9 +355,11 @@ Configuración habitual:
 Configuración alternativa para usuarios avanzados: 
 
 También podemos compartir las playlists entre varios servidores MPD que pudiéramos tener en otros PCs (al margen de FIRtro), enlazando a un directorio de "playlists" alojado en nuestro disco de red de música. Para esto usaremos otro enlace:
+
     ln -s /home/firtro/.mpd/playlists  /mnt/nas_music/mpd_playlists
 
 Si queremos que MPD actualize la biblioteca musical ahora:
+
     # arrancamos el servidor (advertirá que la salida de JACK no está disponile)
     mpd
     # actualizamos la BD
@@ -368,6 +368,7 @@ Si queremos que MPD actualize la biblioteca musical ahora:
 NOTA posible error confuso:
 
 Se ha detectado que al iniciar MPD pudiera aparecer un error como:
+
     bind to '0.0.0.0:6600' failed: Address already in use
 
 Sin embargo, el problema puede ser debido a que el directorio decarado en playlist_directory en .mpdconf no está disponible. Una vez corregido este problema, desaparece el mensaje de error mencionado. Entendemos que es un bug de MPD.
@@ -376,6 +377,7 @@ NOTA para otros usuarios en un sistema de escritorio:
 
 Es posible que un usuario existente distinto de firtro pueda ejecutar FIRtro en su sesión, y también MPD.
 Para ello el usuario debe disponer en su “home” de una copia del archivo .mpdconf de firtro, modificada apuntando a su propio directorio:
+
     cp /home/firtro/.mpdconf /home/MiUsuario/.mpdconf
     # modificamos el archivo reapuntando a nuestro 'home'
     sed -i -e 's/\/firtro/\/MyUsuario/g' /home/MiUsuario/.mpdconf
