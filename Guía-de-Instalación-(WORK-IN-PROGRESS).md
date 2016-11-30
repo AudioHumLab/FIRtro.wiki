@@ -1,20 +1,24 @@
 # 1 S.O. Linux
 Se recomienda la distro estable de Debian, u otra derivada de esta. Para una Raspberry Pi usaremos Raspbian.
 FIRtro es un sistema en principio “black box”, una caja dedicada al filtrado de altavoces y servidor de música controlable por la LAN del usuario..
+
 FIRtro no requiere escritorio X windows (servidor gráfico), pero si se desea tenerlo incluso una RPI moderna lo soporta sin penalizar el consumo de recursos.
+
 En todo caso es posible dejar una máquina “headless” (sin escritorio gráfico) y usar algunas aplicaciones gráficas, como por ejemplo qjackctl y python-matplotlib sin necesidad de equipar la máquina FIRtro con un servidor gráfico de escritorio (GDM en la jerga). En este caso las aplicaciones gráficas podrán “proyectarse” en una máquina remota que se conecte a FIRtro, ver OpenSSH más abajo.
+
 ## 1.1 Instalación nueva
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
+
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
-sudo adduser firtro
-sudo usermod -a -G cdrom,audio,video,plugdev firtro
-sudo visudo
-	firtro ALL=(ALL) ALL		-> Pide password
-	firtro ALL=(ALL) NOPASSWD:ALL	-> No pide password
-sudo nano /etc/hosts
-        127.0.0.1	firtro
-sudo nano /etc/hostname
-        firtro
+`sudo adduser firtro`
+`sudo usermod -a -G cdrom,audio,video,plugdev firtro`
+`sudo visudo`
+	`firtro ALL=(ALL) ALL		-> Pide password`
+	`firtro ALL=(ALL) NOPASSWD:ALL	-> No pide password`
+`sudo nano /etc/hosts`
+        `127.0.0.1	firtro`
+`sudo nano /etc/hostname`
+        `firtro`
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc
@@ -51,20 +55,28 @@ sudo apt-get update
 
 # 4 Paquetes de software necesarios para FIRtro
 ## 4.1 OpenSSH
-sudo apt-get install openssh-server # habitualmente ya incluido
+sudo apt-get install openssh-server # habitualmente ya incluido.
+
 Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil:
 ssh -X myUser@FIRtroIPaddress
+
 NOTA:
 Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
+
 Desde un portátil Linux basta conectarse a FIRtro con ssh -X firtro@IP_FIRtro
 
 Desde un Mac OS X, previamente deberemos instalar XQuartz.
+
 En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
+
 ## 4.2 Python 2.7
 Viene de fábrica
+
 ## 4.3 Jack
 Jack es el core de conectividad de flujos de audio en FIRtro.
-sudo apt-get install jackd2
+
+`sudo apt-get install jackd2`
+
 (i) Al instalar JACK nos preguntará si debe activarse el “real time”, responderemos afirmativamente.
 Para poder usar JACK con privilegios “real time audio” añadimos al usuario firtro (o el que usemos) al grupo audio:
 sudo adduser firtro audio
