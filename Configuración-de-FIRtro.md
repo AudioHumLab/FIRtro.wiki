@@ -34,7 +34,7 @@ Un ejemplo:
     │   ├── drc-2-L.pcm (softlink --->  drc-2/L escucha_2m.pcm )
     │   ├── drc-2-R.pcm (softlink --->  drc-2/R escucha_2m.pcm )
     … 
-    … … 
+    …
     │   ├── filters.ini
     │   ├── lp-hi.ini
     │   ├── lp-hi.pcm
@@ -53,14 +53,14 @@ Un ejemplo:
     ├── [presets.ini]
     └── [speaker]
 
-A continuación comentamos `resaltados` los archivos que debemos incorporar en la carpeta y subcarpetas.
+A continuación comentamos **`resaltados`** los archivos que debemos incorporar en la carpeta y subcarpetas.
 
 ### Contenido de la subcarpeta de Fs 44100:
 
-- La colección de archivos **xxxx.pcm** de `filtrado de cruce de vías` (o 'full range' para un sistema pasivo) para esta Fs=44100.
-- El archivo `brutefir_config`: es complejo y podemos generarlo con la herramienta descrita más adelante.
+- La colección de archivos **`xxxx.pcm`** de `filtrado de cruce de vías` (o 'full range' para un sistema pasivo) para esta Fs=44100.
+- El archivo **`brutefir_config`**: es complejo y podemos generarlo con la herramienta descrita más adelante.
 - El archivo filters.ini es de uso interno, contiene la lista ordenada de todos los .pcm, es generado automáticamente por la herramienta referida. Sirve para referencia a la hora de confeccionar presets.ini. Muestra la ganancia de cada .pcm para comodidad.
-- Archivos `xxx.pcm` de `drc`. Con el fin de ordenar los archivos y de posibilitar un nombrado intuitivo, los .pcm de drc se han separado en subcarpetas. Una herramienta interna genera un **symlink** para compatibilidad con el mecanismo original de selección de filtros drc (comando drc N, ver la Guia del servidor y comandos.pdf). Ese mecanismo está cubierto actualmente con el mecanismo de selección de presets de usuario que se explica en secciones anteriores.
+- Archivos **`xxx.pcm`** de `drc`. Con el fin de ordenar los archivos y de posibilitar un nombrado intuitivo, los .pcm de drc se han separado en subcarpetas. Una herramienta interna genera un **symlink** para compatibilidad con el mecanismo original de selección de filtros drc (comando drc N, ver la Guia del servidor y comandos.pdf). Ese mecanismo está cubierto actualmente con el mecanismo de selección de presets de usuario que se explica en secciones anteriores.
 
 El nombre de los archivos .pcm de las carpetas de drc deben empezar por L o R para identificar el canal.
 
@@ -72,11 +72,11 @@ Disponemos de la herramienta rew2ini.py para “traducir” estos archivos .txt 
 
 ### Contenido de la carpeta del altavoz:
 
-`presets.ini` es el archivo de presets de ususario (debemos confeccionarlo siguiendo el ejemplo del anexo).
+**`presets.ini`** es el archivo de presets de ususario (debemos confeccionarlo siguiendo el ejemplo del anexo).
 
-`xxx.peq` son archivos de ajustes de PEQ (EQ paramétrico) que estarán referidos en presets.ini. El nombre de estos archivos es facultativo, y podemos preparar tantos como queramos.
+**`xxx.peq`** son archivos de ajustes de PEQ (EQ paramétrico) que estarán referidos en presets.ini. El nombre de estos archivos es facultativo, y podemos preparar tantos como queramos.
 
-`speaker` este archivo contiene el calibrado de ganacia del altavoz para alcanzar el SPL de referencia en sala. También detalla los niveles de las curvas target de sala (room curves) que queremos aplicarle.
+**`speaker`** este archivo contiene el calibrado de ganacia del altavoz para alcanzar el SPL de referencia en sala. También detalla los niveles de las curvas target de sala (room curves) que queremos aplicarle.
 
 Aquí se encontrarán otros archivos como son las gráficas de los filtros (.png), o los volcados del ecualizador paramétrico (peqdump.txt).
 
