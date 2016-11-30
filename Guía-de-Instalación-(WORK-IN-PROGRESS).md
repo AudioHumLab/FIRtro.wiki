@@ -174,73 +174,114 @@ Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
 
 ## 4.5 Ecasound
 Ecasound proporciona la facilidad de EQ paramétrico en FIRtro.
-sudo apt-get install ecasound ecatools python-ecasound
+
+`sudo apt-get install ecasound ecatools python-ecasound`
+
 (i) En entornos Desktop p.ej. Gnome, el script initfirtro.py se ejecutará en un "non-login shell", tal que al intentar lanzar ecasound se produce un error:  "TERM environment variable not set.", y ecasound no arranca. El error es capturable si redirigimos a un archivo los errores stderr de Ecasound. Se soluciona incluyendo lo siguiente en ~/.bashrc (.bashrc se toma en cuenta en un non login shell).
-echo 'export TERM=xterm-256color' >> /home/firtro/.bashrc
+
+`echo 'export TERM=xterm-256color' >> /home/firtro/.bashrc`
+
 Software accesorio para los scripts relacionados con Ecasound:
-sudo apt-get install python-scipy python-matplotlib ladspa-sdk 
+
+`sudo apt-get install python-scipy python-matplotlib ladspa-sdk `
+
 Plugins de filtros paramétricos de Fons Adriaensen:
-sudo apt-get install fil-plugins
+
+`sudo apt-get install fil-plugins`
+
 ## 4.6 Para máquinas con eXcritorio (Pulseaudio)
+
 Pulseaudio es el estándar de gestión del audio en escritorios Linux.
+
 El script de inicio de FIRtro se ocupa de que Pulseaudio se inhiba en el uso de nuestra tarjeta de audio que será tomada por Jack.
+
 Lo siguiente nos servirá para que el audio que se manda a Pulseadio, p.ej. un video de YouTube, llegue a JACK que es el core de FIRtro:
-sudo apt-get install pulseaudio-module-jack
+
+`sudo apt-get install pulseaudio-module-jack`
+
 ## 4.7 Otro software
+
 Sox es la navaja suiza del audio:
-sudo apt-get install sox libsox-dev libsoxr-dev libsoxr-lsr0
+
+`sudo apt-get install sox libsox-dev libsoxr-dev libsoxr-lsr0`
+
 Complemento para lectura resaltada de códigos de programa (como Python):
-sudo apt-get install source-highlight
+
+`sudo apt-get install source-highlight`
+
 Complemento para los programas que usan Jack:
-sudo apt-get install libjack-jackd2-dev (o libjack-dev si usamos JACK1) 
+
+`sudo apt-get install libjack-jackd2-dev # (o libjack-dev si usamos JACK1) `
+
 Complementos de Python, y el compilador gcc de apoyo:
-sudo apt-get install python-numpy python-dev gcc
+
+`sudo apt-get install python-numpy python-dev gcc`
+
 Y la librería Python para interactuar con Jack:
+
 Opc.1)  
-sudo apt-get install python-pip   # pip es el gestor de paketes de python
+
+`sudo apt-get install python-pip   # pip es el gestor de paketes de python`
+
 sudo pip install py-jack
+
 Opc.2) 
-wget http://sourceforge.net/projects/py-jack/files/py-jack/0.5.2/pyjack-0.5.2.tar.gz
+
+`wget http://sourceforge.net/projects/py-jack/files/py-jack/0.5.2/pyjack-0.5.2.tar.gz`
+
 Descomprimir y ver el README para su instalación (sudo)
+
 ## 4.8 Página web de control remoto 
+
 Instalar el servidor web apache2:
-sudo apt-get install apache2 
+
+`sudo apt-get install apache2 `
+
 Instalar el módulo php para apache:
-sudo apt-get install libapache2-mod-php
+
+`sudo apt-get install libapache2-mod-php`
+
 Si lo anterior no funcioa, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
-aptitude search libapache2-mod-php
-p   libapache2-mod-php        - server-side, HTML-embedded …
-p   libapache2-mod-php:i386   -                                                          
-p   libapache2-mod-php7.0     - server-side, HTML-embedded … <<<<----ESTA
-p   libapache2-mod-php7.0:i386
+
+> aptitude search libapache2-mod-php
+> p   libapache2-mod-php        - server-side, HTML-embedded …
+> p   libapache2-mod-php:i386   -                                                          
+> p   libapache2-mod-php7.0     - server-side, HTML-embedded … <<<<----ESTA
+> p   libapache2-mod-php7.0:i386
 
 Preparar el archivo que cargará el sitio web:
-sudo nano /etc/apache2/sites-available/FIRtro.conf
-DocumentRoot /home/firtro/www
-<Directory />
-    Options FollowSymLinks
-    AllowOverride None
-</Directory>
-<Directory /home/firtro/www/>
-    # Apache ver < 2.4
-    #Options Indexes FollowSymLinks MultiViews All
-    # Apache ver >=2.4
-    Options All Indexes FollowSymLinks MultiViews
-    # Apache version < 2.4
-    #AllowOverride None
-    # Apache version < 2.4
-    #Order allow,deny
-    # Apache version >=2.4
-    Require all granted
-    allow from all
-</Directory>
+
+`sudo nano /etc/apache2/sites-available/FIRtro.conf`
+
+> DocumentRoot /home/firtro/www
+> <Directory />
+>     Options FollowSymLinks
+>     AllowOverride None
+> </Directory>
+> <Directory /home/firtro/www/>
+>     # Apache ver < 2.4
+>     #Options Indexes FollowSymLinks MultiViews All
+>     # Apache ver >=2.4
+>     Options All Indexes FollowSymLinks MultiViews
+>     # Apache version < 2.4
+>     #AllowOverride None
+>     # Apache version < 2.4
+>     #Order allow,deny
+>     # Apache version >=2.4
+>     Require all granted
+>     allow from all
+> </Directory>
 
 Activar el sitio web:
-sudo a2ensite FIRtro.conf
-sudo a2dissite 000-default.conf
-sudo service apache2 reload
+
+`sudo a2ensite FIRtro.conf`
+
+`sudo a2dissite 000-default.conf`
+
+`sudo service apache2 reload`
 
 ## 4.9 Servidor de música MPD (Music Player Daemon)
+
 En FIRtro, el servicio MPD se configura para ser ejecutado “per user”.
 Algunas distribuciones Linux instalarán el servicio (demonio) MPD en modo “wide system”, es decir al arranque de la máquina y a cargo de un usuario llamado mpd. FIRtro se ha diseñado para que el servicio MPD corra a cargo del usuario firtro.
 Instalamos MPD y desactivamos el servicio “sistem wide” que viene de fábrica:
