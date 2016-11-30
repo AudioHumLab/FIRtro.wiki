@@ -11,6 +11,6 @@ También se dispone la posiblidad de usar filtros IIR (Infinite Impulse Response
 
 Un filtro IIR se materializa en un cálculo matemático que puede hacer un chip especializado en DSP o un plugin DSP para un PC de uso general, como es el caso de FIRtro. Por su naturaleza infinita, no cabe implementar filtro IIR en una secuencia digital (un archivo binario) como el caso de los FIR.
 
-El encargado de procesar la señal con un filtrado IIR es el plugin de audio filter del paquete **fil-plugins de Fons Adriaensen** *. El procesador de audio **Ecasound** se encarga de acoger este plugin (plugin host) e integrarlo en la cadena de audio gestionada por JACK.
+El encargado de procesar la señal con un filtrado IIR es el plugin de audio filter del paquete **fil-plugins de Fons Adriaensen** \*. El procesador de audio **Ecasound** se encarga de acoger este plugin (plugin host) e integrarlo en la cadena de audio gestionada por JACK.
 
 *: http://kokkinizita.linuxaudio.org/linuxaudio/index.html. Este plugin se ha elegido tras superar pruebas exigentes frente a otros plugins.
