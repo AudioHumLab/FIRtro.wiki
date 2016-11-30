@@ -15,7 +15,7 @@ La conmutación se realiza a nivel de puertos de captura en Jack. El usuario deb
 - **clock**: [card|word|spdif] Referencia para tarjetas con clock externo (ej:1010LT)
 - **resampled**: [no|44100|48000|...] Si la entrada usa una tarjeta externa a jack “resampleada”.
 
-La selección de una fuente de audio se consigue con la página web de control o mediante el comando `control input nombre_de_la_fuente`.
+La selección de una fuente de audio se consigue con la **página web de contro**l o mediante el comando `control input nombre_de_la_fuente`.
 
 # Servidor de la biblioteca musical del usuario.
 
@@ -54,8 +54,9 @@ FIRtro dispone de scripts para cambiar el canal sintonizado:
 Algunas alternativas para enviar y recibir audio por la LAN:
 - **Netjack1 o Netjack2**. La máquina master corre Jack sobre una tarjeta de sonido. Las máquinas slave corren Jack sobre el backend net mediante el cual envían y reciben audio con la master. Ejemplo: un portátil (slave) puede recibir o enviar audio con FIRtro.
 - **JackTrip**. Permite habilitar puertos de audio por red en un servidor Jack que corre sobre tarjeta de sonido física. Por ejemplo para interconectar dos máquinas FIRtro.
+
     **ALERTA**: la versión actual de JackTrip en Linux Debian/Ubuntu hace que el extremo cliente se autoconecte a system:playback_X, esto peligroso en FIRtro ya que ahí están las vías de los altavoces activos sin atenuación. SE RECOMIENDA instalar la última versión (https://github.com/jcacerec/jacktrip/archive/master.zip) y ejecutar jacktrip con la opción --nojackportsconnect . Será necesario disponer en nuestro sistema de los paquetes librtaudio-dev y qt4-default.
-- **Pulseaudio** (habitualmente en máquinas con escritorio). Permite enviar audio en broadacast RTP. Por ejemplo una máquina FIRtro con desktop autocarga el módulo module-rtp-recv, entonces si se recibe audio de una máquina remota, pulseaudio lo presentará en Jack de FIRtro como cualquier otra apliciación del escritorio. Para enviar audio, PA dispone del módulo `module-rtp-send`, y del módulo `module-jack-source` que presenta Jack como una fuente de sonido en PA.
+- **Pulseaudio** (habitualmente en máquinas con escritorio). Permite enviar audio en broadacast RTP. Por ejemplo una máquina FIRtro con desktop autocarga el módulo `module-rtp-recv`, entonces si se recibe audio de una máquina remota, pulseaudio lo presentará en Jack de FIRtro como cualquier otra apliciación del escritorio. Para enviar audio, PA dispone del módulo `module-rtp-send`, y del módulo `module-jack-source` que presenta Jack como una fuente de sonido en PA.
 
 Cabe destacar que con Netjack NO hay resampling, el mecanismo interno  asegura que master y slave funcionan sincronizados. En el resto de soluciones mencionadas se hacer resampling, cada extremo tiene reloj autónomo.
 
