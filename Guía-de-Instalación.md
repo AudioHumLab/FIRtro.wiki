@@ -35,23 +35,23 @@ Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
 Otras variables de entorno:
 
-`echo "# resaltado en color de codigo fuente con less" >> .bashrc`
+    echo "# resaltado en color de codigo fuente con less" >> .bashrc
 
-`echo "# less source highlighting" >> .bashrc`
+    echo "# less source highlighting" >> .bashrc
 
-`echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc`
+    echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc
 
-`echo "export LESS=' -R '" >> .bashrc`
+    echo "export LESS=' -R '" >> .bashrc
 
-`echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc`
+    echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc
 
-`echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc`
+    echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc
 
 Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
 
-`echo "set tabsize 4"    >> .nanorc`
+    echo "set tabsize 4"    >> .nanorc
 
-`echo "set tabstospaces" >> .nanorc`
+    echo "set tabstospaces" >> .nanorc
 
 ## 1.2 Usuarios Linux
 
@@ -59,12 +59,12 @@ Podemos considerar instalar FIRtro en una máquina Linux ya existente. En el apa
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario existente:
 
-`echo "export PATH=$PATH:/home/firtro/bin" >> /home/miusurioexistente/.bashrc`
+    echo "export PATH=$PATH:/home/firtro/bin" >> /home/miusurioexistente/.bashrc
 
 # 2 Actualizar el sistema de paquetes
 Antes de empezar a instalar software, incluso en una instalación reciente del S.O., deberemos poner al día la base de datos de paquetes software:
 
-`sudo apt-get update`
+    sudo apt-get update
 
 # 3 Paquetes de software de utilidad general
 
@@ -80,11 +80,11 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 ## 4.1 OpenSSH
 
-`sudo apt-get install openssh-server # habitualmente ya incluido.`
+    sudo apt-get install openssh-server # habitualmente ya incluido.
 
 Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil:
 
-`ssh -X myUser@FIRtroIPaddress`
+    ssh -X myUser@FIRtroIPaddress
 
 NOTA: Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
 
@@ -102,13 +102,13 @@ Viene de fábrica
 
 Jack es el core de conectividad de flujos de audio en FIRtro.
 
-`sudo apt-get install jackd2`
+    sudo apt-get install jackd2
 
 (i) Al instalar JACK nos preguntará si debe activarse el “real time”, responderemos afirmativamente.
 
 Para poder usar JACK con privilegios “real time audio” añadimos al usuario firtro (o el que usemos) al grupo audio:
 
-`sudo adduser firtro audio`
+    sudo adduser firtro audio
 
 **NOTA para máquinas sin servidor X (sin escritorio):**
 
@@ -120,28 +120,27 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
 1.- Declarar varibles de entorno del usuario firtro:
 
-`echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile`
+    echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
 
 2.- Editar:  `sudo nano etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
 
-`<policy user="firtro"> `
-`<allow own="org.freedesktop.ReserveDevice1.Audio0"/>`
-`<allow own="org.freedesktop.ReserveDevice1.Audio1"/>`
-`<allow own="org.freedesktop.ReserveDevice1.Audio2"/>`
-`<allow own="org.freedesktop.ReserveDevice1.Audio3"/>`
-`</policy> `
+    <policy user="firtro">
+    <allow own="org.freedesktop.ReserveDevice1.Audio0"/>
+    <allow own="org.freedesktop.ReserveDevice1.Audio1"/>
+    <allow own="org.freedesktop.ReserveDevice1.Audio2"/>
+    <allow own="org.freedesktop.ReserveDevice1.Audio3"/>
+    </policy>
 
 (nota: Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
 
 3.- Reiniciar el servicio:
 
-`sudo service dbus restart`
+    sudo service dbus restart
 
 4.- Iniciar un nuevo login del usuario firtro y comprobar que jackd arranca sobre una tarjeta ALSA:
 
-`firtro@firtro:~ $ jackd -dalsa &    `
-
-`firtro@firtro:~ $ killall jackd   # para interrumpirlo`
+    firtro@firtro:~ $ jackd -dalsa &
+    firtro@firtro:~ $ killall jackd   # para interrumpirlo
 
 ## 4.4 Brutefir
 
