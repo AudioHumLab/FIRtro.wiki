@@ -4,7 +4,7 @@ El filtrado de las VÍAS del altavoz (también el filtrado DRC con FIRs) se basa
 
 `/home/firtro/lspk/mialtavoz/44100`
 
-En cada carpeta de Fs también está el archivo **brutefir_config** que entre otras cosas define el 'cableado' de cada una de las vías, es decir la correspondencia con las salidas de la tarjeta hacia los amplificadores. **Atención: esto es muy delicado**.
+En cada carpeta de Fs también está el archivo **`brutefir_config`** que entre otras cosas define el 'cableado' de cada una de las vías, es decir la correspondencia con las salidas de la tarjeta hacia los amplificadores. **Atención: esto es muy delicado**.
  
 # Los filtros de DRC
 
