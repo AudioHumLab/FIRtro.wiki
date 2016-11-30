@@ -7,7 +7,7 @@ Recientemente se ha incorporado a FIRtro presets de usuario, que permiten defini
 - **EQ paramétrico** (archivo `xxx.peq`) que se quiere aplicar.
 - Ajuste de **balance**.
 
-* Nota: los coeff de filtrado seleccionables estarán cargados en la memoria de ejecución de Brutefir.
+\* Nota: los coeff de filtrado seleccionables estarán cargados en la memoria de ejecución de Brutefir.
 
 Ejemplos de uso:
 
