@@ -1,3 +1,5 @@
+# FIRtro features:
+
 - Community and user support (www.che.es/uniforo)
 - Easy of install process ;-)
 - Active loudspeaker crossover with bass group delay correction (lineal phase FIR based)
