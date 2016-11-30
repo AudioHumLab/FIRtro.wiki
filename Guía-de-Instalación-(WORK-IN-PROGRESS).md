@@ -243,15 +243,11 @@ Instalar el módulo php para apache:
 
 Si lo anterior no funcioa, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
 
-`aptitude search libapache2-mod-php`
-
-`p   libapache2-mod-php        - server-side, HTML-embedded …`
-
-`p   libapache2-mod-php:i386   -                                                          `
-
-`p   libapache2-mod-php7.0     - server-side, HTML-embedded … `
-
-`p   libapache2-mod-php7.0:i386`
+        aptitude search libapache2-mod-php
+        p   libapache2-mod-php        - server-side, HTML-embedded …
+        p   libapache2-mod-php:i386   -                             
+        p   libapache2-mod-php7.0     - server-side, HTML-embedded …
+        p   libapache2-mod-php7.0:i386
 
 Eligiremos la version 7 de php en este caso:
 
@@ -291,113 +287,142 @@ Activar el sitio web:
 ## 4.9 Servidor de música MPD (Music Player Daemon)
 
 En FIRtro, el servicio MPD se configura para ser ejecutado “per user”.
-Algunas distribuciones Linux instalarán el servicio (demonio) MPD en modo “wide system”, es decir al arranque de la máquina y a cargo de un usuario llamado mpd. FIRtro se ha diseñado para que el servicio MPD corra a cargo del usuario firtro.
-Instalamos MPD y desactivamos el servicio “sistem wide” que viene de fábrica:
-sudo apt-get install mpd mpc
-\n\# Desactivamos el servicio “system wide” al arranque:
-sudo service  mpd stop
-sudo update-rc.d mpd remove
 
-\n\# En sistemas modernos con systemd necesitaremos también desactivar el socket
-\n\# de autoarranque de mpd bajo demanda de un posible cliente (p.ej gmpc)
-\n\# ver con sudo systemctl list-unit-files | grep mpd
-sudo systemctl stop mpd.service
-sudo systemctl disable mpd.service
-sudo systemctl stop mpd.socket
-sudo systemctl disable mpd.socket
+Algunas distribuciones Linux instalarán el servicio (demonio) MPD en modo “wide system”, es decir al arranque de la máquina y a cargo de un usuario llamado mpd. FIRtro se ha diseñado para que el servicio MPD corra a cargo del usuario firtro.
+
+Instalamos MPD y desactivamos el servicio “sistem wide” que viene de fábrica:
+
+`sudo apt-get install mpd mpc`
+
+Desactivamos el servicio “system wide” al arranque:
+
+        sudo service  mpd stop
+        sudo update-rc.d mpd remove
+        #
+        # En sistemas modernos con systemd necesitaremos también desactivar el socket
+        # de autoarranque de mpd bajo demanda de un posible cliente (p.ej gmpc)
+        # ver con sudo systemctl list-unit-files | grep mpd
+        #
+        sudo systemctl stop mpd.service
+        sudo systemctl disable mpd.service
+        sudo systemctl stop mpd.socket
+        sudo systemctl disable mpd.socket
 
 La configuración del servicio MPD está definida en el archivo /home/firtro/.mpdconf que viene con el software de FIRtro. Aquí se declara principalmente:
+
 La localización de la biblioteca musical:
-music_directory      "/home/firtro/music"
+
+     music_directory      "/home/firtro/music"
+
 La localización de los archivos de “playlist”:
-playlist_directory   "/home/firtro/playlists"
+
+    playlist_directory   "/home/firtro/playlists"
+
 La salida del audio desde aquí al servidor de audio (ejemplo):
-audio_output {
-        type               "jack"
-        name               "mpd_jack"
-        client_name        "mpd_jack"
-        format             "*:*:2"
-        #destination_ports  "brutefir:input-0,brutefir:input-1"
-        destination_ports  "ecasound:in_1,ecasound:in_2"
-        enabled            "yes"
-        always_on          "yes"
-}
+
+    audio_output {
+            type               "jack"
+            name               "mpd_jack"
+            client_name        "mpd_jack"
+            format             "*:*:2"
+            #destination_ports  "brutefir:input-0,brutefir:input-1"
+            destination_ports  "ecasound:in_1,ecasound:in_2"
+            enabled            "yes"
+            always_on          "yes"
+    }
 
 Si ya dispusiéramos de otras carpetas con archivos musicales, deberemos enlazarlas a /home/firtro/music para que MPD las incorpore en su base de datos, ejemplo:
-ln -s /path/to/MyMusic /home/firtro/music
+    ln -s /path/to/MyMusic /home/firtro/music
+
 Si nuestra biblioteca musical estuviera localizada en un disco de red, deberemos tener el recurso montado (ver más abajo Carpetas de Red) y enlazarlo también, ejemplo:
-ln -s /mnt/nas_music /home/firtro/music/nas_music
+    ln -s /mnt/nas_music /home/firtro/music/nas_music
+
 Si optamos por alguna de las soluciones mencionadas que en definitiva introducen un symlink dentro del music_directory de mpd, debermos habilitar el seguimiento de symlinks externos en .mpdconf:
-	follow_outside_symlinks "yes"
-\n\# Preparamos un directorio para uso interno del 
-\n\# servidor MPD que será iniciado por el usuario firtro:
-mkdir -p /home/firtro/.mpd
+    follow_outside_symlinks "yes"
+
+Preparamos un directorio para uso interno del 
+    # servidor MPD que será iniciado por el usuario firtro:
+    mkdir -p /home/firtro/.mpd
 
 Preparamos el directorio de playlists de MPD:
+
 Configuración habitual:
-mkdir /home/firtro/.mpd/playlists
+
+    mkdir /home/firtro/.mpd/playlists
 
 Configuración alternativa para usuarios avanzados: 
 
 También podemos compartir las playlists entre varios servidores MPD que pudiéramos tener en otros PCs (al margen de FIRtro), enlazando a un directorio de "playlists" alojado en nuestro disco de red de música. Para esto usaremos otro enlace:
-ln -s /home/firtro/.mpd/playlists  /mnt/nas_music/mpd_playlists
-Si queremos que MPD actualize la biblioteca musical ahora:
-\n\# arrancamos el servidor (advertirá que la salida de JACK no está disponile)
-mpd
+    ln -s /home/firtro/.mpd/playlists  /mnt/nas_music/mpd_playlists
 
-\n\# actualizamos la BD
-mpc update
+Si queremos que MPD actualize la biblioteca musical ahora:
+    # arrancamos el servidor (advertirá que la salida de JACK no está disponile)
+    mpd
+    # actualizamos la BD
+    mpc update
 
 NOTA posible error confuso:
+
 Se ha detectado que al iniciar MPD pudiera aparecer un error como:
-bind to '0.0.0.0:6600' failed: Address already in use
+    bind to '0.0.0.0:6600' failed: Address already in use
+
 Sin embargo, el problema puede ser debido a que el directorio decarado en playlist_directory en .mpdconf no está disponible. Una vez corregido este problema, desaparece el mensaje de error mencionado. Entendemos que es un bug de MPD.
+
 NOTA para otros usuarios en un sistema de escritorio:
+
 Es posible que un usuario existente distinto de firtro pueda ejecutar FIRtro en su sesión, y también MPD.
 Para ello el usuario debe disponer en su “home” de una copia del archivo .mpdconf de firtro, modificada apuntando a su propio directorio:
-cp /home/firtro/.mpdconf /home/MiUsuario/.mpdconf
-\n\# modificamos el archivo reapuntando a nuestro 'home'
-sed -i -e 's/\/firtro/\/MyUsuario/g' /home/MiUsuario/.mpdconf
-\n\# preparamos nuestro directorio para ser usado por mpd
-mkdir -p /home/MyUsuario/.mpd
+    cp /home/firtro/.mpdconf /home/MiUsuario/.mpdconf
+    # modificamos el archivo reapuntando a nuestro 'home'
+    sed -i -e 's/\/firtro/\/MyUsuario/g' /home/MiUsuario/.mpdconf
+    # preparamos nuestro directorio para ser usado por mpd
+    mkdir -p /home/MyUsuario/.mpd
 
 ## 4.10 El reproductor multimedia Mplayer
+
 Mplayer permite reproducir discos usando el lector CD de la máquina. También permite la recepción de canales DVB-T (TDT) equipando la máquina con una sintonizadora compatible.
+
 (i) NOTA: También es posible reproducir CDs y Unidades USB automáticamente con el servidor de audio MPD.
 Ver la Guia de instalación mplayer CD DVB y la Guía del Usuario para más información.
 
 ## 4.11 Mopidy
+
 Es de interés para conectar con el servico Spotify de internet, Mopidy es manejable con cualquier cliente compatible con MPD. Solo es utilizable en el caso de disponer de cuenta premium en Spotify.
-PENDIENTE DESARROLLAR
+
+(PENDIENTE DESARROLLAR)
 
 ## 4.12 Cliente Spotify de escritorio
+
 Ver la información en:
-https://www.spotify.com/es/download/other/
-https://www.spotify.com/es/download/linux/
+    https://www.spotify.com/es/download/other/
+    https://www.spotify.com/es/download/linux/
+
 Que se reduce a:
 1. Add the Spotify repository signing key to be able to verify downloaded packages
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys BBEBDCB318AD50EC6865090613B00F1FD2C19886
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys BBEBDCB318AD50EC6865090613B00F1FD2C19886
 2. Add the Spotify repository
-echo deb http://repository.spotify.com stable non-free | sudo tee /etc/apt/sources.list.d/spotify.list
+    echo deb http://repository.spotify.com stable non-free | sudo tee /etc/apt/sources.list.d/spotify.list
 3. Update list of available packages
-sudo apt-get update
+    sudo apt-get update
 4. Install Spotify
-sudo apt-get install spotify-client
+   sudo apt-get install spotify-client
 
 
 ## 4.13 Carpetas de red SMB (samba)
-sudo apt-get install cifs-utils
-sudo nano /etc/fstab
-//192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
+
+   sudo apt-get install cifs-utils
+   sudo nano /etc/fstab
+        //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
+
 Las credenciales las guardamos en /root
-sudo su
-cd
-echo username=mywindowsusername > .smbpasswd   (the NAS user)
-echo password=mywindowspassword >> .smbpasswd
-chmod 600 .smbpasswd
-exit
-sudo mkdir /mnt/nas_music
-sudo mount -a
+    sudo su
+    cd
+    echo username=mywindowsusername > .smbpasswd   (the NAS user)
+    echo password=mywindowspassword >> .smbpasswd
+    chmod 600 .smbpasswd
+    exit
+    sudo mkdir /mnt/nas_music
+    sudo mount -a
 
 Ahora tendremos acceso al disco en red.
 
