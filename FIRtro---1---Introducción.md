@@ -18,9 +18,13 @@ El sistema está basado principalmente en:
 - Opcionalmente dispone de ecualización paramétrica (IIR) basada en el plugin filter del paquete fil-plugins (GPL http://kokkinizita.linuxaudio.org/linuxaudio), que es soportado en el host Ecasound (GPL http://nosignal.fi/ecasound/).
 
 Como se ha comentado, FIRtro va ligado al software DSD (GPL https://github.com/rripio/DSD), que es una herramienta para diseñar filtros FIR para cruce de vías (xover) y para EQ de la respuesta anecoica del altavoz. Los filtros pueden ser de fase lineal o de fase mínima. La versión lp (lineal phase) consigue compensar el group delay que ocurre en un altavoz de graves, porque físicamente es un sistema pasa altos. Esta corrección proporciona un grave excepcional, coherente en el tiempo. Además se consiguen cruces de vía de altísima pendiente pudiendo extremar el rango de uso de los altavoces. Adicionalmente DSD también proporciona filtros FIR mp (minimun phase) que evitan el delay inherente a lineal phase. Los filtros para correción de sala (DRC) son minimun phase.
+
 FIRtro también va ligado a MPD desde el inicio, que es software GPL (https://www.musicpd.org/) y es la mejor solución para gestionar una biblioteca musical. MPD es un diseño cliente / servidor. En general el servidor corre en la misma máquina que tiene los altavoces (el FIRtro en nuestro caso) y el cliente es la interfaz de usuario que puede estar en otra máquina (por ejemplo un portátil, una tablet, un smartphone).
+
 FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de manejar todos los subsistemas y un programa cliente se comunica con él pasándole comandos. La comunicación es por socket tcp/ip lo que facilita una localización distribuida.
-En cuanto a la interfaz del usuario de FIRtro:
+
+En cuanto a la __interfaz del usuario de FIRtro__:
+
 Al tratarse de un proyecto HUM abierto, se sigue una filosofía “command line”, es decir todo se configura y se supervisa con comandos en un terminal.
 Los archivos de configuración son sencillos archivos de texto de tipo “.ini”.
 Los scripts que conforman el sistema FIRtro están escritos en Python.
