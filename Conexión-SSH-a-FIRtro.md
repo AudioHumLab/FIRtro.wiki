@@ -5,7 +5,9 @@ ToDo
 Con esta opción podremos ejecutar aplicaciones gráficas sin tener las X instaladas en el FIRtro
 
 ## Revisar SSH en la máquina FIRtro
+
 1- Revisar la configuración SSH
+
 	nano /etc/ssh/sshd_config
 	X11Forwarding yes
 	X11DisplayOffset 10
@@ -24,6 +26,7 @@ Para no tener que poner el export DISPLAY=... cada vez que se inicia sesión, se
 
 
 ## Configurar las X en la máquina cliente:
+
 Básicamente debemos disponer de un servidor gráfico Xming en Windows o Xquartz en OSX.
 
 ### 2.1- Windows
