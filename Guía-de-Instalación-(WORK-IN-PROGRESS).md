@@ -63,8 +63,11 @@ Añadimos el directorio de scripts de FIRtro al PATH del usuario existente:
 
 # 2 Actualizar el sistema de paquetes
 Antes de empezar a instalar software, incluso en una instalación reciente del S.O., deberemos poner al día la base de datos de paquetes software:
-sudo apt-get update
+
+`sudo apt-get update`
+
 # 3 Paquetes de software de utilidad general
+
 * Un monitor del sistema:  htop
 * Un gestor de archivos: mc 
 * La utilidad de descompresión unzip.
@@ -74,36 +77,47 @@ sudo apt-get update
 * sudo apt-get install htop mc unzip rsync ipython usbmount
 
 # 4 Paquetes de software necesarios para FIRtro
+
 ## 4.1 OpenSSH
-sudo apt-get install openssh-server # habitualmente ya incluido.
+
+`sudo apt-get install openssh-server # habitualmente ya incluido.`
 
 Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil:
-ssh -X myUser@FIRtroIPaddress
 
-NOTA:
-Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
+`ssh -X myUser@FIRtroIPaddress`
 
-Desde un portátil Linux basta conectarse a FIRtro con ssh -X firtro@IP_FIRtro
+NOTA: Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
+
+Desde un portátil Linux basta conectarse a FIRtro con `ssh -X firtro@IP_FIRtro`
 
 Desde un Mac OS X, previamente deberemos instalar XQuartz.
 
 En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
 
 ## 4.2 Python 2.7
+
 Viene de fábrica
 
 ## 4.3 Jack
+
 Jack es el core de conectividad de flujos de audio en FIRtro.
 
 `sudo apt-get install jackd2`
 
 (i) Al instalar JACK nos preguntará si debe activarse el “real time”, responderemos afirmativamente.
+
 Para poder usar JACK con privilegios “real time audio” añadimos al usuario firtro (o el que usemos) al grupo audio:
-sudo adduser firtro audio
+
+`sudo adduser firtro audio`
+
 **NOTA para máquinas sin servidor X (sin escritorio):**
+
 Se prefiere JACK2 (jackd2) por la mejora de uso de su módulo de audio por la red. Pero JACK2 requiere que el perfil de la sesión desde la que se arranca jackd indique a DBUS que se dispone de un X display. En una máquina sin servidor X obtendremos un error al intentar arrancar Jack2:
+
 Failed to connect to session bus for device reservation Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
+
 En una máquina sin servidor X será necesario ajustar lo siguiente:
+
 1.- Declarar varibles de entorno del usuario firtro:
 echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
 2.- Editar:  sudo nano etc/dbus-1/system.conf insertando en <busconfig>…</busconfig> lo siguiente:
