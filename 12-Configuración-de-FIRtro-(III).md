@@ -101,7 +101,7 @@ Nota: es ilustrativo ver las conexiones de los puertos de jack con `jack_lsp -c`
 
 Ajustaremos la ganancia global del PEQ en el archivo `lspk/miAltavoz/MiPeq.peq` que corresponda con el preset actual, hasta evitar clipping digital.
 
-El comando  control peq_reload  se encarga de procesar el ajuste realizado en MiPeq.peq.
+El comando  control **`peq_reload`** se encarga de procesar el ajuste realizado en MiPeq.peq.
 
 # Ganacia total
 
