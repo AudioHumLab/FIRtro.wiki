@@ -1,4 +1,4 @@
-Anexo. Ejemplo de archivo ~/lspk/mialtavoz/presets.ini
+## Anexo. Ejemplo de archivo ~/lspk/mialtavoz/presets.ini
 
 `cat lspk/c5+cd+rel/presets.ini `
     
