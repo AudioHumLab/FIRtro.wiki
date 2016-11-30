@@ -337,6 +337,7 @@ Si optamos por alguna de las soluciones mencionadas que en definitiva introducen
     follow_outside_symlinks "yes"
 
 Preparamos un directorio para uso interno del servidor MPD que será iniciado por el usuario firtro:
+
     mkdir -p /home/firtro/.mpd
 
 Preparamos el directorio de playlists de MPD:
