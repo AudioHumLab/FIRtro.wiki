@@ -59,7 +59,7 @@ Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo 
 Desde un portátil Linux basta conectarse a FIRtro con ssh -X firtro@IP_FIRtro
 
 Desde un Mac OS X, previamente deberemos instalar XQuartz.
-En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarsing
+En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
 ## 4.2 Python 2.7
 Viene de fábrica
 ## 4.3 Jack
@@ -96,8 +96,8 @@ nano /etc/rc.local
 	swapoff -a
 
 Editamos /home/firtro/.brutefir_defaults incluyendo lo siguiente:
-# modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
-# y modulo "eq" para el EQ del preamplificador de FIRtro
+\n\#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
+\n\#y modulo "eq" para el EQ del preamplificador de FIRtro
 logic:
 
 "cli" { port: 3000; },
