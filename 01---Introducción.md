@@ -35,6 +35,8 @@ Ejemplo del cliente gmpc acceciendo a la biblioteca musical del servidor mpd:
 
 La web de control:
 
+![Web de control](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/control%20web.png)
+
 # Un poco de historia
 FIRtro es un sistema inicialmente desarrollado por Roberto Ripio, aka RR en www.che.es/uniforo, y recientemente con la colaboración de otros aficionados al audio HUM. Destaca el diseño con espíritu HUM extremo: desde la modularización inicial del S.O. (Gentoo) para máquinas con CPU limitada hasta el diseño de algoritmos matemáticos en lenguaje Octave para la generación de los filtros de audio -paquete  DSD (c)RR-.
 
