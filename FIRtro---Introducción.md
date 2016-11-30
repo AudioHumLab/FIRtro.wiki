@@ -5,14 +5,18 @@ FIRtro es un paquete de software de tipo 'black box' para filtrar y ecualizar al
 
 Para informarse y debatir sobre FIRtro se recomienda el foro [www.che.es/uniforo](www.che.es/uniforo).
 
-Para instalar FIRtro por favor consultar la Guía de Instalación.
+Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/Gu%C3%ADa-de-Instalación).
 
 FIRtro es un proyecto de audio HUM, diseñado por Roberto Ripio y con la colaboración de otros aficionados en su estado actual. Su principal objetivo es beneficiarse de las técnicas digitales de procesamiento de señal (DSP) para el diseño y construcción de altavoces HUM.
+
 El DSP se implementa en un PC o un microordenador a base de algortimos abiertos GPL. La infraestructura natural es un entorno Linux. RR proporciona unos algoritmos para DSP con FIRs de diseño propio (https://github.com/rripio/DSD). También se usan otras herramientas de audio disponibles con licencia GPL.
+
 El sistema está basado principalmente en:
-El convolver de FIRs Brutefir (GPL https://www.ludd.ltu.se/~torger/brutefir.html). 
-Para la selección de entradas y algunas facilidades avanzadas usa el servidor de audio digital Jack (GLP http://www.jackaudio.org/). 
-Opcionalmente dispone de ecualización paramétrica (IIR) basada en el plugin filter del paquete fil-plugins (GPL http://kokkinizita.linuxaudio.org/linuxaudio), que es soportado en el host Ecasound (GPL http://nosignal.fi/ecasound/).
+
+- El convolver de FIRs Brutefir (GPL https://www.ludd.ltu.se/~torger/brutefir.html). 
+- Para la selección de entradas y algunas facilidades avanzadas usa el servidor de audio digital Jack (GLP http://www.jackaudio.org/). 
+- Opcionalmente dispone de ecualización paramétrica (IIR) basada en el plugin filter del paquete fil-plugins (GPL http://kokkinizita.linuxaudio.org/linuxaudio), que es soportado en el host Ecasound (GPL http://nosignal.fi/ecasound/).
+
 Como se ha comentado, FIRtro va ligado al software DSD (GPL https://github.com/rripio/DSD), que es una herramienta para diseñar filtros FIR para cruce de vías (xover) y para EQ de la respuesta anecoica del altavoz. Los filtros pueden ser de fase lineal o de fase mínima. La versión lp (lineal phase) consigue compensar el group delay que ocurre en un altavoz de graves, porque físicamente es un sistema pasa altos. Esta corrección proporciona un grave excepcional, coherente en el tiempo. Además se consiguen cruces de vía de altísima pendiente pudiendo extremar el rango de uso de los altavoces. Adicionalmente DSD también proporciona filtros FIR mp (minimun phase) que evitan el delay inherente a lineal phase. Los filtros para correción de sala (DRC) son minimun phase.
 FIRtro también va ligado a MPD desde el inicio, que es software GPL (https://www.musicpd.org/) y es la mejor solución para gestionar una biblioteca musical. MPD es un diseño cliente / servidor. En general el servidor corre en la misma máquina que tiene los altavoces (el FIRtro en nuestro caso) y el cliente es la interfaz de usuario que puede estar en otra máquina (por ejemplo un portátil, una tablet, un smartphone).
 FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de manejar todos los subsistemas y un programa cliente se comunica con él pasándole comandos. La comunicación es por socket tcp/ip lo que facilita una localización distribuida.
