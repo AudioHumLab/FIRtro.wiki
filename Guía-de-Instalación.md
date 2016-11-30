@@ -11,27 +11,27 @@ Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de 
 
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
 
-`sudo adduser firtro`
+    sudo adduser firtro
 
-`sudo usermod -a -G cdrom,audio,video,plugdev firtro`
+    sudo usermod -a -G cdrom,audio,video,plugdev firtro`
 
-`sudo visudo`
+    sudo visudo
 
-	`firtro ALL=(ALL) ALL		-> Pide password`
+        firtro ALL=(ALL) ALL		-> Pide password
 
-	`firtro ALL=(ALL) NOPASSWD:ALL	-> No pide password`
+        firtro ALL=(ALL) NOPASSWD:ALL	-> No pide password
 
-`sudo nano /etc/hosts`
+    sudo nano /etc/hosts
 
-        `127.0.0.1	firtro`
+        127.0.0.1    firtro
 
-`sudo nano /etc/hostname`
+    sudo nano /etc/hostname
 
-        `firtro`
+        firtro
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
-`echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc`
+    echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc
 
 Otras variables de entorno:
 
