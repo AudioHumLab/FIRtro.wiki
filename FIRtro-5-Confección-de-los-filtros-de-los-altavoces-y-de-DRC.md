@@ -6,9 +6,29 @@ DSD proporciona a FIRtro juegos de filtros lp y mp equivalentes en su respuesta 
 
 DSD también proporciona versiones a distintas Fs si queremos disponer de un FIRtro con la posibilidad de trabajar a distintas “sample rate”.
 
-También podemos considerar algunas herramientas para confeccion de filtros:
+También podemos considerar algunas herramientas para confección de filtros:
 
+| Filtering Software | Drivers: Xover / EQ | DRC | FIR | IIR |
+|:------------------:|:-------------------:|:---:|:---:|:---:|
+| DSD | yes / yes auto | yes | yes | no |
+| rePhase | yes / yes man | yes | yes | no |
+| Acourate | yes / yes | yes | yes | no |
+| Room EQ Wizard | no / no | yes | yes | yes |
+| DRC-fir de Denis Sbraigon | no / no | yes | yes | no |
 
-***
+## DSD 
 
-***
+DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. DSD ecualiza la respuesta del altavoz de forma automática a partir de una medida cuasi anecoica.
+
+## Room EQ Wizard
+
+REW proporciona un archivo de filtros paramétricos de corrección de sala en formato .txt, y si se desea también proporciona la IR de corrección de sala en formato (.wav).
+
+FIRtro ofrece una utilidad para importar el .txt de paramétricos proporcionado por REW que será traducido a un archivo  xxxx.peq de tipo “ini” utilizable por el módulo PEQ de FIRtro.
+
+Si se desea importar la IR de corrección de sala (.wav) proporcionada por Room EQ Wizard, DSD proporciona un script Octave para convertirla a .pcm  que será utilizable en el módulo Brutefir de FIRtro. También podemos recurrir a sox (la navaja suiza de los formatos de audio).
+
+### Traslado de los filtros confeccionados a la máquina FIRtro.
+
+Es habitual que el PC de trabajo para confeccinoar filtros FIR o cualquier programa como Room EQ Wizard sea externo al FIRtro. Para volcar los filtros elaborados, podemos usar un pendrive, pero  es más efectiva una herramienta sftp estándard como Filezilla, ya que FIRtro atiende conexiones ftp seguras (sftp).
+
