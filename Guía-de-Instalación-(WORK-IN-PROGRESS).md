@@ -332,15 +332,19 @@ La salida del audio desde aquí al servidor de audio (ejemplo):
     }
 
 Si ya dispusiéramos de otras carpetas con archivos musicales, deberemos enlazarlas a /home/firtro/music para que MPD las incorpore en su base de datos, ejemplo:
+
     ln -s /path/to/MyMusic /home/firtro/music
 
 Si nuestra biblioteca musical estuviera localizada en un disco de red, deberemos tener el recurso montado (ver más abajo Carpetas de Red) y enlazarlo también, ejemplo:
+
     ln -s /mnt/nas_music /home/firtro/music/nas_music
 
 Si optamos por alguna de las soluciones mencionadas que en definitiva introducen un symlink dentro del music_directory de mpd, debermos habilitar el seguimiento de symlinks externos en .mpdconf:
+
     follow_outside_symlinks "yes"
 
 Preparamos un directorio para uso interno del 
+
     # servidor MPD que será iniciado por el usuario firtro:
     mkdir -p /home/firtro/.mpd
 
