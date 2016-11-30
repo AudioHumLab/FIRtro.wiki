@@ -1,0 +1,25 @@
+La estructura cliente/servidor del sistema de control permite varias posibilidades:
+
+# Control desde la línea de comandos
+
+Desde una terminal local o remota (ssh), se pueden ordenar cambios al vuelo dialogando con el servidor
+
+    control "comando parametros"
+
+Los comandos disponibles están descritos en la **Guía del servidor y de comandos.pdf**.
+
+# Web de control de FIRtro
+
+Basta abrir en un navegador la url `http://ipdelfirtro`
+
+# Control mediante infrarrojos (LIRC)
+
+Es posible programar un mando a distancia convencional para recibir órdenes en un receptor de IR equipado en la máquina FIRtro, que serán traducidas a los comandos señalados arriba.
+
+# Visualización del estado de FIRtro
+
+El comando `status` hará un volcado del archivo de estado en el terminal.
+
+La WEB de control muestra los ajustes del preamplificador y las gráficas de DRC.
+
+Es posible equipar FIRtro con un display LCD, por ejemplo para presentar cíclicamente los ajustes, la pista reproducida por MPD, etc...
