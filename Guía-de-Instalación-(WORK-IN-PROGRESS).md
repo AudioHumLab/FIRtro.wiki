@@ -262,22 +262,39 @@ Preparar el archivo que cargará el sitio web:
 `sudo nano /etc/apache2/sites-available/FIRtro.conf`
 
 DocumentRoot /home/firtro/www
+
 <Directory />
+
     Options FollowSymLinks
+
     AllowOverride None
+
 </Directory>
+
 <Directory /home/firtro/www/>
+
     # Apache ver < 2.4
+
     #Options Indexes FollowSymLinks MultiViews All
+
     # Apache ver >=2.4
+
     Options All Indexes FollowSymLinks MultiViews
+
     # Apache version < 2.4
+
     #AllowOverride None
+
     # Apache version < 2.4
+
     #Order allow,deny
+
     # Apache version >=2.4
+
     Require all granted
+
     allow from all
+
 </Directory>
 
 Activar el sitio web:
