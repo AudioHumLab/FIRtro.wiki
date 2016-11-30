@@ -85,3 +85,6 @@ Podemos consultar los ajustes en curso con el comando especial PEQdump:
 Podemos visualizar las curvas aplicadas en curso con el comando especial PEQplot:
 
     peq_control.py PEQplot
+
+IMAGENES
+
