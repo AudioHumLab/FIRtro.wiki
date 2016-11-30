@@ -112,7 +112,7 @@ Para poder usar JACK con privilegios “real time audio” añadimos al usuario 
 
 **NOTA para máquinas sin servidor X (sin escritorio):**
 
-Se prefiere JACK2 (jackd2) por la mejora de uso de su módulo de audio por la red. Pero JACK2 requiere que el perfil de la sesión desde la que se arranca jackd indique a DBUS que se dispone de un X display. En una máquina sin servidor X obtendremos un error al intentar arrancar Jack2:
+Se prefiere JACK2 (jackd2) por la mejora de uso de su módulo de audio por la red. Pero JACK2 requiere que el perfil de la sesión desde la que se arranca jackd indique a DBUS que se dispone de un X display con acceso al recurso (la tarjeta). En una máquina sin servidor X obtendremos un error al intentar arrancar Jack2:
 
 Failed to connect to session bus for device reservation Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
 
@@ -137,7 +137,7 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
 `sudo service dbus restart`
 
-4.- Iniciar un nuevo login del usuario firtro y comprobar que jackd arranca:
+4.- Iniciar un nuevo login del usuario firtro y comprobar que jackd arranca sobre una tarjeta ALSA:
 
 `firtro@firtro:~ $ jackd -dalsa &    `
 
