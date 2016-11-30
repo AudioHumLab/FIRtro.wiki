@@ -87,15 +87,15 @@ Para la prueba:
 
 Veremos algo así:
 
-ecasignalview v20051112-10 (2.9.1) -- (C) K.Vehmanen, J.Cunningham
-  Input/output: "jack,ecasound" => "null"
-  Settings: f32,2 refresh=50ms bsize=128 avg-length=5000ms
-------------------------------------------------------------------------------
-channel                                 avg-peak      max-peak   clipped
-------------------------------------------------------------------------------
-Ch-01: ************************          0.62862       0.96344       0
-Ch-02: ************************          0.58096       0.92078       0
-Press spacebar to reset stats
+    ecasignalview v20051112-10 (2.9.1) -- (C) K.Vehmanen, J.Cunningham
+      Input/output: "jack,ecasound" => "null"
+      Settings: f32,2 refresh=50ms bsize=128 avg-length=5000ms
+    ------------------------------------------------------------------------------
+    channel                                 avg-peak      max-peak   clipped
+    ------------------------------------------------------------------------------
+    Ch-01: ************************          0.62862       0.96344       0
+    Ch-02: ************************          0.58096       0.92078       0
+    Press spacebar to reset stats
 
 Nota: es ilustrativo ver las conexiones de los puertos de jack con `jack_lsp -c` ó con `qjackctl`, este último requiere X, ver más abajo **Herramientras - Jack**.
 
@@ -119,4 +119,4 @@ NOTA: el script **_ecasignalview.py_** facilita la sintaxis:
 
 # Dither
 
-En FIRtro se puede aplicar dither en Brutefir y en Jack, a criterio del usuario. Puede ser deseable aplicar dither en la interfaf de Jack hacia Alsa si el driver de tarjeta requiere reducción de la profundidad de bits (por ejemplo tarjetas usb). Ver la documentación de cada software para ver cómo.
+En FIRtro se puede aplicar dither en Brutefir y en Jack, a criterio del usuario. Puede ser deseable aplicar dither en la interfaf de Jack hacia Alsa si el driver de tarjeta requiere reducción de la profundidad de bits (por ejemplo tarjetas usb). Ver la documentación de cada software para ver cómo aplicarlo.
