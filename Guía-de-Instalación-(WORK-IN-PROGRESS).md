@@ -223,7 +223,7 @@ Opc.1)
 
 `sudo apt-get install python-pip   # pip es el gestor de paketes de python`
 
-sudo pip install py-jack
+`sudo pip install py-jack`
 
 Opc.2) 
 
@@ -243,34 +243,42 @@ Instalar el módulo php para apache:
 
 Si lo anterior no funcioa, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
 
-> aptitude search libapache2-mod-php
-> p   libapache2-mod-php        - server-side, HTML-embedded …
-> p   libapache2-mod-php:i386   -                                                          
-> p   libapache2-mod-php7.0     - server-side, HTML-embedded … <<<<----ESTA
-> p   libapache2-mod-php7.0:i386
+`aptitude search libapache2-mod-php`
+
+`p   libapache2-mod-php        - server-side, HTML-embedded …`
+
+`p   libapache2-mod-php:i386   -                                                          `
+
+`p   libapache2-mod-php7.0     - server-side, HTML-embedded … `
+
+`p   libapache2-mod-php7.0:i386`
+
+Eligiremos la version 7 de php en este caso:
+
+`sudo apt-get install libapache2-mod-php7`
 
 Preparar el archivo que cargará el sitio web:
 
 `sudo nano /etc/apache2/sites-available/FIRtro.conf`
 
-> DocumentRoot /home/firtro/www
-> <Directory />
->     Options FollowSymLinks
->     AllowOverride None
-> </Directory>
-> <Directory /home/firtro/www/>
->     # Apache ver < 2.4
->     #Options Indexes FollowSymLinks MultiViews All
->     # Apache ver >=2.4
->     Options All Indexes FollowSymLinks MultiViews
->     # Apache version < 2.4
->     #AllowOverride None
->     # Apache version < 2.4
->     #Order allow,deny
->     # Apache version >=2.4
->     Require all granted
->     allow from all
-> </Directory>
+DocumentRoot /home/firtro/www
+<Directory />
+    Options FollowSymLinks
+    AllowOverride None
+</Directory>
+<Directory /home/firtro/www/>
+    # Apache ver < 2.4
+    #Options Indexes FollowSymLinks MultiViews All
+    # Apache ver >=2.4
+    Options All Indexes FollowSymLinks MultiViews
+    # Apache version < 2.4
+    #AllowOverride None
+    # Apache version < 2.4
+    #Order allow,deny
+    # Apache version >=2.4
+    Require all granted
+    allow from all
+</Directory>
 
 Activar el sitio web:
 
