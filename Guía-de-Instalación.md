@@ -387,9 +387,9 @@ Ver la Guia de instalación mplayer CD DVB y la Guía del Usuario para más info
 
 ## 4.11 Mopidy
 
-Es de interés para conectar con el servico Spotify de internet, Mopidy es manejable con cualquier cliente compatible con MPD. Solo es utilizable en el caso de disponer de cuenta premium en Spotify.
+Es de interés para conectar con el servico Spotify de internet. _Solo es utilizable en el caso de disponer de cuenta Premium en Spotify_.
 
-(PENDIENTE DESARROLLAR)
+Mopidy es un servidor MPD que tiene un plugin de conexión a Spotify Premium. Mopidy funciona por tanto en una máquina de audio Linux "black box" sin escritorio. Mopidy es manejable con cualquier cliente compatible con MPD. 
 
 ## 4.12 Cliente Spotify de escritorio
 
@@ -420,9 +420,8 @@ Que se reduce a:
 
 ## 4.13 Carpetas de red SMB (samba)
 
-   sudo apt-get install cifs-utils
-
-   sudo nano /etc/fstab
+    sudo apt-get install cifs-utils
+    sudo nano /etc/fstab
 
         //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
 
@@ -438,4 +437,3 @@ Las credenciales las guardamos en /root
     sudo mount -a
 
 Ahora tendremos acceso al disco en red.
-
