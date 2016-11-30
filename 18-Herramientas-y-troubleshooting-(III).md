@@ -1,6 +1,6 @@
 # Servidor de audio Pulseaudio
 
-Pulseaudio es un sistema servidor de recursos de audio de amplio alcance, estandar de facto en Linux, principalmente en sistemas con escritorio. Normalmente es receptor de cualquier fuente de sonido que aparezca en el sistema, por ejemplo un navegador reproduciendo Youtube, un reproductor multimedia como VLC, sonidos del sistema (es recomendable desactivarlos), etc...
+Pulseaudio es un sistema servidor de recursos de audio de amplio alcance, estandar de facto en Linux, principalmente en **sistemas con escritorio**. Normalmente es receptor de cualquier fuente de sonido que aparezca en el sistema, por ejemplo un navegador reproduciendo Youtube, un reproductor multimedia como VLC, sonidos del sistema (es recomendable desactivarlos), etc...
 
 Pulseaudio accede por defecto a las tarjetas de sonido del sistema. Si queremos usar una tarjeta con el servidor de audio profesional JACK , deberemos inhibir su uso en Pulseadio, por ejemplo:
 
@@ -34,19 +34,25 @@ Si deseamos recoger en JACK los sonidos del Escritorio que seguirán apuntando a
     # Configura a Pulseaudio para enrutar por defecto cualquier audio (p.ej Youtube) a Jack:
     pacmd set-default-sink jack_out
 
-Todo lo anterior es a título informativo y está configurado en el script de arranque de FIRtro.
+Todo lo anterior es a título informativo, el **script de arranque de FIRtro lo resuelve automáticamente si detecta Pulseadio en el sistema**.
 
 # Servidor de audio JACK
 
 Jack es un sound server de baja latencia que proporciona conectividad de audio entre aplicaciones de procesado de audio y una interfaz de audio (tarjeta de sonido). Es un servidor orientado al audio profesional, estándar de facto en el mundo del audio Linux (http://jackaudio.org/).
-Ver uso con el comando man jackd.
-Las utilidades de audio del ecosistema Linux vienen adaptadas para el uso de I/O vía Jack.
-Jack dispone de comandos para hacer y listar conexiones entre sus puertos.
-jack_connect     puerto_source puerto_playback
-jack_disconnect  puerto_source puerto_playback
-jack_lsp -c	# listado de puertos con su conexión
 
-El script jack_conexiones.py  muestra con flechitas las conexiones establecidas, bajo demanda.
+Ver uso con el comando `man jackd`.
+
+Las utilidades de audio del ecosistema Linux vienen adaptadas para el uso de I/O vía Jack.
+
+Jack dispone de comandos para hacer y listar conexiones entre sus puertos.
+
+    jack_connect     puerto_source puerto_playback
+    jack_disconnect  puerto_source puerto_playback
+    jack_lsp -c      # listado de puertos con su conexión
+
+El script `jack_conexiones.py`  muestra con flechitas las conexiones establecidas, bajo demanda.
+
 Podemos operar dinámicamente sobre Jack, y ver cambios en las conexiones:
-En modo gráfico X windows con qjackctl Nota: necesitaremos un escritorio X local, o conectarnos al FIRtro con ssh -X firtro@IPdeFIRtro
-En un terminal de texto, con la herramienta njconnect (http://www.jackaudio.org/applications/). Para poder compilarla necesitaremos tener instalado el paquete libncurses-dev.
+
+- En modo gráfico X windows con qjackctl Nota: necesitaremos un escritorio X local, o conectarnos al FIRtro con ssh -X firtro@IPdeFIRtro
+- En un terminal de texto, con la herramienta njconnect (http://www.jackaudio.org/applications/). Para poder compilarla necesitaremos tener instalado el paquete libncurses-dev.
