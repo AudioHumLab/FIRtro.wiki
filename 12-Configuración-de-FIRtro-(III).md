@@ -113,9 +113,9 @@ Y siguiendo el procedimiento de arriba, también podemos monitorizar la salida d
 
     ecasignalview -f:f32,6 jack,brutefir null
 
-NOTA: el script **_ecasignalview.py_** facilita la sintaxis:
+NOTA: el script **ecasignalview.py** facilita la sintaxis:
 
-    ecasignalview.py brutefir  # monitoriza todas las vías
+    **ecasignalview.py** brutefir  # monitoriza todas las vías
 
 # Dither
 
