@@ -23,23 +23,27 @@ FIRtro también va ligado a MPD desde el inicio, que es software GPL (https://ww
 
 FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de manejar todos los subsistemas y un programa cliente se comunica con él pasándole comandos. La comunicación es por socket tcp/ip lo que facilita una localización distribuida.
 
-En cuanto a la __interfaz del usuario de FIRtro__:
+## La __interfaz del usuario de FIRtro__:
 
-Al tratarse de un proyecto HUM abierto, se sigue una filosofía “command line”, es decir todo se configura y se supervisa con comandos en un terminal.
-Los archivos de configuración son sencillos archivos de texto de tipo “.ini”.
-Los scripts que conforman el sistema FIRtro están escritos en Python.
-De cara al uso cotidiano, se dispone de herramientas gráficas y de un sistema de control orientado a un usuario final basado en una web cómodamente accesible desde cualquier navegador, por ejemplo un smartphone. También hay una interfaz basada en LIRC para mando a distancia IR (infrarojos).
-Como gestor de biblioteca de música, se ha elegido MPD por su universalidad. Cada usuario puede entonces usar su cliente mpd favorito, por ejemplo gmpc.
+- Al tratarse de un proyecto HUM abierto, se sigue una filosofía “command line”, es decir todo se configura y se supervisa con comandos en un terminal.
+- Los archivos de configuración son sencillos archivos de texto de tipo “.ini”.
+- Los scripts que conforman el sistema FIRtro están escritos en Python.
+- De cara al uso cotidiano, se dispone de herramientas gráficas y de un sistema de control **orientado a un usuario final** basado en una web cómodamente accesible desde cualquier navegador, por ejemplo un smartphone. También hay una interfaz basada en LIRC para mando a distancia IR (infrarojos).
+- Como gestor de biblioteca de música, se ha elegido MPD por su universalidad. Cada usuario puede entonces usar su cliente mpd favorito, por ejemplo gmpc.
 
 Ejemplo del cliente gmpc acceciendo a la biblioteca musical del servidor mpd:
 
 La web de control:
 
-Un poco de historia
+# Un poco de historia
 FIRtro es un sistema inicialmente desarrollado por Roberto Ripio, aka RR en www.che.es/uniforo, y recientemente con la colaboración de otros aficionados al audio HUM. Destaca el diseño con espíritu HUM extremo: desde la modularización inicial del S.O. (Gentoo) para máquinas con CPU limitada hasta el diseño de algoritmos matemáticos en lenguaje Octave para la generación de los filtros de audio -paquete  DSD (c)RR-.
+
 El FIRtro original se implementó sobre Linux Slax y Linux Gentoo por su modularidad, pero actualmente disponemos de PC con potencia suficiente para usar por ejemplo Linux Debian o Raspbian para Raspberry Pi.
+
 El nombre FIRtro es elegido conjuntamente por RR y mentero, foreros de www.che.es, con la siguiente idea inicial:
---------------------------- Documento histórico fundacional: ----------------------------------
+
+## Documento histórico fundacional:
+
 Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución.
 Programable desde un portátil externo, por conexión USB. 
 
@@ -52,15 +56,14 @@ Programable desde un portátil externo, por conexión USB.
 -Soft:
     - Instalación minima de Linux y programa FIRtro(c).
 
-Entradas
-    -USB
-    -RCA analógica estéreo
-    -SPDIF
+- Entradas
+    - USB
+    - RCA analógica estéreo
+    - SPDIF
 
-Salidas
-     -Ocho canales configurables.
+- Salidas
+    - Ocho canales configurables.
 
-Futuribles fuera del proyecto
-Disco duro
-Biblioteca de filtros bajables de la red.
-----------------------------------------------------------------------------------------------------
+- Futuribles fuera del proyecto
+    - Disco duro
+    - Biblioteca de filtros bajables de la red.
