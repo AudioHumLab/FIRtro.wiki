@@ -10,6 +10,7 @@ En todo caso es posible dejar una máquina “headless” (sin escritorio gráfi
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
 
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
+
 `sudo adduser firtro`
 `sudo usermod -a -G cdrom,audio,video,plugdev firtro`
 `sudo visudo`
@@ -21,20 +22,22 @@ Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrad
         `firtro`
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
-echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc
+`echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc`
 
 Otras variables de entorno:
-echo "# resaltado en color de codigo fuente con less" >> .bashrc
-echo "# less source highlighting" >> .bashrc
-echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc
-echo "export LESS=' -R '" >> .bashrc
 
-echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc
-echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc
+`echo "# resaltado en color de codigo fuente con less" >> .bashrc`
+`echo "# less source highlighting" >> .bashrc`
+`echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc`
+`echo "export LESS=' -R '" >> .bashrc`
+
+`echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc`
+`echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc`
 
 Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
-echo "set tabsize 4"    >> .nanorc
-echo "set tabstospaces" >> .nanorc
+
+`echo "set tabsize 4"    >> .nanorc`
+`echo "set tabstospaces" >> .nanorc`
 
 ## 1.2 Usuarios Linux
 Podemos considerar instalar FIRtro en una máquina Linux ya existente. En el apartado instalación del software de FIRtro se indica cómo.
