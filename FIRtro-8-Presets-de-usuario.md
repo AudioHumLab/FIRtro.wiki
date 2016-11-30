@@ -1,11 +1,11 @@
 # PRESETS de usuario
 Recientemente se ha incorporado a FIRtro presets de usuario, que permiten definir combinaciones de:
 
-- Vías a activar y coeffs* de filtrado que deben cargarse en cada una de las vías.
-- Atenuación y retardo que debe aplicarse a cada una de las vías.
-- Coeff* de drc a usar en el preset, también se admite desactivar la etapa drc.
-- EQ paramétrico (archivo xxx.peq) que se quiere aplicar.
-- Ajuste de balance.
+- **Vías a activar y coeffs\* de filtrado** que deben cargarse en cada una de las vías.
+- **Atenuación y retardo** que debe aplicarse a cada una de las vías.
+- **Coeff\* de drc** a usar en el preset, también se admite desactivar la etapa drc.
+- **EQ paramétrico** (archivo `xxx.peq`) que se quiere aplicar.
+- Ajuste de **balance**.
 
 * Nota: los coeff de filtrado seleccionables estarán cargados en la memoria de ejecución de Brutefir.
 
