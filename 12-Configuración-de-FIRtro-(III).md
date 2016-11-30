@@ -21,7 +21,7 @@ El equilibrio de ganancia SPL de todas las vías se debe conseguir jugando con l
 
 ## Ajustes en Brutefir:
 
-Podemos ajustar las salidas filter de Brutefir. El siguiente ejemplo corresponde al filtro de salida de un tweeter, en el que se ha necesitado atenuar 4.7 dB e invertir su polaridad.
+Podemos ajustar las salidas `filter` de Brutefir. El siguiente ejemplo corresponde al filtro de salida de un tweeter, en el que se ha necesitado atenuar 4.7 dB e invertir su polaridad.
 
     filter "f_hi_L" {
         from_filters: "f_drc_L";
@@ -46,7 +46,7 @@ También podemos usar ganancias de los DAC distintas de 0 dB, las podemos defini
     'DAC',6 = -0.00dB
     'DAC',7 = -0.00dB
 
-## Comentarios sobre la ganacia de los FIR diseñados
+# Comentarios sobre la ganacia de los FIR diseñados
 
 En cuanto a los pcm de filtros FIR de cruce de vía (también los FIR de drc), éstos tienen una ganancia intrínseca que puede diferir de ser  unitaria, dependiendo de cómo se hayan confeccionado. DSD proporciona ese valor. Ese valor debe trasladarse al parámetro `attenuation` de cada `coeff` declarado en `brutefir_config`, al objeto de que la convolución de ese `coeff` con la señal resulte de ganancia unitaria.
 
@@ -66,7 +66,7 @@ Esto se refleja en brutefir_config:
         attenuation: -9.8;
     };
 
-## Ganancia del PEQ (ecualizador paramétrico)
+# Ganancia del PEQ (ecualizador paramétrico)
 
 También debemos verificar la ganacia efectiva de un posible PEQ (eq paramétrico) que vayamos a usar. La ganacia resultante de la suma de varios filtros paramétricos puede exceder la unidad. Ello puede incurrir en **clipping digital** que será arrastrado a la entrada de Brutefir.
 
@@ -103,7 +103,7 @@ Ajustaremos la ganancia global del PEQ en el archivo `lspk/miAltavoz/MiPeq.peq` 
 
 El comando  control peq_reload  se encarga de procesar el ajuste realizado en MiPeq.peq.
 
-## Ganacia total
+# Ganacia total
 
 Brutefir es “inmune” a clippng interno entre sus distintas etapas, ya que calcula en coma flotante. El clipping puede ocurrir en la salida, que no debe superar 0 dBFS.
 
@@ -117,6 +117,6 @@ NOTA: el script **_ecasignalview.py_** facilita la sintaxis:
 
     ecasignalview.py brutefir  # monitoriza todas las vías
 
-## Dither
+# Dither
 
 En FIRtro se puede aplicar dither en Brutefir y en Jack, a criterio del usuario. Puede ser deseable aplicar dither en la interfaf de Jack hacia Alsa si el driver de tarjeta requiere reducción de la profundidad de bits (por ejemplo tarjetas usb). Ver la documentación de cada software para ver cómo.
