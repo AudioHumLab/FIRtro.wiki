@@ -119,31 +119,48 @@ Failed to connect to session bus for device reservation Unable to autolaunch a d
 En una máquina sin servidor X será necesario ajustar lo siguiente:
 
 1.- Declarar varibles de entorno del usuario firtro:
-echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
-2.- Editar:  sudo nano etc/dbus-1/system.conf insertando en <busconfig>…</busconfig> lo siguiente:
-<policy user="firtro"> 
-<allow own="org.freedesktop.ReserveDevice1.Audio0"/>
-<allow own="org.freedesktop.ReserveDevice1.Audio1"/>
-<allow own="org.freedesktop.ReserveDevice1.Audio2"/>
-<allow own="org.freedesktop.ReserveDevice1.Audio3"/>
-</policy> 
+
+`echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile`
+
+2.- Editar:  `sudo nano etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
+
+`<policy user="firtro"> `
+`<allow own="org.freedesktop.ReserveDevice1.Audio0"/>`
+`<allow own="org.freedesktop.ReserveDevice1.Audio1"/>`
+`<allow own="org.freedesktop.ReserveDevice1.Audio2"/>`
+`<allow own="org.freedesktop.ReserveDevice1.Audio3"/>`
+`</policy> `
 
 (nota: Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
+
 3.- Reiniciar el servicio:
-sudo service dbus restart
+
+`sudo service dbus restart`
+
 4.- Iniciar un nuevo login del usuario firtro y comprobar que jackd arranca:
-firtro@firtro:~ $ jackd -dalsa &    
-firtro@firtro:~ $ killall jackd   # para interrumpirlo
+
+`firtro@firtro:~ $ jackd -dalsa &    `
+
+`firtro@firtro:~ $ killall jackd   # para interrumpirlo`
+
 ## 4.4 Brutefir
+
 Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (xover), para DRC, el ajuste de niveles y delays y la ecualización básica de loudness y “room curves”.
-sudo apt-get install brutefir
+
+`sudo apt-get install brutefir`
+
 (i)  Brutefir es el proceso más exigente con el PC, se recomienda desactivar el swap de memoria a disco. Ver la guía del usuario: herramientas y troubleshooting.
-nano /etc/rc.local
-	swapoff -a
+
+`nano /etc/rc.local`
+
+	`swapoff -a`
 
 Editamos /home/firtro/.brutefir_defaults incluyendo lo siguiente:
-\n\#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
-\n\#y modulo "eq" para el EQ del preamplificador de FIRtro
+
+\#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
+
+\#y modulo "eq" para el EQ del preamplificador de FIRtro
+
 logic:
 
 "cli" { port: 3000; },
