@@ -45,6 +45,7 @@ El nombre FIRtro es elegido conjuntamente por RR y mentero, foreros de www.che.e
 ## Documento histórico fundacional:
 
 _Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución._
+
 _Programable desde un portátil externo, por conexión USB. _
 
 _- Hard: Caja negra_
@@ -54,21 +55,21 @@ _- Hard: Caja negra_
     _- Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
     _- Lector CD/DVD_
 
-_- Soft:_
+- Soft:
 
-    _- Instalación minima de Linux y programa FIRtro(c)._
+    - Instalación minima de Linux y programa FIRtro(c).
 
-_- Entradas_
+- Entradas
 
-    _- USB_
-    _- RCA analógica estéreo_
-    _- SPDIF_
+    - USB
+    - RCA analógica estéreo
+    - SPDIF
 
-_- Salidas_
+- Salidas
 
-    _- Ocho canales configurables._
+    - Ocho canales configurables.
 
-_- Futuribles fuera del proyecto_
+- Futuribles fuera del proyecto
 
-    _- Disco duro_
-    _- Biblioteca de filtros bajables de la red._
+    - Disco duro
+    - Biblioteca de filtros bajables de la red.
