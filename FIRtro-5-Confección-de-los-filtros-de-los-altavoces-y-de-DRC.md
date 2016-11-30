@@ -28,7 +28,7 @@ FIRtro ofrece una utilidad para importar el .txt de paramétricos proporcionado 
 
 Si se desea importar la IR de corrección de sala (.wav) proporcionada por Room EQ Wizard, DSD proporciona un script Octave para convertirla a .pcm  que será utilizable en el módulo Brutefir de FIRtro. También podemos recurrir a sox (la navaja suiza de los formatos de audio).
 
-### Traslado de los filtros confeccionados a la máquina FIRtro.
+## Traslado de los filtros confeccionados a la máquina FIRtro.
 
 Es habitual que el PC de trabajo para confeccinoar filtros FIR o cualquier programa como Room EQ Wizard sea externo al FIRtro. Para volcar los filtros elaborados, podemos usar un pendrive, pero  es más efectiva una herramienta sftp estándard como Filezilla, ya que FIRtro atiende conexiones ftp seguras (sftp).
 
