@@ -152,26 +152,25 @@ Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (
 (i)  Brutefir es el proceso más exigente con el PC, se recomienda desactivar el swap de memoria a disco. Ver la guía del usuario: herramientas y troubleshooting.
 
 `nano /etc/rc.local`
+    `swapoff -a`
 
-	`swapoff -a`
-
-Editamos /home/firtro/.brutefir_defaults incluyendo lo siguiente:
+Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
 
 \#modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
 
 \#y modulo "eq" para el EQ del preamplificador de FIRtro
 
-logic:
+> logic:
 
-"cli" { port: 3000; },
+> "cli" { port: 3000; },
 
-"eq"  {
-      #debug_dump_filter: "/home/firtro/.brutefir/rendered-%d";
-      {
-       coeff: "c_eq0", "c_eq1";
-       bands: 18.0, 20.0, 22.4, 25.0, 28.0, 32.0, 36.0, 40.0, 44.8, 50.0, 56.0, 63.0, 71.0, 80.0, 90.0, 100.0, 112.0, 126.0, 142.0, 160.0, 180.0, 200.0, 224.0, 250.0, 280.0, 320.0, 360.0, 400.0, 448.0, 500.0, 560.0, 630.0, 710.0, 800.0, 900.0, 1000.0, 1120.0, 1260.0, 1420.0, 1600.0, 1800.0, 2000.0, 2240.0, 2500.0, 2800.0, 3200.0, 3600.0, 4000.0, 4480.0, 5000.0, 5600.0, 6300.0, 7100.0, 8000.0, 9000.0, 10000.0, 11200.0, 12600.0, 14200.0, 16000.0, 18000.0, 20000.0, 22040.0;
-       };
-};
+> "eq"  {
+>       #debug_dump_filter: "/home/firtro/.brutefir/rendered-%d";
+>       {
+>        coeff: "c_eq0", "c_eq1";
+>        bands: 18.0, 20.0, 22.4, 25.0, 28.0, 32.0, 36.0, 40.0, 44.8, 50.0, 56.0, 63.0, 71.0, 80.0, 90.0, 100.0, 112.0, 126.0, 142.0, 160.0, 180.0, 200.0, 224.0, 250.0, 280.0, 320.0, 360.0, 400.0, 448.0, 500.0, 560.0, 630.0, 710.0, 800.0, 900.0, 1000.0, 1120.0, 1260.0, 1420.0, 1600.0, 1800.0, 2000.0, 2240.0, 2500.0, 2800.0, 3200.0, 3600.0, 4000.0, 4480.0, 5000.0, 5600.0, 6300.0, 7100.0, 8000.0, 9000.0, 10000.0, 11200.0, 12600.0, 14200.0, 16000.0, 18000.0, 20000.0, 22040.0;
+>        };
+> };
 
 ## 4.5 Ecasound
 Ecasound proporciona la facilidad de EQ paramétrico en FIRtro.
