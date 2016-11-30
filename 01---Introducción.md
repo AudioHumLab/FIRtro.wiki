@@ -33,7 +33,7 @@ FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de maneja
 
 Ejemplo del cliente gmpc acceciendo a la biblioteca musical del servidor mpd:
 
-xxxx
+![gmpc](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/gmpc.png)
 
 La web de control:
 
