@@ -13,7 +13,7 @@ Ajustaremos Brutefir a la capacidad de nuestra máquina:
 - Brutefir permite el particionado de la convolución. Es una mejora del algoritmo interno que se traduce en una menor latencia de procesamiento entre la entrada y la salida de una muestra de señal. Esto es a costa de un mayor esfuerzo %CPU.
 Cabe señalar que el uso de FIR de lp (lineal phase) introduce un rertardo ineludible en la señal debido a la correción temporal (de fase) que implementa. Este retardo no es causado por la CPU, es por la propia naturaleza de un filtro de fase lineal. Por contra un FIR de mp (minimum phase) no introduce retardo (solo la latencia del procesamiento). Tampoco introduce retardo un IIR, salvo la mínima latencia del cálculo DSP.
 
-Las entidades principales en Brutefir son:
+## Las entidades principales en Brutefir son:
 
 - **I/O Modules**. Usaremos su módulo JACK para definir una entrada y tantas salidas como necesitemos para nuestro altavoz multivía.
 - **Coeffs**. Brutefir puede cargar un banco de coeffients en formato .pcm que podrán ser aplicados en las etapas de filtrado (convolución).
