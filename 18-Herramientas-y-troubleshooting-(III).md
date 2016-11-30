@@ -54,5 +54,5 @@ El script `jack_conexiones.py`  muestra con flechitas las conexiones establecida
 
 Podemos operar dinámicamente sobre Jack, y ver cambios en las conexiones:
 
-- En modo gráfico X windows con qjackctl Nota: necesitaremos un escritorio X local, o conectarnos al FIRtro con ssh -X firtro@IPdeFIRtro
-- En un terminal de texto, con la herramienta njconnect (http://www.jackaudio.org/applications/). Para poder compilarla necesitaremos tener instalado el paquete libncurses-dev.
+- En modo gráfico X windows con `qjackctl`. Nota: necesitaremos un escritorio X local, o conectarnos al FIRtro con `ssh -X firtro@IPdeFIRtro`
+- En un terminal de texto, con la herramienta `njconnect` (http://www.jackaudio.org/applications/). Nota: no se distribuye en Debian, para poder compilar `njconnect` necesitaremos tener instalado el paquete `libncurses-dev.`
