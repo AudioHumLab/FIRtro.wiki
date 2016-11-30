@@ -115,7 +115,7 @@ Y siguiendo el procedimiento de arriba, también podemos monitorizar la salida d
 
 NOTA: el script **ecasignalview.py** facilita la sintaxis:
 
-    **ecasignalview.py** brutefir  # monitoriza todas las vías
+    ecasignalview.py brutefir  # monitoriza todas las vías
 
 # Dither
 
