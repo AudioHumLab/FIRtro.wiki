@@ -7,9 +7,7 @@ o bien
 
 	ssh usuario@ip_firtro
 
-En windows se puede usar la utilidad putty.
-
-	http://www.putty.org/
+En windows se puede usar la utilidad [Putty](http://www.putty.org/).
 
 # ﻿Conexión SSH con soporte X
 Con esta opción podremos ejecutar aplicaciones gráficas sin tener las X instaladas en el FIRtro
