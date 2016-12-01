@@ -60,7 +60,7 @@ A continuación comentamos **`resaltados`** los archivos que debemos incorporar 
 - La colección de archivos **`xxxx.pcm`** de `filtrado de cruce de vías` (o 'full range' para un sistema pasivo) para esta Fs=44100.
 - El archivo **`brutefir_config`**: es complejo y podemos generarlo con la herramienta descrita más adelante.
 - El archivo filters.ini es de uso interno, contiene la lista ordenada de todos los .pcm, es generado automáticamente por la herramienta referida. Sirve para referencia a la hora de confeccionar presets.ini. Muestra la ganancia de cada .pcm para comodidad.
-- Archivos **`xxx.pcm`** de `drc`. Con el fin de ordenar los archivos y de posibilitar un nombrado intuitivo, los .pcm de drc se han separado en subcarpetas. Una herramienta interna genera un **symlink** para compatibilidad con el mecanismo original de selección de filtros drc (comando drc N, ver la Guia del servidor y comandos.pdf). Ese mecanismo está cubierto actualmente con el mecanismo de selección de presets de usuario que se explica en secciones anteriores.
+- Archivos **`xxx.pcm`** de `drc`. Con el fin de ordenar los archivos y de posibilitar un nombrado intuitivo, los .pcm de drc se han separado en subcarpetas. Una herramienta interna genera un _symlink_ para compatibilidad con el mecanismo original de selección de filtros drc (comando drc N, ver la Guia del servidor y comandos.pdf). Ese mecanismo está cubierto actualmente con el mecanismo de selección de presets de usuario que se explica en secciones anteriores.
 
 El nombre de los archivos .pcm de las carpetas de drc deben empezar por L o R para identificar el canal.
 
