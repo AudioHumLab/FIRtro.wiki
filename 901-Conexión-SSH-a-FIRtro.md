@@ -1,7 +1,10 @@
 # Conexión SSH
 En OSX o Linux ya viene integrado, simplemente abrir un terminal y conectarse mediante el comando:
+
 	ssh ip_firtro
+
 o bien
+
 	ssh usuario@ip_firtro
 
 En windows se puede usar la utilidad putty.
