@@ -5,7 +5,7 @@ FIRtro es un paquete de software de tipo 'black box' para filtrar y ecualizar al
 
 Para informarse y debatir sobre FIRtro se recomienda el foro [www.che.es/uniforo](www.che.es/uniforo).
 
-Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/Gu%C3%ADa-de-Instalación).
+Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/04-Instalaci%C3%B3n-del-sistema-FIRtro).
 
 FIRtro es un proyecto de audio HUM, diseñado por Roberto Ripio y con la colaboración de otros aficionados en su estado actual. Su principal objetivo es beneficiarse de las técnicas digitales de procesamiento de señal (DSP) para el diseño y construcción de altavoces HUM.
 
