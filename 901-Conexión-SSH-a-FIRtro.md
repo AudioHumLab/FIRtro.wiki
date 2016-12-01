@@ -62,4 +62,4 @@ Notas:
 
 Para conexiones lentas, por ejemplo si se accede desde fuera de LAN, se puede habilitar compresion en la conexión SSH con el parámetro (-C):
 
-	ssh -C usuario@ip
+	ssh -C usuario@ip_firtro
