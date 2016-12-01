@@ -72,9 +72,9 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 * Un monitor del sistema:  htop
 * Un gestor de archivos: mc 
 * La utilidad de descompresión unzip.
-* El gestor de copias de seguridad  rsync 
-* El entorno interactivo Python  ipython 
-* La utilidad de automontaje de unidades USB  usbmount 
+* El gestor de copias de seguridad: rsync 
+* El entorno interactivo Python ipython 
+* La utilidad de automontaje de unidades USB usbmount 
 
     sudo apt-get install htop mc unzip rsync ipython usbmount
 
