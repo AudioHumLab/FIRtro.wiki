@@ -10,7 +10,9 @@ Los comandos disponibles están descritos en la **Guía del servidor y de comand
 
 # Web de control de FIRtro
 
-Basta abrir en un navegador la url `http://ipdelfirtro`
+Basta abrir en un navegador la url 
+
+    `http://ipdelfirtro`
 
 # Control mediante infrarrojos (LIRC)
 
