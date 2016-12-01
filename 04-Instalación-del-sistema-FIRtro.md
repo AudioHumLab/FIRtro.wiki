@@ -238,7 +238,7 @@ Instalar el módulo php para apache:
 
     sudo apt-get install libapache2-mod-php
 
-Si lo anterior no funcioa, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
+Si lo anterior no funciona, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
 
         aptitude search libapache2-mod-php
         p   libapache2-mod-php        - server-side, HTML-embedded …
