@@ -384,8 +384,9 @@ Para ello el usuario debe disponer en su “home” de una copia del archivo .mp
 
 Mplayer permite reproducir discos usando el lector CD de la máquina. También permite la recepción de canales DVB-T (TDT) equipando la máquina con una sintonizadora compatible.
 
-(i) NOTA: También es posible reproducir CDs y Unidades USB automáticamente con el servidor de audio MPD.
 Ver la Guia de instalación mplayer CD DVB y la Guía del Usuario para más información.
+
+(i) NOTA: También es posible reproducir CDs y Unidades USB automáticamente con el servidor de música MPD.
 
 ## 4.11 Mopidy
 
