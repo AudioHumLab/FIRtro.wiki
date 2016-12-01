@@ -32,7 +32,6 @@ Para no tener que poner el export DISPLAY=... cada vez que se inicia sesión, se
 	editar el fichero '.bashrc'
 	añadir la linea 'export DISPLAY=127.0.0.1:0.0'
 
-
 ## Configurar las X en la máquina cliente:
 
 Básicamente debemos disponer de un servidor gráfico Xming en Windows o Xquartz en OSX.
@@ -49,9 +48,11 @@ http://xquartz.macosforge.org/
 
 Independientemente del que se use, hay que hacer un par de ajustes previos de seguridad:
 
-    X11->Preferencias->Seguridad: Marcar autenticar conexiones y Permitir conexiones de clientes en red
+ 	X11->Preferencias->Seguridad: Marcar autenticar conexiones y Permitir conexiones de clientes en red
 
-A continuacion teclear en un terminal o bien hacer un script: xhost +127.0.0.1; ssh root@ip_firtro -R 6000/127.0.0.1/6000
+A continuacion teclear en un terminal o bien hacer un script:
+
+	xhost +127.0.0.1; ssh usuario@ip_firtro -R 6000/127.0.0.1/6000
 
 xhost -> Autoriza la maquina a usar X11
 ssh -> Abre una conexion SSH. Se redirecciona el trafico del puerto 6000 del firtro en la IP local (que es el que se usa para enlazar con el servidor X) al PC de control por el tunel SSH, tenga la IP que tenga el PC de control
