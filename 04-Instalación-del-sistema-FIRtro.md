@@ -1,12 +1,13 @@
 # 1 S.O. Linux
-Se recomienda la distro estable de Debian, u otra derivada de esta. Para una Raspberry Pi usaremos Raspbian.
-FIRtro es un sistema en principio “black box”, una caja dedicada al filtrado de altavoces y servidor de música controlable por la LAN del usuario..
 
-FIRtro no requiere escritorio X windows (servidor gráfico), pero si se desea tenerlo incluso una RPI moderna lo soporta sin penalizar el consumo de recursos.
+El proyecto FIRtro siempre ha sido hacer un aparato autónomo, una caja negra sin pantalla ni escritorio, dedicada al filtrado de altavoces y a ser un servidor de música.
 
-En todo caso es posible dejar una máquina “headless” (sin escritorio gráfico) y usar algunas aplicaciones gráficas, como por ejemplo qjackctl y python-matplotlib sin necesidad de equipar la máquina FIRtro con un servidor gráfico de escritorio (GDM en la jerga). En este caso las aplicaciones gráficas podrán “proyectarse” en una máquina remota que se conecte a FIRtro, ver OpenSSH más abajo.
+Se recomienda la distribución estable de Debian, u otra derivada de esta, preferiblemente sin escritorio. Para una Raspberry Pi usaremos Raspbian preferiblemente Lite (sin escritorio).
+
+FIRtro no requiere escritorio X windows (servidor gráfico), pero si se desea tenerlo, FIRtro puede estar "dentro" de un ordenador de uso general.
 
 ## 1.1 Instalación nueva
+
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
 
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
