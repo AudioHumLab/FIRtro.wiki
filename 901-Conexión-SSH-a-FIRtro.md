@@ -55,6 +55,7 @@ A continuacion teclear en un terminal o bien hacer un script:
 	xhost +127.0.0.1; ssh usuario@ip_firtro -R 6000/127.0.0.1/6000
 
 xhost -> Autoriza la maquina a usar X11
+
 ssh -> Abre una conexion SSH. Se redirecciona el trafico del puerto 6000 del firtro en la IP local (que es el que se usa para enlazar con el servidor X) al PC de control por el tunel SSH, tenga la IP que tenga el PC de control
 
 Notas:
