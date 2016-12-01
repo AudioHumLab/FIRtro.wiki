@@ -75,7 +75,8 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 * El gestor de copias de seguridad  rsync 
 * El entorno interactivo Python  ipython 
 * La utilidad de automontaje de unidades USB  usbmount 
-* sudo apt-get install htop mc unzip rsync ipython usbmount
+
+    sudo apt-get install htop mc unzip rsync ipython usbmount
 
 # 4 Paquetes de software necesarios para FIRtro
 
