@@ -12,7 +12,7 @@ Los comandos disponibles están descritos en la **Guía del servidor y de comand
 
 Basta abrir en un navegador la url 
 
-    `http://ipdelfirtro`
+    http://ipdelfirtro
 
 # Control mediante infrarrojos (LIRC)
 
