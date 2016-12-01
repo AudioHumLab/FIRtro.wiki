@@ -1,5 +1,12 @@
 # Conexión SSH
-ToDo
+En OSX o Linux ya viene integrado, simplemente abrir un terminal y conectarse mediante el comando:
+	ssh ip_firtro
+o bien
+	ssh usuario@ip_firtro
+
+En windows se puede usar la utilidad putty.
+
+	http://www.putty.org/
 
 # ﻿Conexión SSH con soporte X
 Con esta opción podremos ejecutar aplicaciones gráficas sin tener las X instaladas en el FIRtro
@@ -45,33 +52,8 @@ Independientemente del que se use, hay que hacer un par de ajustes previos de se
 
 A continuacion teclear en un terminal o bien hacer un script: xhost +127.0.0.1; ssh root@ip_firtro -R 6000/127.0.0.1/6000
 
-Un poco de historia:
-
-	1- Abrir un terminal o xterm
-	2- xhost +ip_firtro (autoriza la maquina a usar X11)
-	3- ssh  usuario@[IP_FIRtro]
-	4- export DISPLAY=[IP_PC]:0.0
-
-En teoría se podría hacer directamente:
-
-	1- Abrir un terminal o xterm
-	2- ssh -YC usuario@[IP_FIRtro] (ojo, según versión de SSH puede ser con -X.)
-	3- export DISPLAY=[IP_PC]:0.0
-
-Pero a mi sin el xhost no funciona, supongo que será por la configuración de seguridad.
-
-Como hacer para que me pueda conectar desde un PC que tenga IP dinámica. Hay que hacer un tunel sobre el SSH. Suponiendo la IP del FIRtro 192.168.1.160:
-
-	1- En el PC desde el que me voy a conectar hago un script que lance:
-	1.1- xhost +127.0.0.1
-	1.2- ssh root@192.168.1.160 -R 6000/127.0.0.1/6000
-
-O todo en una orden, que es lo que uso:
-
-	xhost +127.0.0.1; ssh root@192.168.1.160 -R 6000/127.0.0.1/6000
-
-De esta manera redirecciono el trafico del puerto 6000 del firtro en la IP local (que es el que se usa para enlazar con el servidor X) al PC de control por el tunel SSH, tenga la IP que tenga el PC de control
-
+xhost -> Autoriza la maquina a usar X11
+ssh -> Abre una conexion SSH. Se redirecciona el trafico del puerto 6000 del firtro en la IP local (que es el que se usa para enlazar con el servidor X) al PC de control por el tunel SSH, tenga la IP que tenga el PC de control
 
 Notas:
 
