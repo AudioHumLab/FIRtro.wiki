@@ -105,7 +105,7 @@ El comando  control **`peq_reload`** se encarga de procesar el ajuste realizado 
 
 # Ganancia total
 
-Brutefir es “inmune” a clippng interno entre sus distintas etapas, ya que calcula en coma flotante. El clipping puede ocurrir en la salida, que no debe superar 0 dBFS.
+Brutefir es “inmune” a clipping interno entre sus distintas etapas, ya que calcula en coma flotante. El clipping puede ocurrir en la salida, que no debe superar 0 dBFS.
 
 Brutefir dispone de “peak warnings” visualizables en la consola del server de FIRtro, ver más abajo **Herramientas Brutefir**.
 
