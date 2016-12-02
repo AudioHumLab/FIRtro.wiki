@@ -23,7 +23,7 @@ FIRtro también va ligado a MPD desde el inicio, que es software GPL (https://ww
 
 FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de manejar todos los subsistemas y un programa cliente se comunica con él pasándole comandos. La comunicación es por socket tcp/ip lo que facilita una localización distribuida.
 
-## La __interfaz del usuario de FIRtro__:
+# La __interfaz del usuario de FIRtro__:
 
 - Al tratarse de un proyecto HUM abierto, se sigue una filosofía “command line”, es decir todo se configura y se supervisa con comandos en un terminal.
 - Los archivos de configuración son sencillos archivos de texto de tipo “.ini”.
@@ -31,9 +31,11 @@ FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de maneja
 - De cara al uso cotidiano, se dispone de herramientas gráficas y de un sistema de control **orientado a un usuario final** basado en una web cómodamente accesible desde cualquier navegador, por ejemplo un smartphone. También hay una interfaz basada en LIRC para mando a distancia IR (infrarojos).
 - Como gestor de biblioteca de música, se ha elegido MPD por su universalidad. Cada usuario puede entonces usar su cliente mpd favorito, por ejemplo gmpc.
 
-La web de control:
+## La web de control:
 
 ![Web de control](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/control%20web.png)
+
+## Clientes del servidor de música MPD
 
 Ejemplo del cliente gmpc acceciendo a la **biblioteca musical del servidor mpd**:
 
