@@ -23,8 +23,12 @@ Se definen en el archivo **`/home/firtro/lspk/mialtavoz/presets.ini`** (es un ar
 
 Ver ejemplo en anexos.
 
-## Selección de prestes
+## Selección de presets
 
-Se seleccionan mediante la web o mediante un comando `control preset nombrePreset`
+Se seleccionan mediante un comando
+
+    control preset nombrePreset
+
+O mediante la web:
 
 ![Presets Web Page](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/presets%20web%20page.PNG)
