@@ -1,3 +1,7 @@
+# Block Diagram
+
+![Block Diagram](https://github.com/AudioHumLab/FIRtro/raw/master/doc/screenshots/block%20diagram.png)
+
 # FIRtro features:
 
 - Community and user support (www.che.es/uniforo)
@@ -34,7 +38,3 @@
 - DSD Over PCM support, for non Direct-DSD compatible hardware (as per MPD facilities)
 - Mount CIFS and NFS Network Attached Storage.
 - Installation is based on GitHub repository.
-
-# Block Diagram
-
-![Block Diagram](https://github.com/AudioHumLab/FIRtro/raw/master/doc/screenshots/block%20diagram.png)
