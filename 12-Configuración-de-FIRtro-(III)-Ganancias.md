@@ -103,7 +103,7 @@ Ajustaremos la ganancia global del PEQ en el archivo `lspk/miAltavoz/MiPeq.peq` 
 
 El comando  control **`peq_reload`** se encarga de procesar el ajuste realizado en MiPeq.peq.
 
-# Ganacia total
+# Ganancia total
 
 Brutefir es “inmune” a clippng interno entre sus distintas etapas, ya que calcula en coma flotante. El clipping puede ocurrir en la salida, que no debe superar 0 dBFS.
 
