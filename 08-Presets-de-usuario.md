@@ -1,4 +1,5 @@
 # PRESETS de usuario
+
 Recientemente se ha incorporado a FIRtro presets de usuario, que permiten definir combinaciones de:
 
 - **Vías a activar y coeffs\* de filtrado** que deben cargarse en cada una de las vías.
@@ -20,4 +21,10 @@ Ejemplos de uso:
 
 Se definen en el archivo **`/home/firtro/lspk/mialtavoz/presets.ini`** (es un archivo de texto de estructura tipo “ini”).
 
-Ver ejemplo en anexos. 
+Ver ejemplo en anexos.
+
+## Selección de prestes
+
+Se seleccionan mediante la web o mediante un comando `control preset nombrePreset`
+
+![Presets Web Page](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/presets%20web%20page.PNG)
