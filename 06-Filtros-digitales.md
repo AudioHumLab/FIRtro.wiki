@@ -1,9 +1,12 @@
 # FIR
-Los filtros empleados en FIRtro son FIR. En FIRtro los FIR están materializados en archivos .pcm que contienen una secuencia de “taps” que conforma una IR (Impulse Response) finita (de cierta longitud o “taps”).
+
+Los filtros empleados en FIRtro son FIR.
+
+En FIRtro los FIR están materializados en archivos .pcm que contienen una secuencia de “taps” que conforma una IR (Impulse Response) finita (de cierta longitud o “taps”).
 
 La señal de entrada, muestreada y codificada también en PCM, será alterada (filtrada) con la secuencia FIR, por el mecanismo de convolución. La longitud de la secuencia (p.ej 32K o  64K) define la resolución en bajas frecuencias (graves) y la demanda de procesado %CPU.
 
-El encargado de convolver la señal  con los FIR es **Brutefir**.
+El encargado de convolver la señal  con los FIR es **Brutefir**. Normalmente diseñaremos los filtros FIR con [**DSD**](https://github.com/rripio/DSD).
 
 # IIR
 
