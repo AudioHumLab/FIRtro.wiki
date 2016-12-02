@@ -18,7 +18,7 @@ También podemos considerar algunas herramientas para confección de filtros:
 
 ## DSD 
 
-DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. DSD ecualiza la respuesta del altavoz de forma automática a partir de una medida cuasi anecoica.
+DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. **DSD ecualiza la respuesta del altavoz de forma automática a partir de una medida cuasi anecoica**.
 
 ## Room EQ Wizard
 
