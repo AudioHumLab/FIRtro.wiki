@@ -55,7 +55,7 @@ Ejemplo de cliente MPaD
 
 ![MPaD](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/MPaD.png)
 
-La web de [Mopidy](https://docs.mopidy.com/en/latest/clients/) es un buen sitio para más información sobre las posibilidades de clientes MPD. [https://docs.mopidy.com/en/latest/](Mopidy) es un proyecto muy interesante, es un servidor musical MPD y HTTP.
+La documentación de [Mopidy](https://docs.mopidy.com/en/latest/clients/) es un buen sitio para buscar más información sobre posibles clientes MPD. [Mopidy](https://www.mopidy.com/) es un proyecto muy interesante, es un servidor musical MPD y HTTP escrito en python, con múltiples plugings para usar diversos servicios como fuentes de música.
 
 # Un poco de historia
 FIRtro es un sistema inicialmente desarrollado por Roberto Ripio, aka RR en www.che.es/uniforo, y recientemente con la colaboración de otros aficionados al audio HUM. Destaca el diseño con espíritu HUM extremo: desde la modularización inicial del S.O. (Gentoo) para máquinas con CPU limitada hasta el diseño de algoritmos matemáticos en lenguaje Octave para la generación de los filtros de audio -paquete  DSD (c)RR-.
