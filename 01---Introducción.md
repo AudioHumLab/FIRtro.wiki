@@ -3,7 +3,7 @@
 
 FIRtro es un paquete de software de tipo 'black box' para filtrar y ecualizar altavoces activos, también para ecualización de sala (DRC).  Dispone de funciones de preamplificador (control de volumen calibrable con Loudness ISO 226:2003 y selección de fuentes analógicas y digitales).
 
-El proyecto FIRtro siempre ha sido hacer un aparato autónomo, una caja negra sin pantalla ni escritorio, dedicada al filtrado de altavoces y a ser un servidor de música.
+El proyecto siempre ha sido hacer un aparato autónomo, una caja negra sin pantalla ni escritorio, dedicada al filtrado de altavoces y a ser un servidor de música.
 
 Para informarse y debatir sobre FIRtro se recomienda el foro [www.che.es/uniforo](www.che.es/uniforo).
 
