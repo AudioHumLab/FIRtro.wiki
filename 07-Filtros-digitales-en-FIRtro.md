@@ -6,7 +6,7 @@ FIRtro puede adaptarse para activar cualquiera de sus etapas de filtrado:
 - Etapa de DRC FIR en Brutefir
 - Etapa de EQ Paramétrico IIR en Ecasound
 
-La funcionalidad de presets facilita cualquier configuración que se desee implementar.
+La funcionalidad de "Presets de Usuario" facilita cualquier configuración que se desee implementar.
 
 # Los filtros FIR de cruce de vías (xover)
 
