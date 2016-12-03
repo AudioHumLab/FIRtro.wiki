@@ -20,7 +20,7 @@ FIRtro al arranque hace uso del módulo `soundcards.py` que asegura la **correct
 
 Para ver y modificar los ajustes de la tarjeta
 
-    amixer -D hw:MiTarjeta argumentos...
+    alsamixer -D hw:MiTarjeta argumentos...
 
 Para salvar la configuración de una tarjeta de sonido:
 
