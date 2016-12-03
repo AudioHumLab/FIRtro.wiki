@@ -1,5 +1,7 @@
 # Anexo: ejemplo 2 vías con etapa DRC.
 
+`brutefir_config` generado con el script **`brutefir_config.py`**
+
 Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
 
     # ------------------------------
