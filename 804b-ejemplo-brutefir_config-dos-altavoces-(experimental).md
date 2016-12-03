@@ -1,6 +1,16 @@
-# Ejemplo2
+# Anexo: ejemplo dos altavoces (experimental)
 
-Ejemplo de archivo `~/lspk/altavoz/44100/brutefir_config` generado con el script **`brutefir_config.py`**
+En este caso disponemos de una tarjeta de 8 canales y dos juegos de altavoces que podremos activar gracias a las oportunas definiciones en un archivo "presets.ini" (presets de usuario).
+
+NOTA: en esta aplicación, toda la configuración residirá en un único directorio de "altavoz" con la particularidad de haber realmente dos juegos de altavoces:
+
+- Un altavoz "full range" está conectado a dos puertos de salida. 
+- Otro altavoz de dos vías está conectado a cuatro puertos.
+- Un subwoofer está conectado a otro puerto.
+
+Esta es una configuración experimental. Por ejemplo, el subwoofer puede ser compartido con uno u otro altavoz, o puede ser desactivado.
+
+`brutefir_config` generado con el script **`brutefir_config.py`**
 
     # ------------------------------
     # ------ GENERAL SETTINGS ------
