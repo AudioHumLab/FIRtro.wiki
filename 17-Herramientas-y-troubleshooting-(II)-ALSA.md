@@ -26,6 +26,7 @@ Para salvar la configuración de una tarjeta de sonido:
 
     alsactl --file /home/firtro/audio/asound.MiTarjeta store MiTarjeta
 
+### El comando amixer
 Ver la documentación de `amixer` con el comando `man amixer`. Este comando es de bajo nivel y da acceso a todas las funciones que permite el driver ALSA sobre la tarjeta. Es interesante por ejemplo para los ajustes de reloj.
 
 Cada tarjeta es diferente y por tanto son diferentes los controles disponibles en `amixer`. En general, las tarjetas de uso doméstico disponen de controles como 'Master', 'Front', etc, y las tarjetas de tipo profesional tienen controles del tipo 'ADC', 'DAC', etc...
