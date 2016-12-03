@@ -8,6 +8,8 @@ Para ajustar los niveles y switches de la tarjeta:
 
     alsamixer -D hw:MiTarjeta
 
+![alsamixer](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/alsamixer1.png)
+
 - Llevar al máximo los sliders de `alsamixer` y delegar los ajustes niveles relativos de cada vía en `brutefir_config`.
 - ATENCION: algunas tarjetas se quedan en mute `[MM]`, presionar M en el slider correspondiente para quitar el mute `[OO]`. FIRtro se ocupa de cargar un ajuste del mixer alsa en cada arranque.
 - Se recomienda atenuar la vía de agudos con un atenuador de línea fijo y pasivo (antes del amplificador). Luego un ajuste fino en brutefir.
