@@ -1,4 +1,4 @@
-# Anexo: ejemplo 2 vías con etapa DRC.
+# Anexo: ejemplo dos vías con etapa DRC.
 
 `brutefir_config` generado con el script **`brutefir_config.py`**
 
