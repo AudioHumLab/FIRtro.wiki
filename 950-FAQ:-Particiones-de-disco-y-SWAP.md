@@ -12,7 +12,7 @@ Sobre swap podemos comentar:
 
 - Es casi imposible que FIRtro consuma la RAM disponible en los ordenadores de hoy en día, incluso una RPI de 512M tiene margen, y la de 1G va sobradísima.
 
-- La existencia de una partición swap no interfiere, pero si por ejemplo tenemos un disco SSD muy rápido pero con pocos "Gigas" disponibles, nos interesa optar por no dedicar ninguna partición para Linux Swap.
+- La existencia de una partición swap no interfiere, pero si por ejemplo tenemos un disco con pocos "Gigas" disponibles, nos interesa optar por no dedicar ninguna partición para Linux Swap.
 
 El programa de instalación de Linux que acompaña a Ubuntu, Lubuntu y otros derivados, da varias opciones:
 
