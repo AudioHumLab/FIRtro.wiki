@@ -18,11 +18,11 @@ Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrad
 
     sudo usermod -a -G cdrom,audio,video,plugdev firtro`
 
-    sudo visudo
+    sudo visudo  # añadir una de las siguientes lineas
 
-        firtro ALL=(ALL) ALL		-> Pide password
+        firtro ALL=(ALL) ALL		#  -> Pide password
 
-        firtro ALL=(ALL) NOPASSWD:ALL	-> No pide password
+        firtro ALL=(ALL) NOPASSWD:ALL	#  -> No pide password
 
     sudo nano /etc/hosts
 
