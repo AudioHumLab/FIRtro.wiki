@@ -1,3 +1,8 @@
+## FAQ: ¿debo separar la partición /home?
+
+Esta es una recomendación típica para sistemas Linux complejos. Normalmente no necesitaremos separar particiones para los archivos de usuario, podemos dejar que la totalidad del sistema de archivos **` / `** del nuevo Linux se instale 
+en una única partición.
+
 ## FAQ: No quiero instalar la partición de SWAP 
 
 La partición de disco Linux Swap es un recurso para en caso de que se agote la memoria RAM de ejecución de programas, se recurre al disco duro. Esto ocasina que los procesos puedan dar "tirones". 
