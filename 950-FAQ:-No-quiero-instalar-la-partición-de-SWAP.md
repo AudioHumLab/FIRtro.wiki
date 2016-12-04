@@ -1,10 +1,12 @@
 ## FAQ: No quiero instalar la partición de SWAP 
 
-El swap es un recurso para en caso de que se agote la memoria RAM de ejecución de programas, se recurre al disco duro. Esto ocasina que los procesos puedan dar "tirones". 
+La partición de disco Linux Swap es un recurso para en caso de que se agote la memoria RAM de ejecución de programas, se recurre al disco duro. Esto ocasina que los procesos puedan dar "tirones". 
 
 Es casi imposible que FIRtro consuma la RAM disponible en los ordenadores de hoy en día, incluso una RPI de 512M tiene mucho margen, y la de 1G va sobradísima.
 
 Si por ejemplo tenemos un disco SSD muy rápido pero con pocos "Gigas" disponibles, nos intereesa optar por no dedicar ninguna partición para Linux Swap.
+
+Brutefir recomienda desactivar swap, ver el capítulo de instalación para ver cómo desactivarlo.
 
 El programa de instalación de Linux que acompaña a Ubuntu, Lubuntu y otros derivados, da varias opciones:
 
