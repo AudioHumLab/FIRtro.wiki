@@ -6,7 +6,7 @@ Se recomienda la distribución estable de Debian, u otra derivada de esta, prefe
 
 FIRtro no requiere escritorio X windows (servidor gráfico), pero si se desea tenerlo, FIRtro puede estar "dentro" de un ordenador de uso general.
 
-Los criterios para instalar Linux en un ordenador con o sin otro S.O. exceden esta guía, no obstante **[aquí](https://github.com/AudioHumLab/FIRtro/wiki/950-FAQ:-Particiones-de-disco-y-SWAP)** comentamos algunas cosas.
+Los criterios para instalar Linux en un ordenador con o sin otro S.O. exceden esta guía, no obstante **[aquí](https://github.com/AudioHumLab/FIRtro/wiki/950-FAQ:-Particiones-de-disco-y-SWAP)** comentamos algunas cosas sobre el particionado del disco duro.
 
 ## 1.1 Nueva instalación Linux
 
