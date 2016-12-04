@@ -1,7 +1,6 @@
 ## FAQ: ¿debo separar la partición /home?
 
-Esta es una recomendación típica para sistemas Linux complejos. Normalmente no necesitaremos separar particiones para los archivos de usuario, podemos dejar que la totalidad del sistema de archivos **` / `** del nuevo Linux se instale 
-en una única partición.
+Esta es una recomendación típica para sistemas Linux complejos. Normalmente no necesitaremos separar particiones para los archivos de usuario, podemos dejar que la totalidad del sistema raiz de archivos **` / `** del nuevo Linux se instale en una única partición.
 
 ## FAQ: No quiero instalar la partición de SWAP 
 
