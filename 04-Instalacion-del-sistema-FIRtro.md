@@ -159,7 +159,9 @@ Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
 
     # modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
     # y modulo "eq" para el EQ del preamplificador de FIRtro
+
     logic:
+
     "cli" { port: 3000; },
 
     "eq"  {
