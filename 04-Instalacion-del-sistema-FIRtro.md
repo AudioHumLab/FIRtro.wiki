@@ -408,19 +408,19 @@ Que se reduce a:
 
 1. Add the Spotify repository signing key to be able to verify downloaded packages
 
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys BBEBDCB318AD50EC6865090613B00F1FD2C19886
+    `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys BBEBDCB318AD50EC6865090613B00F1FD2C19886`
 
 2. Add the Spotify repository
 
-    echo deb http://repository.spotify.com stable non-free | sudo tee /etc/apt/sources.list.d/spotify.list
+    `echo deb http://repository.spotify.com stable non-free | sudo tee /etc/apt/sources.list.d/spotify.list`
 
 3. Update list of available packages
 
-    sudo apt-get update
+    `sudo apt-get update`
 
 4. Install Spotify
 
-   sudo apt-get install spotify-client
+   `sudo apt-get install spotify-client`
 
 
 ## 4.13 Carpetas de red SMB (samba)
@@ -430,7 +430,7 @@ Que se reduce a:
 
         //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
 
-Las credenciales las guardamos en /root
+Las credenciales las guardamos en /root para ello debemos emular ser root (el administrador):
 
     sudo su
     cd
@@ -438,7 +438,17 @@ Las credenciales las guardamos en /root
     echo password=mywindowspassword >> .smbpasswd
     chmod 600 .smbpasswd
     exit
+
+Preparamos el directorio de montaje del NAS, y lo montamos:
+
     sudo mkdir /mnt/nas_music
     sudo mount -a
 
-Ahora tendremos acceso al disco en red.
+Ahora tendremos acceso al disco en red en `/mnt/nas_music`
+
+Para comodidad podemos "linkarlo" en nuestro directorio home:
+
+    sudo ln -s /mnt/nas_music /home/firtro/music/nas
+
+Así tendremos acceso a la música del NAS en nuestra carpeta `/home/firtro/music/nas`
+
