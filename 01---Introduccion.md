@@ -94,7 +94,7 @@ _Programable desde un portátil externo, por conexión USB._
 
 - _Salidas_
 
-    _- _Ocho canales configurables._
+    - _Ocho canales configurables._
 
 - _Futuribles fuera del proyecto_
 
