@@ -73,14 +73,14 @@ En ese mensaje se establecía lo siguiente:
 
 _Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución._
 
-_Programable desde un portátil externo, por conexión USB. _
+_Programable desde un portátil externo, por conexión USB._
 
 - _Hard: Caja negra_
 
     - _Tarjeta base Pentium (?) y sin ventilador_
-    _- _Fuente de alimentación_
-    _- _Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
-    _- _Lector CD/DVD_
+    - _Fuente de alimentación_
+    - _Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
+    - _Lector CD/DVD_
 
 - _Soft:_
 
@@ -88,9 +88,9 @@ _Programable desde un portátil externo, por conexión USB. _
 
 - _Entradas_
 
-    _- _USB_
-    _- _RCA analógica estéreo_
-    _- _SPDIF_
+    - _USB_
+    - _RCA analógica estéreo_
+    - _SPDIF_
 
 - _Salidas_
 
