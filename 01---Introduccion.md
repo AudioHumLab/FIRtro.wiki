@@ -75,28 +75,28 @@ _Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DC
 
 _Programable desde un portátil externo, por conexión USB. _
 
-_- Hard: Caja negra_
+- _Hard: Caja negra_
 
-    _- Tarjeta base Pentium (?) y sin ventilador_
-    _- Fuente de alimentación_
-    _- Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
-    _- Lector CD/DVD_
+    - _Tarjeta base Pentium (?) y sin ventilador_
+    _- _Fuente de alimentación_
+    _- _Tarjeta de sonido en condiciones (tal vez con su propia fuente)_
+    _- _Lector CD/DVD_
 
-_- Soft:_
+- _Soft:_
 
-    _- Instalación minima de Linux y programa FIRtro(c)._
+    - _Instalación minima de Linux y programa FIRtro(c)._
 
-_- Entradas_
+- _Entradas_
 
-    _- USB_
-    _- RCA analógica estéreo_
-    _- SPDIF_
+    _- _USB_
+    _- _RCA analógica estéreo_
+    _- _SPDIF_
 
-_- Salidas_
+- _Salidas_
 
-    _- Ocho canales configurables._
+    _- _Ocho canales configurables._
 
-_- Futuribles fuera del proyecto_
+- _Futuribles fuera del proyecto_
 
-    _- Disco duro_
-    _- Biblioteca de filtros bajables de la red._
+    - _Disco duro_
+    - _Biblioteca de filtros bajables de la red._
