@@ -65,7 +65,7 @@ El FIRtro original se implementó sobre Linux Slax y Linux Gentoo por su modular
 El nombre FIRtro es elegido conjuntamente por RR y mentero, foreros de www.che.es, con la siguiente idea inicial:
 
 ## Documento histórico fundacional:
-El proyecto se inició con un mensaje en el [foro de che](http://www.che.es/uniforo/viewtopic.php?t=153):
+El proyecto se inició formalmente el 11 de diciembre de 2005 con un mensaje en el [foro de che](http://www.che.es/uniforo/viewtopic.php?t=153):
 
 [http://www.che.es/uniforo/viewtopic.php?t=153](http://www.che.es/uniforo/viewtopic.php?t=153)
 
