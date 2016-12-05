@@ -65,6 +65,10 @@ El FIRtro original se implementó sobre Linux Slax y Linux Gentoo por su modular
 El nombre FIRtro es elegido conjuntamente por RR y mentero, foreros de www.che.es, con la siguiente idea inicial:
 
 ## Documento histórico fundacional:
+El proyecto se inició con un mensaje en el [foro de che](http://www.che.es/uniforo/viewtopic.php?t=153):
+[http://www.che.es/uniforo/viewtopic.php?t=153](http://www.che.es/uniforo/viewtopic.php?t=153)
+
+En ese mensaje se establecía lo siguiente:
 
 Sistema estéreo con posibilidad de utilización de FIR, IIR, ecualización, DCR, y básicamente cualquier cosa que se pueda  hacer por convolución.
 
