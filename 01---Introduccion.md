@@ -9,7 +9,7 @@ Para informarse y debatir sobre FIRtro se recomienda el foro [www.che.es/uniforo
 
 Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/04-Instalaci%C3%B3n-del-sistema-FIRtro).
 
-FIRtro es un proyecto de audio HUM, comenzado por Roberto Ripio y con la colaboración de otros aficionados. En su estado actual incorpora desarrollos de Alberto Miguélez y Rafael Sánchez. Su principal objetivo es beneficiarse de las técnicas digitales de procesamiento de señal (DSP) para el diseño y construcción de altavoces HUM.
+FIRtro es un proyecto de audio HUM, diseñado inicialmente por Roberto Ripio, con la colaboración de otros aficionados. En su estado actual incorpora desarrollos de Alberto Miguélez y Rafael Sánchez. Su principal objetivo es beneficiarse de las técnicas digitales de procesamiento de señal (DSP) para el diseño y construcción de altavoces HUM.
 
 El DSP se implementa en un PC o un microordenador a base de algortimos abiertos GPL. La infraestructura natural es un entorno Linux. RR proporciona unos algoritmos para DSP con FIRs de diseño propio (https://github.com/rripio/DSD). También se usan otras herramientas de audio disponibles con licencia GPL.
 
