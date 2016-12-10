@@ -39,15 +39,10 @@ Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 Otras variables de entorno:
 
     echo "# resaltado en color de codigo fuente con less" >> .bashrc
-
     echo "# less source highlighting" >> .bashrc
-
     echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc
-
     echo "export LESS=' -R '" >> .bashrc
-
     echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc
-
     echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc
 
 Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
