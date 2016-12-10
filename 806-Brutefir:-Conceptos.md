@@ -98,14 +98,14 @@ Este esquema se correspondería con el siguiente contenido en un archivo **`brut
 La sección **`outputs`** define 4 salidas, que en Brutefir quedan referenciadas internamente como:
 `"out_LO_L"`  `"out_LO_R"`  `"out_HI_L"`  `"out_HI_R"`
 
-Como usamos el módulo de salida hacia **JACK**, podemos definir en `{ ports: ... ... }` la correspondencia con los puertos de Jack y el nombre que tendrán en Jack nuestras salidas de Brutefir:
+Usamos el módulo de salida hacia **JACK**. El bloque `{ ports: ../.. ../.. ../.. ../.. }` define la correspondencia de conexión con los puertos de Jack y el nombre que tendrán en Jack nuestras salidas de Brutefir:
 
     Puerto leible                 Puerto escribible
     de Brutefir                   de la tarjeta (system)
     -----------------             ----------------------
-    brutefir:out_LO_L      -->--  system:playback_1
-    brutefir:out_LO_R      -->--  system:playback_2
-    brutefir:out_HI_L      -->--  system:playback_3
-    brutefir:out_HI_R      -->--  system:playback_4
+    brutefir:low_L       -->--    system:playback_1
+    brutefir:low_R       -->--    system:playback_2
+    brutefir:high_L      -->--    system:playback_3
+    brutefir:high_R      -->--    system:playback_4
 
 
