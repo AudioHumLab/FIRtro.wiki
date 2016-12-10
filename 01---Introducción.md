@@ -7,7 +7,7 @@ El proyecto siempre ha sido hacer un aparato autónomo, una caja negra sin panta
 
 Para informarse y debatir sobre FIRtro se recomienda el foro [www.che.es/uniforo](www.che.es/uniforo).
 
-Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/04-Instalacion-del-sistema-FIRtro).
+Para instalar FIRtro por favor consultar la [Guía de Instalación](https://github.com/AudioHumLab/FIRtro/wiki/04-Instalaci%C3%B3n-del-sistema-FIRtro).
 
 FIRtro es un proyecto de audio HUM, diseñado inicialmente por Roberto Ripio, con la colaboración de otros aficionados. En su estado actual incorpora desarrollos de Alberto Miguélez y Rafael Sánchez. Su principal objetivo es beneficiarse de las técnicas digitales de procesamiento de señal (DSP) para el diseño y construcción de altavoces HUM.
 
