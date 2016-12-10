@@ -21,7 +21,7 @@ En cada carpeta de Fs también está el archivo **`brutefir_config`** que entre 
 El filtrado de DRC basado en FIR también se basa en archivos .pcm localizados en subcarpetas.
 Ver más adelante **Configuración de FIRtro**.
 
-# Filtros IIR (el EQ paramétrico)
+# Los filtros opcionales IIR (el EQ paramétrico)
 
 Opcionalmente podemos usar el EQ paramétrico, por ejemplo para hacer DRC.
 
