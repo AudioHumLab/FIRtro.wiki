@@ -38,18 +38,17 @@ Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
 Otras variables de entorno:
 
-    echo "# resaltado en color de codigo fuente con less" >> .bashrc
-    echo "# less source highlighting" >> .bashrc
-    echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> .bashrc
-    echo "export LESS=' -R '" >> .bashrc
-    echo "# esto evita la aparicion de archivos .pyc .pyo" >> .bashrc
-    echo "export PYTHONDONTWRITEBYTECODE=1" >> .bashrc
+    echo "# resaltado en color de codigo fuente con less" >> /home/firtro/.bashrc
+    echo "# less source highlighting" >> /home/firtro/.bashrc
+    echo "export LESSOPEN='| /usr/share/source-highlight/src-hilite-lesspipe.sh %s'" >> /home/firtro/.bashrc
+    echo "export LESS=' -R '" >> /home/firtro/.bashrc
+    echo "# esto evita la aparicion de archivos .pyc .pyo" >> /home/firtro/.bashrc
+    echo "export PYTHONDONTWRITEBYTECODE=1" >> /home/firtro/.bashrc
 
 Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
 
-    echo "set tabsize 4"    >> .nanorc
-
-    echo "set tabstospaces" >> .nanorc
+    echo "set tabsize 4"    >> /home/firtro/.nanorc
+    echo "set tabstospaces" >> /home/firtro/.nanorc
 
 ## 1.2 Usuarios Linux
 
@@ -448,4 +447,3 @@ Para comodidad podemos "linkarlo" en nuestro directorio home:
     sudo ln -s /mnt/nas_music /home/firtro/music/nas
 
 Así tendremos acceso a la música del NAS en nuestra carpeta `/home/firtro/music/nas`
-
