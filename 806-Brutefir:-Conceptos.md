@@ -58,14 +58,12 @@ Este esquema se correspondería con el siguiente contenido en un archivo brutefi
     coeff "low_LR24_2000Hz" {
             filename:    "/home/firtro/lspk/my2way/44100/low_LR24_2000Hz.pcm";
             format:      "FLOAT_LE";
-            shared_mem:  false;
             attenuation: 0.3;     # ajuste para que la convolución resulte con ganancia unitaria
     };
 
     coeff "high_LR24_2000Hz" {
             filename:    "/home/firtro/lspk/my2way/44100/high_LR24_2000Hz.pcm";
             format:      "FLOAT_LE";
-            shared_mem:  false;
             attenuation: -1.1;    # ajuste para que la convolución resulte con ganancia unitaria
     };
     
