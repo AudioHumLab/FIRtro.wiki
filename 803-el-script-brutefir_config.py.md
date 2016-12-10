@@ -2,10 +2,11 @@
 
 El script de usuario `brutefir_config.py` permite generar un archivo `brutefir_config` en la carpeta del altavoz en función de:
 
-- un archivo de configuración básica `~/custom/brutefir.ini` que especifica parámetros generales:
+- (1) Un archivo de usuario `~/custom/brutefir.ini` que especifica parámetros generales, una configuración básica:
     - la longitud y particionado de filtros, si se usa dither, etc 
     - el mapeo de entradas y salidas en JACK, así como la polaridad, atenuación y delays de las salidas.
-- y de la relación de pcms de filtrado que se encuentre dentro de la carpeta del altavoz. Cada archivo `filtro.pcm` debe acompañarse de un archivo `filtro.ini` que contiene la ganancia del filtro, para ser tenida en cuenta a la hora de declarar los `coeff` en `brutefir_config`.
+
+- (2) Y de la relación de pcms de filtrado que se encuentre dentro de la carpeta del altavoz. Cada archivo `filtro.pcm` debe acompañarse de un archivo `filtro.ini` que contiene la ganancia del filtro, para ser tenida en cuenta a la hora de declarar los `coeff` en `brutefir_config`.
 
 El script hace uso del módulo `scanfilters.py` que genera el archivo auxiliar `~/lspk/altavoz/Fs/filters.ini`, con la clasificación de filtros pcm y su ganancia que se ha encontrado en la carpeta del altavoz. Véase un ejemplo más abajo.
 
