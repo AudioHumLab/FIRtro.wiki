@@ -39,7 +39,7 @@ La declaración de los sucesivos elementos **`coeff`** simplemente carga en memo
 ## Ejemplo simplificado:
 ![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20example%20diagram.png)
 
-Este esquema se correspondería con el siguiente contenido en un archivo brutefir_config:
+Este esquema se correspondería con el siguiente contenido en un archivo **`brutefir_config`**:
 
 
     input "in_L", "in_R" {
