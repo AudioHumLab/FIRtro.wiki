@@ -2,7 +2,7 @@
 
 Para un primer acercamiento a Brutefir, que es el núcleo de FIRtro, se recomienda la lectura de:
 
-- [Wiki: Brutefir - Conceptos](https://github.com/AudioHumLab/FIRtro/wiki/806-Brutefir:-Conceptos)
+- **[Wiki: Brutefir - Conceptos](https://github.com/AudioHumLab/FIRtro/wiki/806-Brutefir:-Conceptos)**
 - La [página oficial de Brutefir](https://www.ludd.ltu.se/~torger/brutefir.html) como referencia.
 
 # Configurar Brutefir: brutefir_config
