@@ -95,10 +95,10 @@ Este esquema se correspondería con el siguiente contenido en un archivo **`brut
 
 ### NOTAS sobre la sección outputs
 
-La sección outputs define 4 salidas, que en Brutefir quedan referenciadas internamente como:
+La sección **`outputs`** define 4 salidas, que en Brutefir quedan referenciadas internamente como:
 `"out_LO_L"`  `"out_LO_R"`  `"out_HI_L"`  `"out_HI_R"`
 
-Como usamos el módulo de salida hacia **JACK**, podemos definir en `ports:` la correspondencia con los puertos de Jack y el nombre que tendrán en Jack nuestras salidas de Brutefir:
+Como usamos el módulo de salida hacia **JACK**, podemos definir en `{ ports: ... ... }` la correspondencia con los puertos de Jack y el nombre que tendrán en Jack nuestras salidas de Brutefir:
 
     Puerto leible                 Puerto escribible
     de Brutefir                   de la tarjeta (system)
