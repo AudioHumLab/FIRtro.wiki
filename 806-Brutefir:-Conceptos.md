@@ -32,7 +32,7 @@ La declaración de los sucesivos elementos **`coeff`** simplemente carga en memo
 
 - La declaración de las sucesivos elementos **`filter`** en brutefir_config es la que nos permite establecer la cadena de filtrado. 
 
-- La atenuación y polaridad aplicada a cada salida (vía) se indica en la 'output' de cada elemento `filter`.
+- La atenuación y polaridad aplicada a cada salida (vía) se indica en la 'output:' de cada elemento `filter`.
 
 ## Ejemplo simplificado:
 ![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20example%20diagram.png)
