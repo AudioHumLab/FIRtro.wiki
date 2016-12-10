@@ -30,9 +30,11 @@ La declaración de los sucesivos elementos **`coeff`** simplemente carga en memo
 
 ### - Estructura de filtrado
 
-- La declaración de las sucesivos elementos **`filter`** en brutefir_config es la que nos permite establecer la cadena de filtrado. 
+- La declaración de las sucesivos elementos **`filter`** en `brutefir_config` es la que nos permite establecer la cadena de filtrado. 
 
 - La atenuación y polaridad aplicada a cada salida (vía) se indica en la 'output:' de cada elemento `filter`.
+
+- Al arranque de Brutefir, cada elemento `filter` se cargará con el filtro `coeff` indicado en `brutefir_config`, que podrá ser cambiado al vuelo durante el normal funcionamiento del convolver.
 
 ## Ejemplo simplificado:
 ![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20example%20diagram.png)
