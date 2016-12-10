@@ -1,6 +1,6 @@
 ## Anexo: el script brutefir_config.py
 
-El script de usuario `brutefir_config.py` permite generar un archivo `brutefir_config` en la carpeta del altavoz en función de:
+El script de usuario `brutefir_config.py` permite generar un archivo **`brutefir_config`** en la carpeta del altavoz. El contenido de dicho archivo será en función de:
 
 - (1) Un archivo de usuario `~/custom/brutefir.ini` que especifica parámetros generales, una configuración básica:
     - la longitud y particionado de filtros, si se usa dither, etc 
