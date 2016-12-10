@@ -58,35 +58,35 @@ Este esquema se correspondería con el siguiente contenido en un archivo brutefi
     coeff "low_LR24_2000Hz" {
             filename:    "/home/firtro/lspk/my2way/44100/low_LR24_2000Hz.pcm";
             format:      "FLOAT_LE";
-            attenuation: 0.3;     # ajuste para que la convolución resulte con ganancia unitaria
+            attenuation: 0.3;     # ajuste fino para convolución de ganancia unitaria
     };
 
     coeff "high_LR24_2000Hz" {
             filename:    "/home/firtro/lspk/my2way/44100/high_LR24_2000Hz.pcm";
             format:      "FLOAT_LE";
-            attenuation: -1.1;    # ajuste para que la convolución resulte con ganancia unitaria
+            attenuation: -1.1;    # ajuste fino para convolución de ganancia unitaria
     };
     
     filter "f_LO_L" {
             from_inputs: "in_L";
-            to_outputs:   "out_LO_L"/0.0/1;    # salida con aten 0 dB y polaridad no invertida
+            to_outputs:   "out_LO_L"/0.0/1;    # salida aten 0 dB, pol no invertida
             coeff:        "low_LR24_2000Hz";
     };
 
     filter "f_HI_L" {
             from_inputs: "in_L";
-            to_outputs:   "out_HI_L"/6.0/-1;   # salida con aten 6 dB y polaridad invertida
+            to_outputs:   "out_HI_L"/6.0/-1;   # salida aten 6 dB, pol invertida
             coeff:        "high_LR24_2000Hz";
     };
 
     filter "f_LO_R" {
             from_inputs: "in_R";
-            to_outputs:   "out_LO_R"/0.0/1;    # salida con aten 0 dB y polaridad no invertida
+            to_outputs:   "out_LO_R"/0.0/1;    # salida aten. 0 dB, pol no invertida
             coeff:        "low_LR24_2000Hz";
     };
 
     filter "f_HI_R" {
             from_inputs: "in_R";
-            to_outputs:   "out_HI_R"/6.0/-1;   # salida con aten 6 dB y polaridad invertida
+            to_outputs:   "out_HI_R"/6.0/-1;   # salida aten. 6 dB, pol invertida
             coeff:        "high_LR24_2000Hz";
     };
