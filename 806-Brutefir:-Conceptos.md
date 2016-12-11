@@ -36,7 +36,7 @@ La declaración de los sucesivos elementos **`coeff`** simplemente carga en memo
 
 - Al arranque de Brutefir, cada elemento `filter` se cargará con el filtro `coeff` indicado en `brutefir_config`, que podrá ser cambiado al vuelo durante el normal funcionamiento del convolver.
 
-## Ejemplo simplificado 2 vías:
+## Ejemplo simplificado 1: altavoz de 2 vías:
 ![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%202%20way%20diagram.png)
 
 Este esquema se correspondería con el siguiente contenido en un archivo **`brutefir_config`**:
@@ -109,3 +109,61 @@ Usamos el módulo de salida hacia **JACK**. El bloque `{ ports: ../.. ../.. ../.
     brutefir:high_R      -->--    system:playback_4
 
 
+## Ejemplo simplificado 2: altavoz fullrange con ecualización de caja y DRC
+
+![drc + fullrange eq](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20drc%20%2B%20fullrange%20diagram.png)
+
+Este esquema se correspondería con el siguiente contenido en un archivo **`brutefir_config`**:
+
+    # --- definición de entradas y salidas ---
+    input "in_L", "in_R" {
+            device: "jack" { };
+            sample: "AUTO";
+            channels: 2/0,1;
+    };
+    output "out_L", "out_R" {
+            device: "jack" { ports:
+            "system:playback_1"/"out_L",  "system:playback_2"/"out_R" 
+            };
+            sample:   "AUTO";
+            channels: 2/0,1;
+    };
+
+    # --- colección de filtros disponibles ---
+    coeff "drc_L" {
+            filename:    "/home/firtro/lspk/my2way/44100/drc-1/drc_L";
+            format:      "FLOAT_LE";
+            attenuation: 2.3;     # ajuste fino para convolución de ganancia unitaria
+    };
+    coeff "drc_R" {
+            filename:    "/home/firtro/lspk/my2way/44100/drc-1/drc_R";
+            format:      "FLOAT_LE";
+            attenuation: 2.3;     # ajuste fino para convolución de ganancia unitaria
+    };
+    coeff "fr_eq_groupDelay" {
+            filename:    "/home/firtro/lspk/my2way/44100/fr_eq_groupDelay.pcm";
+            format:      "FLOAT_LE";
+            attenuation: -1.1;    # ajuste fino para convolución de ganancia unitaria
+    };
+
+    # --- estructura de filtrado ---
+    filter "f_DRC_L" {
+            from_inputs: "in_L";
+            to_filters:  "f_FR_L";
+            coeff:       "drc_L";
+    };
+    filter "f_DRC_R" {
+            from_inputs: "in_R";
+            to_filters:  "f_FR_R";
+            coeff:       "drc_R";
+    };
+    filter "f_FR_L" {
+            from_filters: "f_DRC_L";
+            to_outputs:   "out_L";
+            coeff:        "fr_eq_groupDelay";
+    };
+    filter "f_FR_R" {
+            from_filters: "f_DRC_R";
+            to_outputs:   "out_R";
+            coeff:        "fr_eq_groupDelay";
+    };
