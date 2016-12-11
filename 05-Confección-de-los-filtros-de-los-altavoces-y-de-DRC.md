@@ -1,4 +1,4 @@
-FIRtro se basa en filtros FIR. Para su confección disponemos de la herramienta DSD (c) Roberto Ripio (https://github.com/rripio/DSD). DSD necesita un entorno Octave operativo, fácilmente disponible en Linux y en otros SOs.
+FIRtro se basa en filtros FIR. Para su confección disponemos de la herramienta DSD (c) Roberto Ripio **(https://github.com/rripio/DSD)**. DSD necesita un entorno Octave operativo, fácilmente disponible en Linux y en otros SOs.
 
 DSD proporciona filtros de cualquier longitud según la resolución en graves que se quiera conseguir, por ejemplo para reducir el retardo de grupo GD en graves se necesitan FIR largos 32K o más.
 
