@@ -2,7 +2,7 @@
 
 Para usar FIRtro es necesario familiarizarse con Brutefir ya que es el software principal.
 
-Brutefir es un convolver: a la entrada se conecta un flujo de audio que es procesado con uno o varios FIR y el resultados se entraga en la(s) salida(s).
+Brutefir es un convolver: a la entrada se conecta un flujo de audio que es procesado con uno o varios FIR y el resultados se entrega en la(s) salida(s).
 
 El funcionamiento de Brutefir queda establecido en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir.
 
@@ -36,8 +36,8 @@ La declaración de los sucesivos elementos **`coeff`** simplemente carga en memo
 
 - Al arranque de Brutefir, cada elemento `filter` se cargará con el filtro `coeff` indicado en `brutefir_config`, que podrá ser cambiado al vuelo durante el normal funcionamiento del convolver.
 
-## Ejemplo simplificado:
-![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20example%20diagram.png)
+## Ejemplo simplificado 2 vías:
+![basic diagram](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%202%20way%20diagram.png)
 
 Este esquema se correspondería con el siguiente contenido en un archivo **`brutefir_config`**:
 
@@ -93,7 +93,7 @@ Este esquema se correspondería con el siguiente contenido en un archivo **`brut
             coeff:        "high_LR24_2000Hz";
     };
 
-### NOTAS sobre la sección outputs
+### NOTA: la sección outputs
 
 La sección **`outputs`** define 4 salidas, que en Brutefir quedan referenciadas internamente como:
 `"out_LO_L"`  `"out_LO_R"`  `"out_HI_L"`  `"out_HI_R"`
