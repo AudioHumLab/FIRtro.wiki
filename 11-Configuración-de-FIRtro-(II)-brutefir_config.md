@@ -17,6 +17,8 @@ El archivo **`~/lspk/miAltavoz/Fs/brutefir_config`** define:
 
 Podemos tomar como modelo uno de los ejemplos proporcionados en el paquete de instalación para confeccionar el archivo `brutefir_config` adecuado para nuestro altavoz.
 
+## Generación automática de `brutefir_config`
+
 Para comodidad, disponemos del script **`brutefir_config.py`** que permite generar de forma automática el archivo, en función de los archivos encontrados en la carpeta del altavoz. Ver los detalles en [anexo](https://github.com/AudioHumLab/FIRtro/wiki/803-El-script-brutefir_config.py).
 
 (i) Los `coeff` cargados al arranque en las etapas `filter` pueden ser cambiados al vuelo.
