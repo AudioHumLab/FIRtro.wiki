@@ -109,7 +109,7 @@ Usamos el módulo de salida hacia **JACK**. El bloque `{ ports: ../.. ../.. ../.
     brutefir:high_R      -->--    system:playback_4
 
 
-## Ejemplo simplificado 2: altavoz fullrange con ecualización de caja y DRC
+## Ejemplo simplificado 2: caja fullrange con ecualización de caja y DRC
 
 ![drc + fullrange eq](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/brutefir%20basic%20drc%20%2B%20fullrange%20diagram.png)
 
