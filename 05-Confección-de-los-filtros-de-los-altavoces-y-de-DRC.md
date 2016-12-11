@@ -22,11 +22,13 @@ DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. **DSD ec
 
 ## Room EQ Wizard
 
-REW proporciona un archivo de filtros paramétricos de corrección de sala en formato .txt, y si se desea también proporciona la IR (impulse response) equivalente a dichos paramétricos de corrección de sala, en formato (.wav).
+REW proporciona un archivo de filtros paramétricos de corrección de sala en formato .txt. 
 
-FIRtro ofrece una utilidad para importar el .txt de paramétricos proporcionado por REW que será traducido a un archivo  xxxx.peq de tipo “ini” utilizable por el módulo PEQ de FIRtro.
+FIRtro ofrece una utilidad para importar dicho .txt de paramétricos, que será traducido a un archivo de texto `xxxx.peq` de tipo “ini” utilizable por el módulo PEQ de FIRtro.
 
-Si se desea importar la IR de corrección de sala (.wav) proporcionada por Room EQ Wizard, DSD proporciona un script Octave para convertirla a .pcm  que será utilizable en el módulo Brutefir de FIRtro. También podemos recurrir a sox (la navaja suiza de los formatos de audio).
+Si se desea, REW también proporciona la IR (impulse response) equivalente a dichos paramétricos de corrección de sala, en formato (.wav). 
+
+Esta última IR es en definitiva un FIR que puede ser usado en FIRtro como filtro de DRC. DSD proporciona un script Octave para convertir la IR en formato .wav a formato .pcm  que será utilizable en el módulo Brutefir de FIRtro. Para la conversión, también podemos recurrir a `sox` (la navaja suiza de los formatos de audio).
 
 ## Traslado de los filtros confeccionados a la máquina FIRtro.
 
