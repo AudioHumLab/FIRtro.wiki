@@ -6,6 +6,8 @@ Brutefir es un convolver: a la entrada se conecta un flujo de audio que es proce
 
 El funcionamiento de Brutefir queda establecido en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir.
 
+NOTA: FIRtro dispone de una herramienta para la [generación automatizada](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuración-de-FIRtro-(II)-brutefir_config#generación-automática-de-brutefir_config) del archivo `brutefir_config`.
+
 ## Elementos en Brutefir
 
 Brutefir consta de los siguientes elementos:
