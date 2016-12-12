@@ -17,7 +17,7 @@ Nota: "DoWeek" = day of week, "DoMonth" = day of month. Estos campos y "Month" p
 
 ## Tarea de despertador: `alarmclock.py`
 
-El script `alarmclock.py` permite gestionar fácilmente las alarmas de despertador para distintos días de la semana. Ejecutar `alarmclock.py --help` para ver su uso:
+El script **`alarmclock.py`** permite gestionar fácilmente las alarmas de despertador para distintos días de la semana. Ejecutar `alarmclock.py --help` para ver su uso:
 
     alarmclock.py --help
 
