@@ -11,7 +11,7 @@ La sección `[tasks]` del archivo `custom/firtro.ini` es de ayuda para definir t
     1 = 03:00  1        *         *        /home/firtro/bin_custom/otracosa.sh
     2 = 07:30  1-5      *         *        /home/firtro/bin_custom/alarmclock.sh
 
-El script `firtroTasks.py` permite volcar a `crontab` las tareas definidas en dicha sección.
+El script **`firtroTasks.py`** permite volcar a `crontab` las tareas definidas en dicha sección.
 
 Nota: "DoWeek" = day of week, "DoMonth" = day of month. Estos campos y "Month" pueden contener rangos: 1-5 equivale a del 1 al 5. También valores separados por comas: 1,15 indica el 1 y el 15. Ver la sintaxis en `man crontab`.
 
