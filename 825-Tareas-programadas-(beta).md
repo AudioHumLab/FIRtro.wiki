@@ -13,9 +13,11 @@ La sección `[tasks]` del archivo `custom/firtro.ini` es de ayuda para definir t
 
 El script `firtroTasks.py` permite volcar a `crontab` las tareas definidas en dicha sección.
 
+Nota: "DoWeek" = day of week, "DoMonth" = day of month. Estos campos y "Month" pueden contener rangos: 1-5 equivale a del 1 al 5. También valores separados por comas: 1,15 indica el 1 y el 15. Ver la sintaxis en `man crontab`.
+
 ## Tarea de despertador: `alarmclock.py`
 
-El script `alarmclock.py` permite gestionar fácilmente las alarmas de despertador. Ejecutar `alarmclock.py --help` para ver su uso.
+El script `alarmclock.py` permite gestionar fácilmente las alarmas de despertador para distintos días de la semana. Ejecutar `alarmclock.py --help` para ver su uso.
 
 El script de usuario `custom/alarmclock.sh` contendrá la secuencia de órdenes a ejecutar cuando se cumpla el horario de la alarma de despertador. Por ejemplo encencer los amplificadores y reproducir música:
 
