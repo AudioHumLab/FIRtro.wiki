@@ -17,7 +17,16 @@ Nota: "DoWeek" = day of week, "DoMonth" = day of month. Estos campos y "Month" p
 
 ## Tarea de despertador: `alarmclock.py`
 
-El script `alarmclock.py` permite gestionar fácilmente las alarmas de despertador para distintos días de la semana. Ejecutar `alarmclock.py --help` para ver su uso.
+El script `alarmclock.py` permite gestionar fácilmente las alarmas de despertador para distintos días de la semana. Ejecutar `alarmclock.py --help` para ver su uso:
+
+    alarmclock.py --help
+
+    Use:
+        alarmclock.py                Print cron jobs for firtro
+        alarmclock.py  HH:MM [DoW]   Add an alarm clock
+        alarmclock.py  clear         Clear any 'alarmclock' entry job 
+        alarmclock.py  edit          Edit firtro.ini file 
+        alarmclock.py  --help        This help
 
 El script de usuario `custom/alarmclock.sh` contendrá la secuencia de órdenes a ejecutar cuando se cumpla el horario de la alarma de despertador. Por ejemplo encencer los amplificadores y reproducir música:
 
