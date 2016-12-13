@@ -1,6 +1,6 @@
 # Anexo. Control de un módulo de relés
 
-Si disponemos de una máquina FIRtro de bajo consumo que siempre está encendida, por ejemplo una Raspberry PI, podemos desear controlar el encendido y apagado de los amplificadores mediante un módulo de relés.
+Podemos desear controlar el encendido y apagado de los amplificadores mediante un módulo de relés, por ejemplo si disponemos de una máquina FIRtro de bajo consumo que siempre está encendida, como una Raspberry PI. 
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
