@@ -22,11 +22,12 @@ El script **`alarmclock.py`** permite gestionar fácilmente las alarmas de despe
     alarmclock.py --help
 
     Use:
-        alarmclock.py                Print cron jobs for firtro
-        alarmclock.py  HH:MM [DoW]   Add an alarm clock
-        alarmclock.py  clear         Clear any 'alarmclock' entry job 
-        alarmclock.py  edit          Edit userconfig.ini file 
-        alarmclock.py  --help        This help
+        alarmclock.py                  Print cron jobs for firtro
+        alarmclock.py HH:MM [DoW]      Add an alarm clock on
+        alarmclock.py HH:MM [DoW] off  Add an alarm clock off
+        alarmclock.py -clear           Clear any 'alarmclock' entry job 
+        alarmclock.py -edit            Edit userconfig.ini file 
+        alarmclock.py --help           This help
 
 El script de usuario `custom/alarmclock.sh` contendrá la secuencia de órdenes a ejecutar cuando se cumpla el horario de la alarma de despertador. Por ejemplo encencer los amplificadores y reproducir música:
 
@@ -35,3 +36,5 @@ El script de usuario `custom/alarmclock.sh` contendrá la secuencia de órdenes 
     /home/firtro/bin_custom/reles.py 2 on
     /home/firtro/bin/control level -24
     mpc clear; mpc load despertador_playlist; mpc random on; mpc play
+
+El script de usuario `custom/alarmclock_off.sh` contendrá la secuencia de órdenes a ejecutar cuando se cumpla el horario de apagado de la alarma de despertador. Por ejemplo apagar los amplificadores y la música.
