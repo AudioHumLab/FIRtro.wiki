@@ -1,0 +1,109 @@
+# Anexo. Control de un módulo de relés
+
+Si disponemos de una máquina FIRtro de bajo consumo que siempre está encendida, por ejemplo una Raspberry PI, podemos desear controlar el encendido y apagado de los amplificadores mediante un módulo de relés.
+
+## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
+
+Lo podemos controlar con el script `~/bin_custom/reles.py`. 
+
+El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está incluido en `~/bin_custom`.
+
+Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
+
+    sudo usermod -G dialout -a <username>
+
+E incluir lo siguiente en `etc/udev/rules.d/50-usb.rules`:
+
+    # allow access to usb devices for users in dialout group
+    SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
+
+Un ejemplo de uso lo podemos ver en el script `~/bin_custom/alarmclock.sh` como se detalla en la **[Wiki](https://github.com/AudioHumLab/FIRtro/wiki/825-Tareas-programadas-(beta)#tarea-de-despertador-alarmclockpy)**
+
+## Regleta USB de enchufes 'EnerGenie EG-PMS2'
+
+Es controlada por el script `~/bin_custom/regleta.py`.
+
+Instalar el controlador estandar con `apt-get install sispmctl`.
+
+### Configuración:
+
+1) Preparar el demonio **`/etc/init.d/regleta.d`**
+
+(NOTA: ajustar cada toma con `-o` para ON o `-f` para OFF según deseemos al arranque de FIRtro)
+
+    #! /bin/sh
+    ### BEGIN INIT INFO
+    # Provides:          Regleta
+    # Required-Start:    $all
+    # Required-Stop:     $all
+    # Default-Start:     2 3 4 5
+    # Default-Stop:      0 1 6
+    # Short-Description: regleta de 220V
+    # Description:       Gestion del encendido y apagado en la regleta de 220V
+    ### END INIT INFO
+    
+    # /etc/init.d/regletad
+    # Some things that run always
+    touch /var/lock/regletad
+
+    # Carry out specific functions when asked to by the system
+    delay=2
+
+    case "$1" in
+        start)
+            sispmctl -o 1
+            sleep $delay
+            sispmctl -f 2
+            sleep $delay
+            sispmctl -o 3
+            sleep $delay
+            sispmctl -o 4
+        ;;
+        stop)
+            sispmctl -f 4
+            sleep $delay
+            sispmctl -f 3
+            sleep $delay
+            sispmctl -f 2
+            sleep $delay
+            sispmctl -o 1
+        ;;
+        *)
+            echo "Uso: /etc/init.d/regletad {start|stop}"
+            exit 1
+        ;;
+    esac
+    exit 0
+
+2) Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
+
+    # este es el lsusb de la regleta:
+    # Bus 001 Device 008: ID 04b4:fd13 Cypress Semiconductor Corp.
+    # le damos permisos para cualquier usuario del grupo generico 'regleteros'
+    ATTRS{idVendor}=="04b4",ATTRS{idProduct}=="fd13", SUBSYSTEMS=="usb", ACTION=="add",MODE="0666",GROUP="regleteros"
+
+3) Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
+
+    sudo addgroup regleteros
+    sudo addgroup firtro regleteros
+    sudo addgroup www-data regleteros
+
+4) Activar el demonio (servicio) en el arranque:
+
+    sudo update-rc.d regletad defaults
+
+### Control de la regleta:
+
+El script de control **`~/bin/regleta.py`**
+
+    > regleta.py --help
+ 
+        Script para gestionar la regleta USB de enchufes 'EnerGenie EG-PMS2'
+    
+        Uso: regleta.py  [cambia | on | off]  [#toma ...] | all]  [--help]
+             sin argumentos muestra el estado
+         
+        NOTA:  se lee un archivo INI con la sección [regleta] que 
+               etiqueta las clavijas de la regleta:
+               /home/firtro/custom/userconfig.ini
+ 
