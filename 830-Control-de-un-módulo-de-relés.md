@@ -8,7 +8,7 @@ Podemos desear controlar el encendido y apagado de los amplificadores mediante u
 
 Lo podemos controlar con el script **`~/bin_custom/reles.py`**. 
 
-El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está adaptado en `~/bin_custom`.
+El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está incluido en `~/bin_custom`.
 
 Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
 
