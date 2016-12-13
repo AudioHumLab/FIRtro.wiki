@@ -4,22 +4,28 @@ Podemos desear controlar el encendido y apagado de los amplificadores mediante u
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
+![TOSR04](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/4%20Channel%20USB-Wireless%20Relay%20Module%20TOSR04.jpg)
+
 Lo podemos controlar con el script `~/bin_custom/reles.py`. 
 
-El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está incluido en `~/bin_custom`.
+El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está adaptado en `~/bin_custom`.
 
 Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
 
     sudo usermod -G dialout -a <username>
 
-E incluir lo siguiente en `etc/udev/rules.d/50-usb.rules`:
+E incluir lo siguiente en `/etc/udev/rules.d/50-usb.rules`:
 
     # allow access to usb devices for users in dialout group
     SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
 
+### Ejemplo de uso
+
 Un ejemplo de uso lo podemos ver en el script `~/bin_custom/alarmclock.sh` como se detalla en la **[Wiki](https://github.com/AudioHumLab/FIRtro/wiki/825-Tareas-programadas-(beta)#tarea-de-despertador-alarmclockpy)**
 
 ## Regleta USB de enchufes 'EnerGenie EG-PMS2'
+
+![EnerGenie EG-PMS2](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/EnerGenie%20EG-PMS2.JPG)
 
 Es controlada por el script `~/bin_custom/regleta.py`.
 
