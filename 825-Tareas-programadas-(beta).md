@@ -2,9 +2,9 @@
 
 Las tareas programadas en Linux se basan en el demonio **`cron`**. El usuario puede gestionar tareas con el comando **`crontab`** (ver la `man crontab` para más información).
 
-## Tareas programadas en `custom/firtro.ini`
+## Tareas programadas en `custom/userconfig.ini`
 
-La sección `[tasks]` del archivo `custom/firtro.ini` es de ayuda para definir tareas programadas. Ejemplo:
+La sección `[tasks]` del archivo `custom/userconfig.ini` es de ayuda para definir tareas programadas. Ejemplo:
 
     [tasks]
     #   HH:MM  DoWeek   DoMonth   Month    COMMAND (if more than one please use a script)
