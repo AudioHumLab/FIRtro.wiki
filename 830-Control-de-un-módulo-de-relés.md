@@ -6,7 +6,7 @@ Podemos desear controlar el encendido y apagado de los amplificadores mediante u
 
 ![TOSR04](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/4%20Channel%20USB-Wireless%20Relay%20Module%20TOSR04.jpg)
 
-Lo podemos controlar con el script `~/bin_custom/reles.py`. 
+Lo podemos controlar con el script **`~/bin_custom/reles.py`**. 
 
 El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está adaptado en `~/bin_custom`.
 
