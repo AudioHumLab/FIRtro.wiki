@@ -29,11 +29,11 @@ Un ejemplo de uso lo podemos ver en el script `~/bin_custom/alarmclock.sh` como 
 
 Es controlada por el script `~/bin_custom/regleta.py`.
 
-Instalar el controlador estandar con `apt-get install sispmctl`.
-
 ### Configuración:
 
-1) Preparar el demonio **`/etc/init.d/regleta.d`**
+1) Instalar el controlador estandar con `apt-get install sispmctl`.
+
+2) Preparar el demonio **`/etc/init.d/regleta.d`**
 
 (NOTA: ajustar cada toma con `-o` para ON o `-f` para OFF según deseemos al arranque de FIRtro)
 
@@ -81,20 +81,20 @@ Instalar el controlador estandar con `apt-get install sispmctl`.
     esac
     exit 0
 
-2) Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
+3) Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
 
     # este es el lsusb de la regleta:
     # Bus 001 Device 008: ID 04b4:fd13 Cypress Semiconductor Corp.
     # le damos permisos para cualquier usuario del grupo generico 'regleteros'
     ATTRS{idVendor}=="04b4",ATTRS{idProduct}=="fd13", SUBSYSTEMS=="usb", ACTION=="add",MODE="0666",GROUP="regleteros"
 
-3) Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
+4) Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
 
     sudo addgroup regleteros
     sudo addgroup firtro regleteros
     sudo addgroup www-data regleteros
 
-4) Activar el demonio (servicio) en el arranque:
+5) Activar el demonio (servicio) en el arranque:
 
     sudo update-rc.d regletad defaults
 
