@@ -27,7 +27,7 @@ Un ejemplo de uso lo podemos ver en el script `~/bin_custom/alarmclock.sh` como 
 
 ![EnerGenie EG-PMS2](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/EnerGenie%20EG-PMS2.JPG)
 
-Es controlada por el script `~/bin_custom/regleta.py`.
+Es controlada por el script **`~/bin_custom/regleta.py`**.
 
 ### Configuración:
 
