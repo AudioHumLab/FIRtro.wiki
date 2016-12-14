@@ -8,8 +8,9 @@ La sección `[tasks]` del archivo `custom/userconfig.ini` es de ayuda para defin
 
     [tasks]
     #   HH:MM  DoWeek   DoMonth   Month    COMMAND (if more than one please use a script)
-    1 = 03:00  1        *         *        /home/firtro/bin_custom/otracosa.sh
-    2 = 07:30  1-5      *         *        /home/firtro/bin_custom/alarmclock.sh
+    1 = 07:30  1-5      *         *        /home/firtro/bin_custom/alarmclock.sh
+    2 = 08:30  1-5      *         *        /home/firtro/bin_custom/alarmclock_off.sh
+    3 = 03:00  1        *         *        /home/firtro/bin_custom/otracosa.sh
 
 El script **`firtroTasks.py`** permite volcar a `crontab` las tareas definidas en dicha sección.
 
