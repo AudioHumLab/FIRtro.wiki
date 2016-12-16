@@ -35,6 +35,7 @@ El contenido resultante en `brutefir_config` será en función de:
 
     - la longitud y particionado de filtros, si se usa dither, etc 
     - el mapeo de entradas y salidas (VIAS) en JACK, así como la polaridad, atenuación y delays de las salidas.
+    (Ver apartado más adelante)
 
 - (2) Y de **la relación de pcms de filtrado que se encuentren en la carpeta del altavoz**. Cada archivo `filtro.pcm` debe acompañarse de un archivo `filtro.ini` que contiene la ganancia del filtro, para ser tenida en cuenta a la hora de declarar los `coeff` en `brutefir_config`.
 
@@ -64,3 +65,21 @@ En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá autom
 ## Altavoces con filtros pasivos o full range
 
 En caso de encontrar filtros xx-**fr**_xxx.pcm, la estructura de filtrado se adaptará a una única via.
+
+## Mapeo de vías configurable en ~/custom/brutefir.ini
+
+En anexo se muestra un ejemplo completo de este archivo, veamos la sección `[outputs]` para mapear dos vías:
+
+    [outputs]
+    ; los nombres de las vías deben ser 'vv_c'
+    ;   vv (via):       'lo' | 'mi' | 'hi' | 'fr' (full range)
+    ;   c  (canal):     'l'  | 'r'  
+    ; el nombre del (los) subwoofer sería sw_N (con N >= 1) 
+
+    ; via  = jack-port                   levelAtten  polarity   delay(ms)
+    lo_l   = system:playback_1               0.0       1          0
+    lo_r   = system:playback_2               0.0       1          0
+    hi_l   = system:playback_3              14.0      -1          0
+    hi_r   = system:playback_4              14.0      -1          0
+    sw_1   = system:playback_5              12.0      -1          7.3
+
