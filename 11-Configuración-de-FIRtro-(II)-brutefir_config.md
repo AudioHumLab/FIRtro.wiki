@@ -73,6 +73,7 @@ Debido a que un archivo `.pcm` para filtrado solo contiene la secuencia de muest
 **`lp-hi_2vias.pcm`**  # archivo raw con muestras PCM
 
 **`lp-hi_2vias.ini`**  # archivo de texto con el siguiente contenido:
+
         [miscel]
         gain = -3.7
 
