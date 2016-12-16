@@ -4,9 +4,13 @@ Para usar FIRtro es necesario familiarizarse con Brutefir ya que es el software 
 
 Brutefir es un convolver: a la entrada se conecta un flujo de audio que es procesado con uno o varios FIR y el resultados se entrega en la(s) salida(s).
 
-El funcionamiento de Brutefir queda establecido en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir.
+El archivo `/home/usuario/.brutefir_defaults` fija los valores de funcionamiento por defecto de Brutefir. Son valores 'de fábrica', la mayoría de ellos quedarán sobreescritos por el archivo de configuración de usuario con el que se arrancará el proceso brutefir.
 
-NOTA: FIRtro dispone de una herramienta para la [generación automatizada](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuración-de-FIRtro-(II)-brutefir_config#generación-automática-de-brutefir_config) del archivo `brutefir_config`.
+La configuración de usuario de Brutefir queda establecido en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir. En FIRtro tendremos un archivo `brutefir_config` en cada directorio de filtros de altavoz. 
+
+Es un archivo de texto con una esctructura sintáctica que podemos consultar en la [web de Brutefir](https://www.ludd.ltu.se/~torger/brutefir.html#config). A continuación mostramos lo básico.
+
+NOTA: FIRtro dispone de una herramienta para la [generación automatizada](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuración-de-FIRtro-(II)-brutefir_config#generación-automática-de-brutefir_config) del archivo `brutefir_config` adecuado a los filtros existentes en el directorio del altavoz.
 
 ## Elementos en Brutefir
 
