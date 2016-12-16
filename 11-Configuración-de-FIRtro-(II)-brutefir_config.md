@@ -51,9 +51,9 @@ Los archivos.pcm deben nombrarse indicando el tipo de filtro, un guión y la ví
 Por ejemplo
 
     lp-lo_mi2vias.pcm        paso bajo para ecualizar la via de graves, filtro de fase lineal (lp).
-    lp-hi_mi2vias.pcm        paso alto para ecualizar la vía de agudos, de fase lineal.
-    lp-sw_miSub.pcm          paso bajo para ecualizar un subwoofer, de fase lineal
-    mp-fr_miCajaPasiva.pcm   paso banda para ecualizar una caja pasiva, filtro de fase mínima.
+    lp-hi_mi2vias.pcm        paso alto para ecualizar la vía de agudos, fase lineal.
+    lp-sw_miSub.pcm          paso bajo para ecualizar un subwoofer, fase lineal
+    mp-fr_miCajaPasiva.pcm   paso banda para ecualizar una caja pasiva, fase mínima.
 
 Gracias a esta sintaxis, se podrá construir el archivo brutefir_config con la cadena de filtros adecuada.
 
