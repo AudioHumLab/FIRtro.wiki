@@ -68,7 +68,7 @@ En caso de encontrar filtros xx-**fr**_xxx.pcm, la estructura de filtrado se ada
 
 ## Mapeo de vías configurable en ~/custom/brutefir.ini
 
-En anexo se muestra un ejemplo completo de este archivo, veamos la sección `[outputs]` para mapear dos vías:
+En **[anexo](https://github.com/AudioHumLab/FIRtro/wiki/804-archivo-brutefir.ini)** se muestra un ejemplo completo de este archivo, veamos la sección `[outputs]` para mapear dos vías:
 
     [outputs]
     ; los nombres de las vías deben ser 'vv_c'
