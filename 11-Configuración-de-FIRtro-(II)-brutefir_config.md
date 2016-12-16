@@ -35,7 +35,7 @@ El contenido resultante en `brutefir_config` será en función de:
 
     - la longitud y particionado de filtros, si se usa dither, etc 
     - el mapeo de entradas y salidas (VIAS) en JACK, así como la polaridad, atenuación y delays de las salidas.
-    (Ver apartado más adelante)
+    (Ver [apartado](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-%28II%29-brutefir_config/_edit#mapeo-de-v%C3%ADas-configurable-en-custombrutefirini)más abajo)
 
 - (2) Y de **la relación de pcms de filtrado que se encuentren en la carpeta del altavoz**. Cada archivo `filtro.pcm` debe acompañarse de un archivo `filtro.ini` que contiene la ganancia del filtro, para ser tenida en cuenta a la hora de declarar los `coeff` en `brutefir_config`.
 
