@@ -56,13 +56,13 @@ Por ejemplo
     lp-sw_miSub.pcm          paso bajo para ecualizar un subwoofer, fase lineal
     mp-fr_miCajaPasiva.pcm   paso banda para ecualizar una caja pasiva, fase mínima.
 
-Gracias a esta sintaxis, se podrá construir el archivo brutefir_config con la cadena de filtros adecuada.
+Gracias a esta sintaxis, se podrá construir el archivo `brutefir_config` con la cadena de filtros adecuada.
 
-## Subwofers
+### Subwofers
 
 En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá automáticamente una etapa de filtrado a partir de la mezcla ponderada de las señales L y R provinientes de la etapa de drc, la misma etapa que proporciona la señal a las etapas de filtrado de vías.
 
-## Altavoces con filtros pasivos o full range
+### Altavoces con filtros pasivos o full range
 
 En caso de encontrar filtros xx-**fr**_xxx.pcm, la estructura de filtrado se adaptará a una única via.
 
