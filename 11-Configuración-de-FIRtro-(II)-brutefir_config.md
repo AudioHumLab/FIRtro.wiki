@@ -66,6 +66,18 @@ En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá autom
 
 En caso de encontrar filtros xx-**fr**_xxx.pcm, la estructura de filtrado se adaptará a una única via.
 
+### Ejemplo de pareja de archivos para definir un filtro.
+
+Debido a que un archivo `.pcm` para filtrado solo contiene la secuencia de muestras PCM de una respuesta a impulso, podemos acompañarlo de un archivo `.ini` en el que podemos indicar la ganancia respecto a la unidad 0 dB. Ejemplo
+
+**`lp-hi_2vias.pcm`**  # archivo raw con muestras PCM
+
+**`lp-hi_2vias.ini`**  # archivo de texto con el siguiente contenido:
+        [miscel]
+        gain = -3.7
+
+la ganacia -3.7 será trasladada automáticamente en la definición del correspondiente **`coeff `**en **`brutefir_config`**.
+
 ## Mapeo de vías configurable en ~/custom/brutefir.ini
 
 En **[anexo](https://github.com/AudioHumLab/FIRtro/wiki/804-archivo-brutefir.ini)** se muestra un ejemplo completo de este archivo, veamos la sección `[outputs]` para mapear dos vías:
