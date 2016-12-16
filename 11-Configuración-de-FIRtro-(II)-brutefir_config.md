@@ -25,7 +25,7 @@ Los `coeff` cargados al arranque en las etapas `filter` podrán ser cambiados al
 
 Es recomendable mapear las vías de graves en los puertos `system:playback_1 y 2` de Jack. Si experimentamos con aplicaciones de audio en jack, a veces vienen diseñadas para autoconectarse a los primeros puertos `system:playback_X` disponibles en Jack, lo cual puede ser peligroso si ahí hay conectado un tweeter.
 
-## Generación automática de `brutefir_config`
+# Generación automática de `brutefir_config`
 
 Para comodidad, disponemos del script **`brutefir_config.py`** que permite generar de forma automática el archivo `brutefir_config` en la carpeta del altavoz.
 
