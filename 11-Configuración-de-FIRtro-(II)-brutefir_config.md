@@ -31,7 +31,7 @@ Para comodidad, disponemos del script **`brutefir_config.py`** que permite gener
 
 El contenido resultante en `brutefir_config` será en función de:
 
-- (1) Un archivo de usuario **`~/custom/brutefir.ini`** que especifica parámetros generales, una configuración básica:
+- (1) Un archivo de usuario **`~/custom/brutefir.ini`** que especifica parámetros generales:
 
     - la longitud y particionado de filtros, si se usa dither, etc 
     - el mapeo de entradas y salidas (VIAS) en JACK, así como la polaridad, atenuación y delays de las salidas.
