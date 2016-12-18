@@ -16,19 +16,23 @@ Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrad
 
     sudo adduser firtro
 
-    sudo usermod -a -G cdrom,audio,video,plugdev firtro`
+    sudo usermod -a -G cdrom,audio,video,plugdev firtro
 
-    sudo visudo  # añadir una de las siguientes lineas
+Si queremos que el usuario firtro pueda instalar software:
 
-        firtro ALL=(ALL) ALL		#  -> Pide password
+    sudo visudo  
 
-        firtro ALL=(ALL) NOPASSWD:ALL	#  -> No pide password
+Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
-    sudo nano /etc/hosts
+    firtro ALL=(ALL) ALL                #  -> Pide password
 
-        127.0.0.1    firtro
+    firtro ALL=(ALL) NOPASSWD:ALL       #  -> No pide password
+
+Si queremos que la máquina (host) se llame firtro:
 
     sudo nano /etc/hostname
+
+Se abrirá el editor nano y podremos cambiar el nombre de la máquina:
 
         firtro
 
