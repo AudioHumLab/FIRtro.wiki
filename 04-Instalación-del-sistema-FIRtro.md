@@ -8,6 +8,8 @@ FIRtro no requiere escritorio X windows (servidor gráfico), pero si se desea te
 
 Los criterios para instalar Linux en un ordenador con o sin otro S.O. exceden esta guía, no obstante **[aquí](https://github.com/AudioHumLab/FIRtro/wiki/950-FAQ:-Particiones-de-disco-y-SWAP)** comentamos algunas cosas sobre el particionado del disco duro.
 
+A continuación se detallan los pasos para una distribución basada en Debian.
+
 ## 1.1 Nueva instalación Linux
 
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
