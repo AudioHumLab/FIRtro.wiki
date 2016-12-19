@@ -46,7 +46,7 @@ se abrirá el editor nano, añadiremos la siguiente línea:
 
     127.0.1.1    firtro
 
-### Variables de entorno del usuario:
+### Variables de entorno del usuario `firtro`:
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
@@ -66,7 +66,7 @@ Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
     echo "set tabsize 4"    >> /home/firtro/.nanorc
     echo "set tabstospaces" >> /home/firtro/.nanorc
 
-## 1.2 Usuarios Linux
+## 1.2 Otros usuarios Linux
 
 Podemos considerar instalar FIRtro en una máquina Linux ya existente. En el apartado instalación del software de FIRtro se indica cómo.
 
