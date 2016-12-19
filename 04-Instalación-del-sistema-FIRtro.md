@@ -44,7 +44,7 @@ se abrirá el editor nano y podremos cambiar el nombre de la máquina
 
     sudo nano /etc/hosts
 
-se abrirá el editor nano, añadiremos la siguiente línea:
+se abrirá el editor nano, configuraremos la siguiente línea:
 
     127.0.1.1    firtro
 
