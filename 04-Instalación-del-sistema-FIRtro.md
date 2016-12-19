@@ -12,6 +12,8 @@ Los criterios para instalar Linux en un ordenador con o sin otro S.O. exceden es
 
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
 
+### Usuario `firtro`
+
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
 
     sudo adduser firtro
@@ -24,17 +26,27 @@ Si queremos que el usuario firtro pueda instalar software:
 
 Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
-    firtro ALL=(ALL) ALL                #  -> Pide password
+        firtro ALL=(ALL) ALL            #  -> Pide password
 
-    firtro ALL=(ALL) NOPASSWD:ALL       #  -> No pide password
+        firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
+
+### Nombre de la máquina
 
 Si queremos que la máquina (host) se llame firtro:
 
     sudo nano /etc/hostname
 
-Se abrirá el editor nano y podremos cambiar el nombre de la máquina:
+se abrirá el editor nano y podremos cambiar el nombre de la máquina
 
         firtro
+
+    sudo nano /etc/hosts
+
+se abrirá el editor nano, añadiremos la siguiente línea:
+
+    127.0.1.1    firtro
+
+### Variables de entorno del usuario:
 
 Añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
