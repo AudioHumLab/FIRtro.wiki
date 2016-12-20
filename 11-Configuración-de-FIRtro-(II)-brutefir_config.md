@@ -9,7 +9,7 @@ Para un primer acercamiento a Brutefir, que es el núcleo de FIRtro, se recomien
 
 El archivo **`~/lspk/miAltavoz/Fs/brutefir_config`** define:
 
-- Los ajustes de procesamiento: Fs, profundidad de bits (32/64), longitud y particionado de los filtros, umbral de dB para powersave, avisos (run-time warnings).
+- Los ajustes de procesamiento: Fs, resolución interna de coma flotante (32/64 bits), longitud y particionado de los filtros, umbral de dB para powersave, avisos (run-time warnings).
 - Los ajustes de I/O: mapeo de entradas y salidas, delays, dither.
 - La colección **`coeffs `**que se podrán aplicar para filtrado.
 - La estructura de filtrado (**`filters`**) con los correspondientes `coeff `de arranque.
