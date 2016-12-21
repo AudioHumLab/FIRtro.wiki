@@ -138,7 +138,7 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
     echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
 
-2.- Editar:  `sudo nano etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
+2.- Editar:  `sudo nano /etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
 
     <policy user="firtro">
     <allow own="org.freedesktop.ReserveDevice1.Audio0"/>
