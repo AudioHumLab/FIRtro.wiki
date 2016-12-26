@@ -1,4 +1,4 @@
-# Anexo: Shairplay - Receptor Airplay
+# Anexo: shairplay - receptor Airplay
 
 Permite que FIRtro emule un receptor compatible con Airplay para poder recibir audio desde un dispositivo Apple iOS o Mac OSX. Cualquier dispositivo Apple autodescubrirá FIRtro como un receptor Airplay disponible.
 
