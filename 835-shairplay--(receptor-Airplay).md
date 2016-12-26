@@ -53,7 +53,7 @@ Editamos  `~/audio/config`
     shairport_path = /home/firtro/bin_custom/shairport
     shairport_options = -d -a FIRtro -o alsa -- -d jack
 
-Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, editando `/home/usuarioQueEjecutafirtro/.asoundrc`:
+Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, editando `/home/usuarioQueEjecutaFIRtro/.asoundrc`:
 
     pcm.rawjack {
         type jack
