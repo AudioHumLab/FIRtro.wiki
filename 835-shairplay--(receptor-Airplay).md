@@ -42,7 +42,7 @@ Si optamos por instalarlo, debemos desactivar el servicio (demonio) que se insta
 
 ## Configuración 
 
-### FIRtro sin Pulseaudio ("black-box")
+### FIRtro sin Pulseaudio (*black box*)
 
 El audio recibido se encamina al plugin *jack* de ALSA.
 
