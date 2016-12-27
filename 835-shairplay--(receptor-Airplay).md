@@ -8,7 +8,7 @@ Se necesita el servicio de Apple "avahi", herramientas de conectividad SSL y plu
 
     sudo apt-get install avahi-daemon libavahi-client-dev libssl-dev libasound2-plugins
 
-Descargamos shairport y lo compilamos:
+Descargamos [shairport](https://github.com/abrasive/shairport) y lo compilamos:
 
     # lo siguiente se ejecutará desde un usuarioX con privilegios sudo:
     mk dir ~/tmp
