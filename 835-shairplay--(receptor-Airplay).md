@@ -46,7 +46,7 @@ Si optamos por instalarlo, debemos desactivar el servicio (demonio) que se insta
 
 El audio recibido se encamina al plugin *jack* de ALSA, ya que shairport solo dispone de drivers de salida con Alsa, con Pulseaudio y con 'pipes'. El routing de audio será:
 
-[iOS/Mac Device]   (( WiFi Airplay protocol ))   [FIRtro machine: shairport ---> alsa ---> jack]
+[iOS/Mac Device] --(( WiFi Airplay protocol ))-- [FIRtro machine: shairport ---> alsa ---> jack]
 
 Editamos  `~/audio/config`
 
@@ -82,7 +82,9 @@ Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, 
 
 ### FIRtro con Pulseadio (con escritorio)
 
-El audio recibido se encamina a Pulseaudio como cualquier otra fuente de audio del sistema de escritorio.
+El audio recibido se encamina a Pulseaudio como cualquier otra fuente de audio del sistema de escritorio. El routing de audio será:
+
+[iOS/Mac Device] --(( WiFi Airplay protocol ))-- [FIRtro machine: shairport ---> pulseaudio ---> jack]
 
 Editamos  `~/audio/config`
 
