@@ -44,7 +44,9 @@ Si optamos por instalarlo, debemos desactivar el servicio (demonio) que se insta
 
 ### FIRtro sin Pulseaudio (*black box*)
 
-El audio recibido se encamina al plugin *jack* de ALSA.
+El audio recibido se encamina al plugin *jack* de ALSA, ya que shairport solo dispone de drivers de salida con Alsa, con Pulseaudio y con 'pipes'. El routing de audio será:
+
+[iOS/Mac Device]   (( WiFi Airplay protocol ))   [FIRtro machine: shairport ---> alsa ---> jack]
 
 Editamos  `~/audio/config`
 
