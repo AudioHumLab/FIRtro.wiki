@@ -36,6 +36,6 @@ Ejemplo:
     hi_r   = system:playback_4              14.0      -1          0
     sw_1   = system:playback_5              12.0      -1          7.3
     
-    ; (!) NOTA para subwoofers: con levelAdj se puede compensar aquí la ganancia estimada por su ubicación en la sala:
+    ; (!) NOTA para subwoofers: con levelAtten se puede compensar aquí la ganancia estimada por su ubicación en la sala:
     ; floor_2pi +6dB | wall_floor_pi +12dB | corner_pi/2 +18dB
 
