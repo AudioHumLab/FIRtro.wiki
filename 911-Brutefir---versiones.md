@@ -10,7 +10,7 @@ Bien, se encuentra que la version **1.0l** consume un 36% de CPU mientras que la
 
 No se sabe a que se debe, si es un bug de la **1.0m**, o bien de como esta compilada en el repositorio Debian, pero hay que tenerlo en cuenta sobre todo en maquinas poco potentes: para salir de dudas se ha **compilado** la **1.0m** y el consumo es como el resto, sobre el 40%.
 
-Todas las pruebas se han realizado sobre una misma configuración de 3 vias + drc, muy exigente con filtros de 32K en 64 particiones de 512 bytes al objeto de llevar al límite el menor delay I/O posible.
+Todas las pruebas se han realizado sobre una misma configuración de 3 vias + drc, muy exigente con filtros de 32K en 64 particiones de 512 bytes al objeto de llegar al límite del menor delay I/O posible.
 
 
     BruteFIR v1.0o                                                    August 9, 2016
