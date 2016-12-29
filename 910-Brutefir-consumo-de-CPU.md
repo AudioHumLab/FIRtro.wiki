@@ -11,7 +11,7 @@ Algunos escenarios de ejemplo:
 ## Ejemplo 2:
 * Plataforma: PC miniITX
 * CPU: Intel(R) Core(TM) i3-3220 CPU @ 3.30GHz
-* Arquitectura Linux: x64
+* Arquitectura Linux: x86_64
 * Brutefir: float 32 bits, 44100 Hz, 1via + 2 vías + subwoofer + DRC: total 7 convoluciones con filtros de 32K taps en 16 particiones de 2K.
 * Consumo de CPU aprox < 5%
 * Comentarios: configuración experimental con 2 juegos de altavoces (unos full range y otros 2 vías activos con subwoofer). Ubuntu Desktop 16.04 con funciones de HTPC y cliente Spotify de escritorio.
