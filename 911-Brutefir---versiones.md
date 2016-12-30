@@ -1,3 +1,5 @@
+Ver también [la página sobre el consumo de CPU de Brutefir](https://github.com/AudioHumLab/FIRtro/wiki/910-Brutefir-consumo-de-CPU).
+
 ## Algunas pruebas de versiones de Brutefir.
 
 ### 2016-12-27
