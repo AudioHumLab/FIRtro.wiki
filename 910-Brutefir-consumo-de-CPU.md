@@ -1,3 +1,5 @@
+Ver también [la página relativa a las versiones de Brutefir](https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones).
+
 Algunos escenarios de ejemplo:
 
 ## Ejemplo 1:
