@@ -6,7 +6,7 @@ Brutefir es un convolver: a la entrada se conecta un flujo de audio que es proce
 
 El archivo `/home/usuario/.brutefir_defaults` fija los valores de funcionamiento por defecto de Brutefir. Son valores 'de fábrica', la mayoría de ellos quedarán sobreescritos por el archivo de configuración de usuario con el que se arrancará el proceso brutefir.
 
-La configuración de usuario de Brutefir queda establecido en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir. En FIRtro tendremos un archivo `brutefir_config` en cada directorio de filtros de altavoz. 
+La configuración de usuario de Brutefir queda establecida en un archivo normalmente denominado **`brutefir_config`**, que definirá todos los posibles elementos de funcionamiento de Brutefir. En FIRtro tendremos un archivo `brutefir_config` por cada directorio de filtros de altavoz de determinada Fs de trabajo.
 
 Es un archivo de texto con una esctructura sintáctica que podemos consultar en la [web de Brutefir](https://www.ludd.ltu.se/~torger/brutefir.html#config). A continuación mostramos lo básico.
 
