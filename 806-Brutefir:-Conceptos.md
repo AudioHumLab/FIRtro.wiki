@@ -2,7 +2,7 @@
 
 Para usar FIRtro es necesario familiarizarse con Brutefir ya que es el software principal.
 
-Brutefir es un convolver: a la entrada se conecta un flujo de audio que es procesado con uno o varios FIR y el resultados se entrega en la(s) salida(s).
+Brutefir es un convolver: a la entrada se conecta un flujo de audio que es procesado con uno o varios FIR y el resultado se entrega en la(s) salida(s).
 
 El archivo `/home/usuario/.brutefir_defaults` fija los valores de funcionamiento por defecto de Brutefir. Son valores 'de fábrica', la mayoría de ellos quedarán sobreescritos por el archivo de configuración de usuario con el que se arrancará el proceso brutefir.
 
