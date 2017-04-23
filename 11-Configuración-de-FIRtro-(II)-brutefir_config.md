@@ -60,7 +60,7 @@ Gracias a esta sintaxis, se podrá construir el archivo `brutefir_config` con la
 
 ### Subwofers
 
-En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá automáticamente una etapa de filtrado a partir de la mezcla ponderada de las señales L y R provinientes de la etapa de drc, la misma etapa que proporciona la señal a las etapas de filtrado de vías.
+En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá automáticamente una etapa de filtrado a partir de la mezcla ponderada de las señales L y R provenientes de la etapa de drc, la misma etapa que proporciona la señal a las etapas de filtrado de vías.
 
 ### Altavoces con filtros pasivos o full range
 
