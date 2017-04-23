@@ -11,7 +11,7 @@ El archivo **`~/lspk/miAltavoz/Fs/brutefir_config`** define:
 
 - Los ajustes de procesamiento: Fs, resolución interna de coma flotante (32/64 bits), longitud y particionado de los filtros, umbral de dB para powersave, avisos (run-time warnings).
 - Los ajustes de I/O: mapeo de entradas y salidas, delays, dither.
-- La colección **`coeffs `**que se podrán aplicar para filtrado.
+- La colección **`coeffs `** que se podrán aplicar para filtrado.
 - La estructura de filtrado (**`filters`**) con los correspondientes `coeff `de arranque.
 - La atenuación y polaridad aplicada a cada salida (vía).
 
@@ -77,7 +77,7 @@ Debido a que un archivo `.pcm` para filtrado solo contiene la secuencia de muest
         [miscel]
         gain = -3.7
 
-la ganacia -3.7 será trasladada automáticamente en la definición del correspondiente **`coeff `**en **`brutefir_config`**.
+la ganacia -3.7 será trasladada automáticamente en la definición del correspondiente **`coeff `** en **`brutefir_config`**.
 
 ## Mapeo de vías configurable en ~/custom/brutefir.ini
 
