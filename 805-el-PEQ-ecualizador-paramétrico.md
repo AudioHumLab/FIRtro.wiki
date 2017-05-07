@@ -82,7 +82,9 @@ Podemos consultar los ajustes en curso con el comando especial PEQdump:
     
 ## Anexo: gráficas del EQ paramétrico.
 
-Podemos visualizar las curvas aplicadas en curso con el comando especial PEQplot:
+Podemos visualizar las curvas aplicadas en curso:
+* Visualizando la página DRC de la web de FIRtro
+* Desde un terminal con el comando especial PEQplot:
 
     peq_control.py PEQplot
 
