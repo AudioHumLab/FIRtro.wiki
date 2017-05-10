@@ -160,7 +160,7 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
     firtro@firtro:~ $ killall jackd   # para interrumpirlo
 
 ### Nota para Desktops
-Si el sistema FIRtro va a ser ejecutado por un `usuario` en un sistema de escritorio distinto de `firtro`, deberemos aplicar también los puntos anteriores (1..4) a dicho `usuario`.
+Si el sistema FIRtro va a ser ejecutado en un sistema con escritorio por un `usuario` distinto de `firtro`, deberemos aplicar también los puntos anteriores (1...4) a dicho `usuario`.
 
 ## 4.4 Brutefir
 
