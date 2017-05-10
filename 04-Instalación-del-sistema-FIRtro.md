@@ -159,6 +159,9 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
     firtro@firtro:~ $ jackd -dalsa &
     firtro@firtro:~ $ killall jackd   # para interrumpirlo
 
+### Nota para Desktops
+Si el sistema FIRtro va a ser ejecutado por un `usuario` de un sistema de escritorio, distinto de `firtro`, deberemos aplicar también los puntos anteriores (1..4) a dicho `usuario`.
+
 ## 4.4 Brutefir
 
 Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (xover), para DRC, el ajuste de niveles y delays y la ecualización básica de loudness y “room curves”.
