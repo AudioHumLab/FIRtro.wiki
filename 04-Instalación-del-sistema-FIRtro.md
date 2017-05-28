@@ -466,6 +466,6 @@ Ahora tendremos acceso al disco en red en `/mnt/nas_music`
 
 Para comodidad podemos "linkarlo" en nuestro directorio home:
 
-    sudo ln -s /mnt/nas_music /home/firtro/music/nas
+    ln -s /mnt/nas_music /home/firtro/music/nas
 
 Así tendremos acceso a la música del NAS en nuestra carpeta `/home/firtro/music/nas`
