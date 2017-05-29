@@ -190,6 +190,11 @@ Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
          };
     };
 
+**NOTA:** Si Brutefir (FIRtro) va a ser ejecutado por otro usuario, deberá poder acceder a este archivo de configuración por defecto:
+
+    ln -s /home/firtro/.brutefir_defaults /home/USUARIO/
+
+
 ## 4.5 Ecasound
 Ecasound proporciona la facilidad de EQ paramétrico en FIRtro.
 
