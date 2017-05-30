@@ -190,7 +190,7 @@ Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
          };
     };
 
-**NOTA:** Si Brutefir (FIRtro) va a ser ejecutado por otro usuario, deberá poder acceder a este archivo de configuración por defecto:
+**NOTA:** Si Brutefir (FIRtro) va a ser ejecutado por otro usuario, deberá poder acceder a este archivo de configuración:
 
     ln -s /home/firtro/.brutefir_defaults /home/USUARIO/
 
