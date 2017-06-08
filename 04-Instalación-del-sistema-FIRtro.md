@@ -232,13 +232,15 @@ Complemento para lectura resaltada de códigos de programa (como Python):
 
     sudo apt-get install source-highlight
 
-Complemento para los programas que usan Jack:
+Librerias para los programas que usan Jack y ALSA:
 
     sudo apt-get install libjack-jackd2-dev # (o libjack-dev si usamos JACK1)
+    sudo apt-get install libasound2-dev
 
-Complementos de Python, y el compilador gcc de apoyo:
+Librerias de Python, herramientas de compilación gcc y flex:
 
-    sudo apt-get install python-numpy python-dev gcc
+    sudo apt-get install python-numpy python-dev 
+    sudo apt-get install gcc flex
 
 Y la librería Python para interactuar con Jack:
 
