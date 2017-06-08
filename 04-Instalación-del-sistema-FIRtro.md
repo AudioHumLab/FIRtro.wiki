@@ -173,6 +173,10 @@ Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (
     nano /etc/rc.local
         swapoff -a
 
+Una primera ejecución de brutefir es necesaria para que genere algunos archivos en el `home` del `usuario`
+
+    brutefir
+
 Editamos `/home/firtro/.brutefir_defaults` incluyendo lo siguiente:
 
     # modulo "cli" para puerto tct/ip para consultas y cambios al vuelo
