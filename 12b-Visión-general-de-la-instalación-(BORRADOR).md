@@ -32,7 +32,7 @@ Podemos copiar dichos archivos para luego poder editarlos al objeto de ajustarlo
 
     cp audio/config.example audio/config
     cp audio/status.example audio/status
-    cp audio/status.example audio/inputs
+    cp audio/inputs.example audio/inputs
     (... etc ...)
 
 Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `aplay -l`, ejemplo:
@@ -40,6 +40,7 @@ Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `apla
     card 0: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
 
 ## Archivo `audio/config`
+
 Ajustes iniciales relevantes:
 
     [cards]
@@ -53,6 +54,7 @@ Ajustes iniciales relevantes:
     loudspeaker = mialtavoz
 
 ## Archivo `audio/inputs`
+
 Preparar un archivo básico:
 
     [analog]
@@ -72,6 +74,15 @@ Preparar un archivo básico:
     xo:         lp
     resampled:  no
 
+## Archivo `audio/status`
+
+Este archivo debe ser coherente con alguna de las entradas del sistema para que el sistema pueda arrancar.
+
+    ...
+    [inputs]
+    input = analog
+    ...
+
 ## Carpeta del altavoz `lspk/mialtavoz`
 
 Podemos copiar una de las carpetas de ejemplo:
@@ -80,11 +91,11 @@ Podemos copiar una de las carpetas de ejemplo:
 
 ### Archivo de presets `lspk/mialtavoz/presets.ini`
 
-Ajuste básico, ejemplo de dos vías, se entiende que disponemos de archivos de filtrado mp-lo_2KHz_LR24 y mp-hi_2KHz_LR24:
+Ajuste básico, ejemplo de dos vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24`:
 
     [preset1]
-    lo          = 0.0   0.0     lp-lo    
-    hi          = 0.0   0.0     lp-hi
+    lo          = 0.0   0.0     lp-lo_2KHz_LR24
+    hi          = 0.0   0.0     lp-hi_2KHz_LR24
     peq         = off
     drc         = off
     balance     = 0
@@ -96,6 +107,24 @@ Ajuste básico, ejemplo de 1 vía, de momento no usamos filtros:
     peq         = off
     drc         = off
     balance     = 0
+
+# Primera prueba (solo Jack)
+
+Si ejecutamos initfirtro.py core el sistema debe arrancar hasta la ejecución de Jack, pero ocurrirá un error al intentar arrancar Brutefir.
+
+Podemos ver si Jack trabaja sobre la tarjeta:
+
+    jack_lsp -c
+
+# Archivos del convolver 
+
+Para el funcionamiento de Brutefir, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreo en la subcarpeta de la Fs de trabajo.
+
+`brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles.
+
+## Archivo `lspk/mialtavoz/44100/brutefir_config`
+
+Ver aquí: https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config
 
 
 ...
