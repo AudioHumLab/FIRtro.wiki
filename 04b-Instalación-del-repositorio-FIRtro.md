@@ -1,0 +1,28 @@
+# El directorio /home/firtro
+
+Recordemos que el sistema FIRtro consiste en una estructura de carpetas y archivos alojados en el directorio home del usuario firtro.
+
+Los archivos y carpetas los podemos descargar de la rama `master` del repo de GitHub, usaremos una carpeta temporal y después los copiaremos a `/home/firtro`
+
+    $ mkdir /home/firtro/tmp
+    $ cd /home/firtro/tmp
+    $ wget https://github.com/AudioHumLab/FIRtro/archive/master.zip
+    $ cp -R FIRtro-master/* /home/firtro
+    $ cd /home/firtro
+
+# Veamos la estructura
+    /home/firtro
+    |
+    ├── audio        archivo **status**, archivos de configuración modular, entradas de señal.
+    ├── bin          ejecutables del sistema FIRtro.
+    ├── bin_custom   ejecutables auxiliares adhoc definidos por el usuario.
+    ├── custom       archivos auxiliares adhoc
+    ├── doc
+    ├── LICENSE
+    ├── lspk         carpetas para cada altavoz: presets, brutefir_config, filtros FIR y opcionales IIR (PEQ)
+    ├── README.md
+    ├── tmp
+    └── www          página web de control de FIRtro
+
+
+
