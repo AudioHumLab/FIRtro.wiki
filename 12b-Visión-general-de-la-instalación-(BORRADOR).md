@@ -115,7 +115,7 @@ Ajuste básico, ejemplo de 1 vía, de momento no usamos filtros:
 
 # Primera prueba (solo Jack)
 
-Si ejecutamos initfirtro.py core el sistema debe arrancar hasta la ejecución de Jack, pero ocurrirá un error al intentar arrancar Brutefir.
+Si ejecutamos `initfirtro.py core` el sistema debe arrancar hasta la ejecución de Jack, pero ocurrirá un error al intentar arrancar Brutefir.
 
 Podemos ver si Jack trabaja sobre la tarjeta:
 
@@ -127,11 +127,11 @@ Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutef
 
 `brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles.
 
+Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros .pcm predefinidos.
+
 ## Archivo `lspk/mialtavoz/44100/brutefir_config`
 
 Este archivo define la estructura de vías y los filtros .pcm que usará Brutefir.
-
-Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros .pcm predefinidos.
 
 Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config)
 
