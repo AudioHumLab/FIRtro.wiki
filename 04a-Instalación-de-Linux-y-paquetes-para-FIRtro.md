@@ -259,7 +259,7 @@ Opc.2)
 
 Descomprimir y ver el README para su instalación (sudo)
 
-## 4.8 Página web de control remoto 
+# 5 Página web de control remoto (opcional pero recomendable)
 
 Instalar el servidor web apache2:
 
@@ -310,7 +310,9 @@ Activar el sitio web:
     sudo a2dissite 000-default.conf
     sudo service apache2 reload
 
-## 4.9 Servidor de música MPD (Music Player Daemon)
+# 6 Software para reproducción
+
+## 6.1 Servidor de música MPD (Music Player Daemon)
 
 En FIRtro, el servicio MPD se configura para ser ejecutado “per user”.
 
@@ -411,7 +413,7 @@ Para ello el usuario debe disponer en su “home” de una copia del archivo .mp
     # preparamos nuestro directorio para ser usado por mpd
     mkdir -p /home/MyUsuario/.mpd
 
-## 4.10 El reproductor multimedia Mplayer
+## 6.2 El reproductor multimedia Mplayer
 
 Mplayer permite reproducir discos usando el lector CD de la máquina. También permite la recepción de canales DVB-T (TDT) equipando la máquina con una sintonizadora compatible.
 
@@ -419,13 +421,13 @@ Ver la Guia de instalación mplayer CD DVB y la Guía del Usuario para más info
 
 (i) NOTA: También es posible reproducir CDs y Unidades USB automáticamente con el servidor de música MPD.
 
-## 4.11 Mopidy
+## 6.3 Mopidy
 
 Es de interés para conectar con el servico Spotify de internet. _Solo es utilizable en el caso de disponer de cuenta Premium en Spotify_.
 
 Mopidy es un servidor MPD que tiene un plugin de conexión a Spotify Premium. Mopidy funciona por tanto en una máquina de audio Linux "black box" sin escritorio. Mopidy es manejable con cualquier cliente compatible con MPD. 
 
-## 4.12 Cliente Spotify de escritorio
+## 6.4 Cliente Spotify de escritorio
 
 Ver la información en:
 
@@ -452,9 +454,14 @@ Que se reduce a:
    `sudo apt-get install spotify-client`
 
 
-## 4.13 Carpetas de red SMB (samba)
+# 7 Carpetas de red SMB (samba)
+
+Para tener acceso a un disco compartido en red con archivos multimedia, normalmente usaremos el protocolo SMB que es un standard. Elegimos el paquete cifs-utils (también disponemos del paquete smb).
 
     sudo apt-get install cifs-utils
+
+Ejemplo de montaje:
+
     sudo nano /etc/fstab
 
         //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
