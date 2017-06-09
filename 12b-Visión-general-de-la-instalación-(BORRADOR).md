@@ -26,7 +26,7 @@ Los archivos y carpetas los podemos descargar de la rama `master` del repo de Gi
 
 # Archivos importantes que debemos ajustar
 
-Se proporcionan archivos de ejemplo, como `config.example`, que nos servirán de base para nuestra instalación.
+Se proporcionan archivos de ejemplo, `xxxxx.example`, que nos servirán de base para nuestra instalación.
 
 Podemos copiar dichos archivos para luego poder editarlos al objeto de ajustarlos a nuestro sistema, por ejemplo:
 
