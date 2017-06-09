@@ -109,7 +109,7 @@ Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-
 
 Es un archivo complejo, pero podemos generarlo automáticamente:
 
-1.- Plantilla con nuestra configuración de vías:
+1.- 'Plantilla' con nuestra configuración de vías:
 
 **`/home/firtro/custom/brutefir_ejemplo2vias.ini`**
 
@@ -121,7 +121,7 @@ Es un archivo complejo, pero podemos generarlo automáticamente:
     lo_l   = system:playback_3               0.0       1          0
     lo_r   = system:playback_4               0.0       1          0
 
-ANTENCIÓN al mapeo de vías en cada canal de la tarjeta. Si queremos simular un filtrado de dos vías mezclado sobre una única salida estéreo, pordemos poner:
+ATENCIÓN al mapeo de vías en cada canal de la tarjeta. Si queremos simular un filtrado de dos vías mezclado sobre una única salida estéreo, podemos poner:
 
     hi_l   = system:playback_1
     hi_r   = system:playback_2
