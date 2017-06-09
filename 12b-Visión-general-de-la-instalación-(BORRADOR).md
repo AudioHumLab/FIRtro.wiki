@@ -38,8 +38,13 @@ Podemos copiar dichos archivos para luego poder editarlos al objeto de ajustarlo
 Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `aplay -l`, ejemplo:
 
     card 0: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
+    ...
 
-## Archivo `audio/config`
+Con lo de arriba, el 'nombre' de la tarjeta que usaremos sería: `hw:M1010LT,0`. 
+
+## Carpeta `audio`
+
+### Archivo `audio/config`
 
 Ajustes iniciales relevantes:
 
@@ -53,7 +58,7 @@ Ajustes iniciales relevantes:
     [speakers]
     loudspeaker = mialtavoz
 
-## Archivo `audio/inputs`
+### Archivo `audio/inputs`
 
 Preparar un archivo básico:
 
@@ -74,7 +79,7 @@ Preparar un archivo básico:
     xo:         lp
     resampled:  no
 
-## Archivo `audio/status`
+### Archivo `audio/status`
 
 Este archivo debe ser coherente con alguna de las entradas del sistema para que el sistema pueda arrancar.
 
@@ -116,15 +121,57 @@ Podemos ver si Jack trabaja sobre la tarjeta:
 
     jack_lsp -c
 
-# Archivos del convolver 
+# Ajuste de filtrado `lspk/mialtavoz`
 
-Para el funcionamiento de Brutefir, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreo en la subcarpeta de la Fs de trabajo.
+Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreto en la subcarpeta de la Fs de trabajo.
 
 `brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles.
 
 ## Archivo `lspk/mialtavoz/44100/brutefir_config`
 
-Ver aquí: https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config
+Este archivo define la estructura de vías y los filtros .pcm que usará Brutefir.
+
+Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros .pcm predefinidos.
+
+Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config)
+
+Es un archivo complejo, pero podemos generarlo automáticamente:
+
+1.- Plantilla con nuestra configuración de vías:
+
+**`/home/firtro/custom/brutefir_ejemplo2vias.ini`**
+
+    ...
+    [outputs]
+    # via  = jack-port                   levelAtten  polarity   delay(ms)
+    hi_l   = system:playback_1               0.0       1          0
+    hi_r   = system:playback_2               0.0       1          0
+    lo_l   = system:playback_3               0.0       1          0
+    lo_r   = system:playback_4               0.0       1          0
+
+ANTENCIÓN al mapeo de vías en cada canal de la tarjeta. Si queremos simular un filtrado de dos vías mezclado sobre una única salida estéreo, pordemos poner:
+
+    hi_l   = system:playback_1
+    hi_r   = system:playback_2
+    lo_l   = system:playback_1
+    lo_r   = system:playback_2   
+
+Si queremos probar con un sistema full range (una vía):
+
+    fr_l   = system:playback_1
+    fr_r   = system:playback_2
+
+2.- Usamos la 'plantilla' con el script que generará automáticamnte el archivo brutefir_config adecuado:
+
+Leer la ayuda:
+
+    brutefir_config.py
+
+Usar el script:
+
+    brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
+
+Añadiendo la opción `**-w**` escribiremos la configuración con el mapeo de vías y filtros a usar en `lspk/mialtavoz/44100/brutefir_config`.
 
 
 ...
