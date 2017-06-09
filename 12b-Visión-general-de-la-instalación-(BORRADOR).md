@@ -133,7 +133,7 @@ Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros .pc
 
 Este archivo define la estructura de vías y los filtros .pcm que usará Brutefir.
 
-Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config)
+Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config) y [en anexo](https://github.com/AudioHumLab/FIRtro/wiki/804a-ejemplo-brutefir_config-dos-vias).
 
 Es un archivo complejo, pero podemos generarlo automáticamente:
 
@@ -171,11 +171,9 @@ Usar el script:
 
     brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
 
-Añadiendo la opción `**-w**` escribiremos la configuración con el mapeo de vías y filtros a usar en `lspk/mialtavoz/44100/brutefir_config`.
+Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/mialtavoz/44100/brutefir_config`.
 
+# Prueba del convolver:
 
-...
-...
-...
-...
-**( EN CONSTRUCCION )**
+Con lo expuesto, los programas principales Jack y Brutefir deben arrancar.
+
