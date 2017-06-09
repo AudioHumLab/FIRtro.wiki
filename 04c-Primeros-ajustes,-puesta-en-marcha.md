@@ -5,7 +5,7 @@ Podemos copiar dichos archivos para luego poder editarlos al objeto de ajustarlo
     cp audio/config.example audio/config
     cp audio/status.example audio/status
     cp audio/inputs.example audio/inputs
-    (... etc ...)
+    ... etc ...
 
 Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `aplay -l`, ejemplo:
 
