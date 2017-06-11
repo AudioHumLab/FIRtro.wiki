@@ -13,10 +13,10 @@ Los archivos y carpetas los podemos descargar de la rama `master` del repo de Gi
 # Veamos la estructura
     /home/firtro
     |
-    ├── audio        archivo **status**, archivos de configuración modular, entradas de señal.
+    ├── audio        status, config (configuración modular), inputs, curvas de loudness, otros.
     ├── bin          ejecutables del sistema FIRtro.
     ├── bin_custom   ejecutables auxiliares adhoc definidos por el usuario.
-    ├── custom       archivos auxiliares adhoc
+    ├── custom       otros archivos auxiliares adhoc
     ├── doc
     ├── LICENSE
     ├── lspk         carpetas para cada altavoz: presets, brutefir_config, filtros FIR y opcionales IIR (PEQ)
