@@ -25,7 +25,10 @@ Ajustes iniciales relevantes:
     ...
     [path]
     ...
-    load_xxxxx = False     (No cargar ecasound, mpd, mplayer, etc...)
+    load_xxxxx = False     (en principio no cargar ecasound, mpd, mplayer, etc...)
+    ...
+    load_xxxxx = False
+    ...
     ...
     [speakers]
     loudspeaker = mialtavoz
@@ -68,9 +71,10 @@ Podemos copiar una de las carpetas de ejemplo:
 
 ### Archivo de presets `lspk/mialtavoz/presets.ini`
 
-Ajuste básico, ejemplo de dos vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24`:
+Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24`:
 
     [preset1]
+                # atten delay   pcm filter
     lo          = 0.0   0.0     lp-lo_2KHz_LR24
     hi          = 0.0   0.0     lp-hi_2KHz_LR24
     peq         = off
@@ -80,6 +84,7 @@ Ajuste básico, ejemplo de dos vías, se entiende que disponemos de archivos de 
 Ajuste básico, ejemplo de 1 vía, de momento no usamos filtros:
 
     [preset1]
+                # atten delay   pcm filter
     fr          = 0.0   0.0     dirac_pulse
     peq         = off
     drc         = off
@@ -99,11 +104,11 @@ Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutef
 
 `brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles.
 
-Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros .pcm predefinidos.
+Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros `.pcm` predefinidos.
 
 ## Archivo `lspk/mialtavoz/44100/brutefir_config`
 
-Este archivo define la estructura de vías y los filtros .pcm que usará Brutefir.
+Este archivo define la estructura de vías y los filtros `.pcm` que usará Brutefir.
 
 Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config), [aquí](https://github.com/AudioHumLab/FIRtro/wiki/804a-ejemplo-brutefir_config-dos-vias), y [aquí](https://github.com/AudioHumLab/FIRtro/wiki/806-Brutefir:-Conceptos#anexo-brutefir-conceptos).
 
@@ -135,11 +140,11 @@ Si queremos probar con un sistema full range (una vía):
 
 2.- Usamos la 'plantilla' con el script que generará automáticamnte el archivo brutefir_config adecuado:
 
-Leer la ayuda:
+Leer la ayuda del script:
 
     brutefir_config.py
 
-Usar el script:
+Usar el script con la 'plantilla':
 
     brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
 
@@ -147,4 +152,8 @@ Añadiendo la opción ` -w` escribiremos la configuración visualizada con el ma
 
 # Prueba del convolver:
 
-Con lo expuesto, los programas principales Jack y Brutefir deben arrancar.
+Con lo expuesto, los programas principales Jack y Brutefir deben arrancar :-)
+
+# Configuración final
+
+Se explica en la siguientes secciones de esta **Wiki**.
