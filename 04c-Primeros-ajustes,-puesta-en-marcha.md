@@ -150,7 +150,7 @@ Usar el script con la 'plantilla':
 
 Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/mialtavoz/44100/brutefir_config`.
 
-# Prueba del convolver:
+# Prueba del convolver
 
 Con lo expuesto, los programas principales Jack y Brutefir deben arrancar :-)
 
