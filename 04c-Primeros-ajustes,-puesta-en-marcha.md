@@ -71,7 +71,7 @@ Podemos copiar una de las carpetas de ejemplo:
 
 ### Archivo de presets `lspk/mialtavoz/presets.ini`
 
-Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24`:
+Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm` (se proporcionan en el zip del repositorio):
 
     [preset1]
                 # atten delay   pcm filter
