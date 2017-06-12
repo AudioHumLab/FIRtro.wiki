@@ -20,12 +20,12 @@ Los archivos y carpetas los podemos descargar de la rama `master` del repo de Gi
     ├── doc
     ├── LICENSE
     ├── lspk         carpetas para cada altavoz
-        └── altavoz1     archivo de presets, filtros opcionales IIR (PEQ)
-            ├── 44100    brutefir_config, filtros FIR para xover y drc
-            └── 48000
-        └── altavoz2     idem
-            ├── 44100
-            └── 48000
+    |   ├── altavoz1     archivo de presets, filtros opcionales IIR (PEQ)
+    |   |   ├── 44100    brutefir_config, filtros FIR para xover y drc
+    |   |   └── 48000
+    |   └── altavoz2     idem
+    |       ├── 44100
+    |       └── 48000
     ├── README.md
     ├── tmp
     └── www          página web de control de FIRtro
