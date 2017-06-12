@@ -146,13 +146,17 @@ Si queremos probar con un sistema full range (una vía):
 
 Leer la ayuda del script:
 
-    brutefir_config.py
+    brutefir_config.py -h
 
-Usar el script con la 'plantilla':
+Usar el script con la 'plantilla', se mostrará el resultado en pantalla:
 
     brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
 
+Revisar los mensajes.
+
 Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/mialtavoz/44100/brutefir_config`.
+
+    brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini -w
 
 # Prueba del convolver
 
