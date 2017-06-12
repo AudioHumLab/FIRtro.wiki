@@ -12,7 +12,7 @@ Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `apla
     card 0: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
     ...
 
-Con lo de arriba, el 'nombre' de la tarjeta que usaremos en el archivo `audio/config` sería: `hw:M1010LT,0`. 
+Con lo de arriba, el _"nombre"_ de la tarjeta que usaremos en el archivo `audio/config` sería: `hw:M1010LT,0`. 
 
 ## Carpeta `audio`
 
