@@ -83,20 +83,23 @@ Es controlada por el script **`~/bin_custom/regleta.py`**.
 
 3) Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
 
-    # este es el lsusb de la regleta:
-    # Bus 001 Device 008: ID 04b4:fd13 Cypress Semiconductor Corp.
-    # le damos permisos para cualquier usuario del grupo generico 'regleteros'
-    ATTRS{idVendor}=="04b4",ATTRS{idProduct}=="fd13", SUBSYSTEMS=="usb", ACTION=="add",MODE="0666",GROUP="regleteros"
+    En base a la información de `lsusb`:
+    
+    > Bus 001 Device 008: ID 04b4:fd13 Cypress Semiconductor Corp.
+    
+    Insertamos la regla en `45-regleta.rules`, damos permisos para cualquier usuario del grupo generico 'regleteros'
+        
+    `ATTRS{idVendor}=="04b4",ATTRS{idProduct}=="fd13", SUBSYSTEMS=="usb", ACTION=="add",MODE="0666",GROUP="regleteros"`
 
 4) Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
 
-    sudo addgroup regleteros
-    sudo addgroup firtro regleteros
-    sudo addgroup www-data regleteros
+    `sudo addgroup regleteros`
+    `sudo addgroup firtro regleteros`
+    `sudo addgroup www-data regleteros`
 
 5) Activar el demonio (servicio) en el arranque:
 
-    sudo update-rc.d regletad defaults
+    `sudo update-rc.d regletad defaults`
 
 ### Control de la regleta:
 
