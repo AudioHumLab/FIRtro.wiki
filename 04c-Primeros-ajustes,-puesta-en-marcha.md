@@ -118,6 +118,10 @@ Es un archivo complejo, pero podemos generarlo automáticamente:
 
 **`/home/firtro/custom/brutefir_ejemplo2vias.ini`**
 
+    [general]
+    ... ajustes generales incluyendo la Fs ...
+    ...
+    [inputs]
     ...
     [outputs]
     # via  = jack-port                   levelAtten  polarity   delay(ms)
