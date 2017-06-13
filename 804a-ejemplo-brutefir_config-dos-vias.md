@@ -64,13 +64,13 @@ Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
     # --------------------------------
     
     coeff "c_drc1_L" {
-            filename:    "/home/firtro/lspk/seasflat//44100/drc-1/L_drc_pba1.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/drc-1/L_drc_pba1.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.0;
     };
     coeff "c_drc1_R" {
-            filename:    "/home/firtro/lspk/seasflat//44100/drc-1/R_drc_pba1.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/drc-1/R_drc_pba1.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.0;
@@ -81,25 +81,25 @@ Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
     # --------------------------------
     
     coeff "c_lp-hi1" {
-            filename:    "/home/firtro/lspk/seasflat//44100/lp-hi_2KHz_LR48.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/lp-hi_2KHz_LR48.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.1;
     };
     coeff "c_lp-lo2" {
-            filename:    "/home/firtro/lspk/seasflat//44100/lp-lo_2KHz_LR48.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/lp-lo_2KHz_LR48.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.2;
     };
     coeff "c_mp-hi1" {
-            filename:    "/home/firtro/lspk/seasflat//44100/mp-hi_2KHz_LR24.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/mp-hi_2KHz_LR24.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -2.1;
     };
     coeff "c_mp-lo2" {
-            filename:    "/home/firtro/lspk/seasflat//44100/mp-lo_2KHz_LR24.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/mp-lo_2KHz_LR24.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -2.2;
