@@ -1,6 +1,8 @@
 # Anexo. Reproducir CD Audio
 
-La reproducción de CDs corre a cargo del servidor de música MPD. Por ejemplo podemos ejecutar la siguiente secuencia de comandos para reproducir la segunda pista de un CD insertado en la unidad óptica de la máquina FIRtro:
+La reproducción de CDs puede realizarse con el servidor de música MPD.
+
+Por ejemplo podemos ejecutar la siguiente secuencia de comandos para reproducir la segunda pista de un CD insertado en la unidad óptica de la máquina FIRtro:
 
     mpc add cdda:///2
     mpc play
