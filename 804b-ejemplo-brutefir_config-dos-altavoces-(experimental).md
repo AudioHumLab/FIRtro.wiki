@@ -1,6 +1,6 @@
 # Anexo: ejemplo dos altavoces (experimental)
 
-En este caso disponemos de una tarjeta de 8 canales y dos juegos de altavoces más un subwoofer que podremos activar gracias a las oportunas definiciones en un archivo "presets.ini" (presets de usuario).
+En este caso disponemos de una tarjeta de 8 canales y dos juegos de altavoces más un subwoofer que podremos activar gracias a las oportunas definiciones en un archivo `presets.ini` (presets de usuario).
 
 NOTA: en esta aplicación, toda la configuración residirá en un único directorio de "altavoz" con la particularidad de haber realmente dos juegos de altavoces:
 
