@@ -7,6 +7,7 @@ Los archivos y carpetas los podemos descargar de la rama `master` del repo de Gi
     $ mkdir /home/firtro/tmp
     $ cd /home/firtro/tmp
     $ wget https://github.com/AudioHumLab/FIRtro/archive/master.zip
+    $ unzip master.zip
     $ cp -R FIRtro-master/* /home/firtro
     $ cd /home/firtro
 
