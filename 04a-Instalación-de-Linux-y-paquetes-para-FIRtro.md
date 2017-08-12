@@ -140,13 +140,18 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
 2.- Editar:  `sudo nano /etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
 
-    <!-- FIRtro -->
-    <policy user="firtro">
-    <allow own="org.freedesktop.ReserveDevice1.Audio0"/>
-    <allow own="org.freedesktop.ReserveDevice1.Audio1"/>
-    <allow own="org.freedesktop.ReserveDevice1.Audio2"/>
-    <allow own="org.freedesktop.ReserveDevice1.Audio3"/>
-    </policy>
+    <busconfig>
+      ...
+      ...
+      ...
+      <!-- FIRtro -->
+        <policy user="firtro">
+          <allow own="org.freedesktop.ReserveDevice1.Audio0"/>
+          <allow own="org.freedesktop.ReserveDevice1.Audio1"/>
+          <allow own="org.freedesktop.ReserveDevice1.Audio2"/>
+          <allow own="org.freedesktop.ReserveDevice1.Audio3"/>
+        </policy>
+    </busconfig>
 
 (nota: Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
 
