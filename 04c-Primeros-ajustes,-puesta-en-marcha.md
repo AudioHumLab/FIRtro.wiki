@@ -67,7 +67,7 @@ Este archivo debe ser coherente con alguna de las entradas del sistema para que 
 
 Podemos copiar una de las carpetas de ejemplo:
 
-    cp lspk/ejemplo2vias lspk/mialtavoz
+    cp -r lspk/ejemplo2vias lspk/mialtavoz
 
 ### Archivo de presets `lspk/mialtavoz/presets.ini`
 
