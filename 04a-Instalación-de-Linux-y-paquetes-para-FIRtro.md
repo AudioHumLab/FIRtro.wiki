@@ -112,7 +112,9 @@ En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
 
 ## 4.2 Python 2.7
 
-Viene de fábrica
+Viene de fábrica, añadiremos los siguientes paquetes:
+
+    sudo apt-get install python-numpy python-scipy python-matplotlib
 
 ## 4.3 Jack
 
@@ -215,7 +217,7 @@ Ecasound proporciona la facilidad de EQ paramétrico en FIRtro.
 
 Software accesorio para los scripts relacionados con Ecasound:
 
-    sudo apt-get install python-scipy python-matplotlib ladspa-sdk
+    sudo apt-get install ladspa-sdk
 
 Plugins de filtros paramétricos de Fons Adriaensen:
 
@@ -248,7 +250,7 @@ Librerias para los programas que usan Jack y ALSA:
 
 Librerias de Python, herramientas de compilación gcc y flex:
 
-    sudo apt-get install python-numpy python-dev 
+    sudo apt-get install python-dev 
     sudo apt-get install gcc flex
 
 Y la librería Python para interactuar con Jack:
