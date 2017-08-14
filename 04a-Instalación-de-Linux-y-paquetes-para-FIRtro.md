@@ -14,6 +14,19 @@ A continuación se detallan los pasos a seguir una vez instalada una **distribuc
 
 Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
 
+Ubuntu y Raspbian ya disponen del mecanismo **sudo** que permite que un usuario autorizado pueda ejecutar labores administrativas como por ejemplo instalar paquetes sin necesidad de hacer un login como root en la máquina.
+
+Si optamos por un sistema Debian nativo, deberemos incorporar el paquete **`sudo`** manualmente:
+
+    firtro@miusuario:~$ su    <<-- entramos como administrador
+    password:                 <<-- la password de root que indicamos en la instalación del S.O.
+    firtro@root:~$ apt-get install sudo
+    ....
+    ....
+    firtro@root:~$ adduser miusuario sudo     (miusuario puede ser firtro si lo deseamos)
+    firtro@root:~$ exit
+    firtro@usuario:~$
+
 ### Usuario `firtro`
 
 Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
