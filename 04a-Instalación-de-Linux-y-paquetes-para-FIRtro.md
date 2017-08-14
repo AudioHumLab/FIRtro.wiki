@@ -16,7 +16,7 @@ Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de 
 
 Ubuntu y Raspbian ya disponen del mecanismo **sudo** que permite que un usuario autorizado pueda ejecutar labores administrativas como por ejemplo instalar paquetes sin necesidad de hacer un login como root en la máquina.
 
-Si optamos por un sistema Debian nativo, deberemos incorporar el paquete **`sudo`** manualmente:
+Si optamos por un sistema **Debian **nativo, deberemos incorporar el paquete **`sudo`** manualmente:
 
     firtro@miusuario:~$ su    <<-- entramos como administrador
     password:                 <<-- la password de root que indicamos en la instalación del S.O.
@@ -25,7 +25,7 @@ Si optamos por un sistema Debian nativo, deberemos incorporar el paquete **`sudo
     ....
     firtro@root:/home/miusuario$ adduser miusuario sudo   <<-- autorizamos a 'misuario' (*)
     firtro@root:/home/miusuario$ exit
-    firtro@usuario:~$
+    firtro@miusuario:~$
 
     (*) NOTA: 'miusuario' puede ser 'firtro' si lo deseamos.
 
