@@ -20,11 +20,11 @@ Si optamos por un sistema Debian nativo, deberemos incorporar el paquete **`sudo
 
     firtro@miusuario:~$ su    <<-- entramos como administrador
     password:                 <<-- la password de root que indicamos en la instalación del S.O.
-    firtro@root:~$ apt-get install sudo
+    firtro@root:/home/miusuario$ apt-get install sudo
     ....
     ....
-    firtro@root:~$ adduser miusuario sudo   <<-- autorizamos a 'misuario' (*)
-    firtro@root:~$ exit
+    firtro@root:/home/miusuario$ adduser miusuario sudo   <<-- autorizamos a 'misuario' (*)
+    firtro@root:/home/miusuario$ exit
     firtro@usuario:~$
 
     (*) NOTA: 'miusuario' puede ser 'firtro' si lo deseamos.
