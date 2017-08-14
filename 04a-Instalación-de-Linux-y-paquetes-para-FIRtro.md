@@ -23,9 +23,11 @@ Si optamos por un sistema Debian nativo, deberemos incorporar el paquete **`sudo
     firtro@root:~$ apt-get install sudo
     ....
     ....
-    firtro@root:~$ adduser miusuario sudo     (miusuario puede ser firtro si lo deseamos)
+    firtro@root:~$ adduser miusuario sudo   <<-- autorizamos a 'misuario' (*)
     firtro@root:~$ exit
     firtro@usuario:~$
+
+    (*) NOTA: 'miusuario' puede ser 'firtro' si lo deseamos.
 
 ### Usuario `firtro`
 
