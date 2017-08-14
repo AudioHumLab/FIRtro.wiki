@@ -140,7 +140,7 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
     echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
 
-2.- Editar:  `sudo nano /etc/dbus-1/system.conf` insertando en `<busconfig>…</busconfig>` lo siguiente:
+2.- Editar:  `sudo nano /etc/dbus-1/system.conf` (ver notas) insertando en `<busconfig>…</busconfig>` lo siguiente:
 
     <busconfig>
       ...
@@ -155,7 +155,9 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
         </policy>
     </busconfig>
 
-(nota: Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
+**Nota1:** Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
+
+**Nota2:** en una instalación moderna Debian 9.1 sin escritorio, deberemos crear el archivo **`/etc/dbus-1/system-local.conf`** con el contenido arriba indicado (sin los puntos suspensivos)
 
 3.- Reiniciar el servicio:
 
