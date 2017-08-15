@@ -129,7 +129,7 @@ En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
 
 Viene de fábrica, añadiremos los siguientes paquetes:
 
-    sudo apt-get install python-numpy python-scipy python-matplotlib
+    sudo apt-get install python-numpy python-scipy python-matplotlib python-mpd
 
 ## 4.3 Jack
 
