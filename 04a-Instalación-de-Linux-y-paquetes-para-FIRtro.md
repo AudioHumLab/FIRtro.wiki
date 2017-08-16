@@ -127,7 +127,7 @@ En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
 
 ## 4.2 Python 2.7
 
-Python es un lenguaje de programación interpretado, es un standard muy popular, incluso en ciencias e ingeniería, que viene integrado en la mayoría de los entornos *nix (Linux, Mac OS, etc). FIRtro está programado en Python.
+Python es un lenguaje de programación interpretado standard, usado en ámbitos como ciencias e ingeniería, que viene integrado en la mayoría de los entornos *nix (Linux, Mac OS, etc). FIRtro está programado en Python.
 
 Python viene de serie en Linux, aquí añadiremos los siguientes paquetes:
 
