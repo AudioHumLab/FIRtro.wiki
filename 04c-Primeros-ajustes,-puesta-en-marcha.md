@@ -105,15 +105,6 @@ Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de fi
     drc         = off
     balance     = 0
 
-Ajuste básico, ejemplo de 1 vía, de momento no usamos filtros:
-
-    [plano]
-                # atten delay   pcm filter
-    fr          = 0.0   0.0     dirac_pulse
-    peq         = off
-    drc         = off
-    balance     = 0
-
 # Primera prueba (solo Jack)
 
 Si ejecutamos `initfirtro.py core` el sistema debe arrancar hasta la ejecución de Jack, pero ocurrirá un error al intentar arrancar Brutefir.
