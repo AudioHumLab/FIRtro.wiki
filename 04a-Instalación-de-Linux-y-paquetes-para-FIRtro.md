@@ -302,6 +302,9 @@ Instalar el módulo php para apache:
 Si lo anterior no funciona, buscar la versión más alta de la disribución que será la que instalaremos, ejemplo:
 
         aptitude search libapache2-mod-php
+          - o bien - 
+        apt list libapache2-mod-php*
+
         p   libapache2-mod-php        - server-side, HTML-embedded …
         p   libapache2-mod-php:i386   -                             
         p   libapache2-mod-php7.0     - server-side, HTML-embedded …
