@@ -1,27 +1,24 @@
 Se proporcionan archivos de ejemplo, `xxxxx.example`, que nos servirán de base para nuestra instalación.
 
-Podemos copiar dichos archivos para luego poder editarlos al objeto de ajustarlos a nuestro sistema, por ejemplo:
+**Debemos** copiar dichos archivos eliminando el sufijo `.example` para luego poder editarlos al objeto de ajustarlos a nuestro sistema:
 
     cp audio/config.example audio/config
     cp audio/status.example audio/status
     cp audio/inputs.example audio/inputs
-    ... etc ...
-
-Para averiguar el identificardor ALSA de nuestra tarjeta usamos el comando `aplay -l`, ejemplo:
-
-    card 0: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
-    ...
-
-Con lo de arriba, el _"nombre"_ de la tarjeta que usaremos en el archivo `audio/config` sería: `hw:M1010LT,0`. 
+    cp www/config/config.ini.example www/config/config.ini
 
 ## Carpeta `audio`
 
 ### Archivo `audio/config`
 
+La subsección de JACK en `audio/config` se entrega preconfigurada para usar un backend `dummy` en lugar del driver `alsa`. De esta manera el sistema podrá arrancar JACK sobre una "tarjeta ficticia".
+
+El altavoz inicial previsto es `ejemplo2vias`
+
 Ajustes iniciales relevantes:
 
     [cards]
-    system_card = hw:M1010LT,0
+    system_card = hw:CARD,DEVICE (*)
     ...
     [path]
     ...
@@ -31,11 +28,35 @@ Ajustes iniciales relevantes:
     ...
     ...
     [speakers]
-    loudspeaker = mialtavoz
+    loudspeaker = ejemplo2vias
+
+**Cuando queramos usar nuestra tarjeta de sonido**, deberemos usar la línea:
+
+`jack_options = -R -d alsa -p 128`
+
+y dejar comentada:
+
+`;jack_options = -d dummy -P 8 -C 2`
+
+La tarjeta de sonido preconfigurada es:
+
+`system_card = hw:0,0`
+
+es decir la primera de las tarjetas manejadas por ALSA. Pero conviene averiguar el identificardor ALSA de nuestra tarjeta ya que pudiera no ser la primera. Usemos el comando `aplay -l`, ejemplo:
+
+    ~$ aplay -l
+    card 0: ... ... ... alguna tarjeta integrada en placa base ... ... ... 
+    card 1: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
+    ... ... ...
+
+Con lo de arriba, vemos que nuestra tarjeta M-Audio sería la segunda (card 1). El nombre identificador completo que usaremos en el archivo `audio/config` sería:
+
+   `system_card = hw:M1010LT,0`
+
 
 ### Archivo `audio/inputs`
 
-Preparar un archivo básico:
+Archivo básico:
 
     [analog]
     in_ports:   system:capture_1 system:capture_2
@@ -56,24 +77,27 @@ Preparar un archivo básico:
 
 ### Archivo `audio/status`
 
-Este archivo debe ser coherente con alguna de las entradas del sistema para que el sistema pueda arrancar.
+Para poder arrancar, este archivo debe ser coherente con alguna de las entradas del sistema, se entrega con la entrada `analog`, y con alguno de los presets disponibles en el altavoz indicado en `audio/config`, se entrega con el preset `plano`
 
     ...
-    [inputs]
+    preset = plano
+    ...
     input = analog
-    ...
 
-## Carpeta del altavoz `lspk/mialtavoz`
 
-Podemos copiar una de las carpetas de ejemplo:
+## Carpeta del altavoz `lspk/MiAltavoz`
 
-    cp -r lspk/ejemplo2vias lspk/mialtavoz
+En principio usaremos una de las carpetas de ejemplo `lspk/ejemplo2vias`.
 
-### Archivo de presets `lspk/mialtavoz/presets.ini`
+Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo
+
+    cp -r lspk/ejemplo2vias lspk/MiAltavoz
+
+### Archivo de presets `lspk/ejemplo2vias/presets.ini`
 
 Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm` (se proporcionan en el zip del repositorio):
 
-    [preset1]
+    [plano]
                 # atten delay   pcm filter
     lo          = 0.0   0.0     lp-lo_2KHz_LR24
     hi          = 0.0   0.0     lp-hi_2KHz_LR24
@@ -83,7 +107,7 @@ Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de fi
 
 Ajuste básico, ejemplo de 1 vía, de momento no usamos filtros:
 
-    [preset1]
+    [plano]
                 # atten delay   pcm filter
     fr          = 0.0   0.0     dirac_pulse
     peq         = off
