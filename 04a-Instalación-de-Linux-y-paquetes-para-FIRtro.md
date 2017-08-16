@@ -369,8 +369,14 @@ Desactivamos el servicio “system wide” al arranque:
         sudo systemctl disable mpd.service
         sudo systemctl stop mpd.socket
         sudo systemctl disable mpd.socket
+ 
+Habitualmente el servidor MPD es un servicio del sistema y queda configurado en `/etc/mpd.conf`.
 
-La configuración del servicio MPD está definida en el archivo /home/firtro/.mpdconf que viene con el software de FIRtro. Aquí se declara principalmente:
+En el caso de FIRtro el proceso MPD es de usuario y queda configurado en el archivo **`/home/firtro/.mpdconf`**, que viene con el software de FIRtro. 
+
+**NOTA:** para ver los detalles de cómo configurarlo consultar **`man mpd.conf`**
+
+En `~/.mpdconf` se declara principalmente lo siguiente:
 
 La localización de la biblioteca musical:
 
@@ -378,7 +384,7 @@ La localización de la biblioteca musical:
 
 La localización de los archivos de “playlist”:
 
-    playlist_directory   "/home/firtro/playlists"
+    playlist_directory   "/home/firtro/.config/mpd/playlists"
 
 La salida del audio desde aquí al servidor de audio (ejemplo):
 
@@ -405,21 +411,16 @@ Si optamos por alguna de las soluciones mencionadas que en definitiva introducen
 
     follow_outside_symlinks "yes"
 
-Preparamos un directorio para uso interno del servidor MPD que será iniciado por el usuario firtro:
+Preparamos el directorio para uso interno del servidor MPD del usuario firtro, con una carpeta para playlists:
 
-    mkdir -p /home/firtro/.mpd
+    mkdir -p /home/firtro/.config/mpd/playlists
 
-Preparamos el directorio de playlists de MPD:
 
-Configuración habitual:
+NOTA: Configuración alternativa para usuarios avanzados: 
 
-    mkdir /home/firtro/.mpd/playlists
+También podemos compartir las playlists entre varios servidores MPD que pudiéramos tener en otros PCs (al margen de FIRtro), enlazando a un directorio de "playlists" alojado en nuestro disco de red de música. Para esto usaremos otro enlace, por ejemplo:
 
-Configuración alternativa para usuarios avanzados: 
-
-También podemos compartir las playlists entre varios servidores MPD que pudiéramos tener en otros PCs (al margen de FIRtro), enlazando a un directorio de "playlists" alojado en nuestro disco de red de música. Para esto usaremos otro enlace:
-
-    ln -s /home/firtro/.mpd/playlists  /mnt/nas_music/mpd_playlists
+    ln -s /home/firtro/.config/mpd/playlists  /mnt/nas_music/mpd_playlists
 
 Si queremos que MPD actualize la biblioteca musical ahora:
 
@@ -436,16 +437,16 @@ Se ha detectado que al iniciar MPD pudiera aparecer un error como:
 
 Sin embargo, el problema puede ser debido a que el directorio decarado en playlist_directory en .mpdconf no está disponible. Una vez corregido este problema, desaparece el mensaje de error mencionado. Entendemos que es un bug de MPD.
 
-NOTA para otros usuarios en un sistema de escritorio:
+**NOTA:** para otros usuarios en un sistema de escritorio:
 
 Es posible que un usuario existente distinto de firtro pueda ejecutar FIRtro en su sesión, y también MPD.
 Para ello el usuario debe disponer en su “home” de una copia del archivo .mpdconf de firtro, modificada apuntando a su propio directorio:
 
     cp /home/firtro/.mpdconf /home/MiUsuario/.mpdconf
-    # modificamos el archivo reapuntando a nuestro 'home'
+    # Modificamos el archivo reapuntando a nuestro 'home'
     sed -i -e 's/\/firtro/\/MyUsuario/g' /home/MiUsuario/.mpdconf
-    # preparamos nuestro directorio para ser usado por mpd
-    mkdir -p /home/MyUsuario/.mpd
+    # Y preparamos nuestro directorio para ser usado por mpd
+    mkdir -p /home/MyUsuario/.config/mpd/playlists
 
 ## 7.2 El reproductor multimedia Mplayer
 
