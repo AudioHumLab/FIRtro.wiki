@@ -113,7 +113,7 @@ En principio usaremos una de las carpetas de ejemplo `lspk/ejemplo2vias`.
 
 ### Archivos `.pcm` de filtrado
 
-Se proporcionan archivos de filtrado típicos `lp-lo_2KHz_LR24.pcm` y `lp-hi_2KHz_LR24.pcm` (también version mp minimum phase)en la carpeta `/home/firtro/lspk/ejemplo2vias/44100`
+Se proporcionan archivos de filtrado típicos `lp-lo_2KHz_LR24.pcm` y `lp-hi_2KHz_LR24.pcm` (también en versiones mp minimum phase) en la carpeta `/home/firtro/lspk/ejemplo2vias/44100`
 
 ### Archivo `lspk/ejemplo2vias/presets.ini`
 
