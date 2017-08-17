@@ -48,7 +48,7 @@ y descomentar:
 
 `jack_options = -R -d alsa -p 128`
 
-La tarjeta de sonido preconfigurada es:
+(*) La tarjeta de sonido preconfigurada es:
 
 `system_card = hw:0,0`
 
