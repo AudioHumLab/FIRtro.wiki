@@ -40,13 +40,13 @@ Ajustes iniciales relevantes, las subsecciones de cada componente opcional se en
     [speakers]
     loudspeaker = ejemplo2vias
 
-En un principio, no se usará la `system_card hw:0,0` indicada. **Cuando queramos usar nuestra tarjeta de sonido**, deberemos descomentar la línea:
-
-`jack_options = -R -d alsa -p 128`
-
-y dejar comentada:
+En un principio, no se usará la `system_card hw:0,0` indicada. **Cuando queramos usar el driver ALSA de nuestra tarjeta de sonido física**, deberemos comentar la línea:
 
 `;jack_options = -d dummy -P 8 -C 2`
+
+y descomentar:
+
+`jack_options = -R -d alsa -p 128`
 
 La tarjeta de sonido preconfigurada es:
 
