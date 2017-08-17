@@ -4,15 +4,17 @@
 
 # Introducción:
 
-El arranque de servicios en Linux se basa tradicionalmente en **System V**. Normalmente los servicios se defienen en scripts de cierta complejidad que se alojan en la carpeta `/etc/init.d/` y son ejecutados según un esquema llamado `runlevel`.
+La gestión de servicios en **Linux Debian** se basa en **Systemd**.
+
+La gestión de servicios en Linux se ha basado tradicionalmente en **System V**. Normalmente los servicios se defienen en scripts de cierta complejidad que se alojan en la carpeta `/etc/init.d/` y son ejecutados según un esquema llamado `runlevel`.
 
 Hay un sencillo mecanismo soportado por un servicio especial que al arranque de la máquina ejecutará lo que se indique en el archivo **`/etc/rc.local`**. Este archivo está pensado para que de forma sencilla podamos indicar aquí los programas personales que queremos que nuestra máquina ejecute al arranque.
 
-Recientemente, un nuevo sistema llamado **Systemd** se está estandarizando, y sustituyendo al tradicional System V, así es por ejemplo en Linux Debian.
+Recientemente, un nuevo sistema llamado **Systemd** se está estandarizando, y sustituyendo al tradicional System V, así es por ejemplo el caso de **Linux Debian se basa en Systemd**.
 
 Las prestaciones de FIRtro son idénticas en cualquier caso.
 
-Algunos Linux usan sistemas de transición en los que son válidos los comandos de gestión de servicios de los dos sistemas, por ejemplo Ubuntu, etc... Incluso es posible que el tradicional mecanismo de ejecución de `/etc/rc.local` esté habilitado en algunos Linux con Systemd. 
+Algunos Linux usan sistemas de transición en los que son válidos los comandos de gestión de servicios de los dos sistemas, por ejemplo Ubuntu, Raspbian, etc... Incluso es posible que el tradicional mecanismo de ejecución de `/etc/rc.local` esté habilitado en algunos Linux con Systemd.
 
 Debemos conocer el sistema que tiene nuestro Linux, si tenemos Systemd obtendremos algo así:
 
@@ -26,7 +28,7 @@ La gestion de servicios en System V se realiza con los comandos `update-rc.d` y 
 
 La gestion de servicios en Systemd se realiza con el comando `systemctl`.
 
-Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo de uso en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
+Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo de gestión de servicios en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
 
 # Configuración en una máquina dedicada sin escritorio (black box)
 
