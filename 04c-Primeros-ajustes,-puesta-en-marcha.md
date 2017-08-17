@@ -129,18 +129,37 @@ Ajuste básico, ejemplo de 2 vías, se proporcionan archivos de filtrado estánd
 
 # Primera prueba
 
-Si ejecutamos `initfirtro.py` el sistema debe arrancar.
+Abrimos un terminal y ejecutamos `initfirtro.py` el sistema debe arrancar y mostrar el estado. Cualquier cambios será mostrado aquí. Si hay errores podremos ver su motivo.
 
-Podemos ver si Jack trabaja listando sus puertos de audio:
+Abrimos otro terminal y podemos listar los puertos de JACK, también podemos dialogar con Brutefir:
 
-    jack_lsp
+    ~$ jack_lsp
+    system:capture_1
+    system:capture_2
+    system:playback_1
+    system:playback_2
+    system:playback_3
+    system:playback_4
+    brutefir:input-0
+    brutefir:input-1
+    brutefir:hi_L
+    brutefir:hi_R
+    brutefir:lo_L
+    brutefir:lo_R
 
-Podemos dialogar con Brutefir:
+    ~$ telnet localhost 3000 (o bien nc localhost 3000)
+    Trying 127.0.0.1...
+    Connected to localhost.
+    Escape character is '^]'.
+    Welcome to BruteFIR, type "help" for help.
+    >
 
-    telnet localhost 3000
-o
+Para lanzar órdenes a FIRtro podemos probar por ejemplo, y observar el resultado en el primer terminal:
 
-    nc localhost 3000
+    control status
+
+    control level -20
+
 
 # Configuración de nuestro altavoz
 
