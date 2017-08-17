@@ -129,7 +129,7 @@ Ajuste básico, ejemplo de 2 vías, se proporcionan archivos de filtrado estánd
 
 # Primera prueba
 
-Abrimos un terminal y ejecutamos `initfirtro.py` el sistema debe arrancar y mostrar el estado. Cualquier cambios será mostrado aquí. Si hay errores podremos ver su motivo.
+Abrimos un terminal y ejecutamos `initfirtro.py` el sistema debe arrancar y mostrar el estado. Cualquier cambio será mostrado aquí. Si hay errores podremos ver su motivo.
 
 Abrimos otro terminal y podemos listar los puertos de JACK, también podemos dialogar con Brutefir:
 
@@ -154,7 +154,7 @@ Abrimos otro terminal y podemos listar los puertos de JACK, también podemos dia
     Welcome to BruteFIR, type "help" for help.
     >
 
-Para lanzar órdenes a FIRtro podemos probar por ejemplo, y observar el resultado en el primer terminal:
+Para lanzar órdenes a FIRtro podemos probar por ejemplo lo siguiente, observando su resultado en el primer terminal (el que ejecutó initfirtro.py):
 
     control status
 
