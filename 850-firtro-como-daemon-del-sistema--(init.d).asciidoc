@@ -1,5 +1,6 @@
 Ejemplo de archivo `/etc/init.d/firtro` para que Linux lo inicie como un daemon de servicio del sistema:
 
+
     #! /bin/sh
     ### BEGIN INIT INFO
     # Provides:          FIRtro
@@ -10,11 +11,11 @@ Ejemplo de archivo `/etc/init.d/firtro` para que Linux lo inicie como un daemon 
     # Short-Description: Start FIRtro at boot time
     # Description:       MPD-Jack-Brutefir
     ### END INIT INFO
-    
+    #
     # /etc/init.d/firtro
     # Some things that run always
     touch /var/lock/firtro
-    
+    #
     # Carry out specific functions when asked to by the system
     case "$1" in
       start)
@@ -37,5 +38,5 @@ Ejemplo de archivo `/etc/init.d/firtro` para que Linux lo inicie como un daemon 
         exit 1
         ;;
     esac
-    
+    #
     exit 0
