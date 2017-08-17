@@ -111,11 +111,13 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 ## 4.1 ssh (OpenSSH)
 
-El servidor seguro para conectarse a FIRtro. Habitualmente  ya viene incluido en Linux, pero si fuera necesario lo podemos instalar manualmente:
+El servidor seguro para conectarse a FIRtro.
+
+Habitualmente  ya viene incluido en Linux, o bien se nos consulta si queremos activarlo en la fase de instalación del S.O.. Si fuera necesario lo podemos instalar manualmente:
 
     sudo apt-get install openssh-server
 
-Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil Linux:
+Probemos que accedemos a la máquina FIRtro desde nuestro PC de trabajo, por ejemplo un portátil Linux:
 
     ssh -X usuarioFIRtro@IPdeFIRtro
 
