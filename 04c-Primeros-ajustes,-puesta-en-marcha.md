@@ -161,13 +161,13 @@ Para lanzar órdenes a FIRtro podemos probar por ejemplo lo siguiente, observand
     control level -20
 
 
-# Configuración de nuestro altavoz
+# Introducción a la configuración de nuestro altavoz
 
 Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo para ubicar ahí los filtros pcm, etc ... :
 
     cp -r lspk/ejemplo2vias lspk/MiAltavoz
 
-## Ajuste de filtrado `lspk/ejemplo2vias`
+## Ajuste de filtrado `lspk/MiAltavoz`
 
 Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreto en la subcarpeta de la Fs de trabajo.
 
