@@ -109,21 +109,25 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 # 4 Paquetes de software necesarios para FIRtro
 
-## 4.1 OpenSSH
+## 4.1 ssh (OpenSSH)
 
-    sudo apt-get install openssh-server # habitualmente ya incluido.
+El servidor seguro para conectarse a FIRtro. Habitualmente  ya viene incluido en Linux, pero si fuera necesario lo podemos instalar manualmente:
 
-Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil:
+    sudo apt-get install openssh-server
 
-    ssh -X myUser@FIRtroIPaddress
+Probemos que accedemos desde nuestro PC de trabajo, por ejemplo un portátil Linux:
 
-NOTA: Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
+    ssh -X usuarioFIRtro@IPdeFIRtro
 
-Desde un portátil Linux basta conectarse a FIRtro con `ssh -X firtro@IP_FIRtro`
+**NOTA:**
 
-Desde un Mac OS X, previamente deberemos instalar XQuartz.
+Conviene comprobar que cuando accedemos a FIRtro desde otra máquina, que es lo más usual, dicha máquina sea capaz de proporcionar un X server para que las aplicaciones gráficas de FIRtro puedan visualizarse en ella. Por ejemplo qjackctl o las gráficas de un ecualizador paramétrico.
 
-En entornos Windows se puede resolver configurando PuTTY para hacer X-Forwarding
+Desde un portátil Linux basta conectarse a FIRtro con `ssh -X firtro@IP_FIRtro`, así se usará el escritorio del portátil como X server.
+
+Desde un Mac OS X, previamente deberemos instalar XQuartz, que es el sistema X server autorizado por Apple.
+
+Desde entornos Windows podemos conectarnos a FIRtro usando PuTTY, configurado para admitir X-Forwarding (Connection > SSH > X11 [x]Enable X11 forwarding)
 
 ## 4.2 Python 2.7
 
