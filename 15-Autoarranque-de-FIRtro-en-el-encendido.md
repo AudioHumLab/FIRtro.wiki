@@ -25,7 +25,7 @@ Esto fuerza a aplicar los permisos realtime aunque no haya sesión iniciada.
 
 ## Opción: init.d como servicio de sistema (demonio)
 
-En la **Guía de instalación** se proporciona un anexo con el contenido del archivo `/etc/init.d/firtro`
+En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo `/etc/init.d/firtro`
 
 Lo editamos y lo hacemos ejecutable: 
 
