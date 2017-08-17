@@ -210,8 +210,8 @@ Añadiendo la opción ` -w` escribiremos la configuración visualizada con el ma
 
 Basta con indicarlo en `audio/config`
 
-   loudspeaker = MiAltavoz
+    loudspeaker = MiAltavoz
 
-# Configuración final
+# Resto de configuraciones
 
 Se explica en la siguientes secciones de esta **Wiki**.
