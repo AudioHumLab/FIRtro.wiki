@@ -117,7 +117,7 @@ Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de e
 
 ### Archivo de presets `lspk/ejemplo2vias/presets.ini`
 
-Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de filtrado `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm` (se proporcionan en el zip del repositorio):
+Ajuste básico, ejemplo de 2 vías, se proporcionan archivos de filtrado estándar `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm`:
 
     [plano]
                 # atten delay   pcm filter
@@ -127,33 +127,44 @@ Ajuste básico, ejemplo de 2 vías, se entiende que disponemos de archivos de fi
     drc         = off
     balance     = 0
 
-# Primera prueba (solo Jack)
+# Primera prueba
 
-Si ejecutamos `initfirtro.py core` el sistema debe arrancar hasta la ejecución de Jack, pero ocurrirá un error al intentar arrancar Brutefir.
+Si ejecutamos `initfirtro.py core` el sistema debe arrancar.
 
-Podemos ver si Jack trabaja sobre la tarjeta:
+Podemos ver si Jack trabaja listando sus puertos de audio:
 
-    jack_lsp -c
+    jack_lsp
 
-# Ajuste de filtrado `lspk/mialtavoz`
+Podemos dialogar con Brutefir:
+
+    telnet localhost 3000
+o
+
+    nc localhost 3000
+
+# Configuración de nuestro altavoz
+
+## Ajuste de filtrado `lspk/ejemplo2vias`
 
 Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreto en la subcarpeta de la Fs de trabajo.
 
-`brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles.
+Las carpetas de altavoces de ejemplo que se proporcionan con filtros `.pcm` y archivo `brutefir_config` ya predefinidos.
 
-Las carpetas de altavoces de ejemplo que se proporcionan disponen de filtros `.pcm` predefinidos.
+### Archivo personalizado `lspk/MiAltavoz/44100/brutefir_config`
 
-## Archivo `lspk/mialtavoz/44100/brutefir_config`
+En este archivo se define la estructura de vías y los filtros `.pcm` que usará Brutefir para nuestro sistema.
 
-Este archivo define la estructura de vías y los filtros `.pcm` que usará Brutefir.
+`brutefir_config` debe ser coherente con **las vías** del sistema y con la **colección de filtros** `.pcm` disponibles. Su sintaxis debe ajustarse a ciertas convenciones de FIRtro, además de las propias de Brutefir. En los siguientes capítulos esta wiki de entra en detalles.
 
 Ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config), [aquí](https://github.com/AudioHumLab/FIRtro/wiki/804a-ejemplo-brutefir_config-dos-vias), y [aquí](https://github.com/AudioHumLab/FIRtro/wiki/806-Brutefir:-Conceptos#anexo-brutefir-conceptos).
 
-Es un archivo complejo, pero podemos generarlo automáticamente:
+Es un archivo complejo, pero podemos generarlo automáticamente en dos fases:
 
-1.- 'Plantilla' con nuestra configuración de vías:
+1.- Copiamos una de las 'plantillas' de ejemplo para adaptarla a nuestra configuración de vías
 
-**`/home/firtro/custom/brutefir_ejemplo2vias.ini`**
+   cp /home/firtro/custom/brutefir_ejemplo2vias.ini /home/firtro/custom/brutefir_MiAltavoz.ini
+
+Y lo editamos `nano /home/firtro/custom/brutefir_MiAltavoz.ini`
 
     [general]
     ... ajustes generales incluyendo la Fs ...
@@ -179,25 +190,27 @@ Si queremos probar con un sistema full range (una vía):
     fr_l   = system:playback_1
     fr_r   = system:playback_2
 
-2.- Usamos la 'plantilla' con el script que generará automáticamnte el archivo brutefir_config adecuado:
+2.- Usamos el script el script que generará automáticamnte el archivo brutefir_config adecuado:
 
 Leer la ayuda del script:
 
     brutefir_config.py -h
 
-Usar el script con la 'plantilla', se mostrará el resultado en pantalla:
+Al usar el script con nuestra nueva 'plantilla', se mostrará el resultado en pantalla:
 
     brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
 
-Revisar los mensajes.
+**Importante:** Revisar los mensajes.
 
-Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/mialtavoz/44100/brutefir_config`.
+Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/MiAltavoz/44100/brutefir_config`.
 
     brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini -w
 
-# Prueba del convolver
+## Uso de nuestro nuevo altavoz
 
-Con lo expuesto, los programas principales Jack y Brutefir deben arrancar :-)
+Basta con indicarlo en `audio/config`
+
+   loudspeaker = MiAltavoz
 
 # Configuración final
 
