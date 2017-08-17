@@ -2,7 +2,7 @@
 
 **El sistema FIRtro debe autoarrancar al encendido de la máquina.**
 
-# Introducción
+# Introducción:
 
 El arranque de servicios en Linux se basa tradicionalmente en **System V**. Normalmente los servicios se defienen en scripts de cierta complejidad que se alojan en la carpeta `/etc/init.d/` y son ejecutados según un esquema llamado `runlevel`.
 
@@ -28,7 +28,7 @@ La gestion de servicios en Systemd se realiza con el comando `systemctl`.
 
 Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo de uso en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
 
-# Máquina dedicada sin escritorio (black box)
+# Configuración en una máquina dedicada sin escritorio (black box)
 
 ## Opción: arranqe indicado en `/etc/rc.local`
 
@@ -93,7 +93,7 @@ Una vez comprobado que funciona, lo añadimos al boot:
     sudo update-rc.d firtro defaults 
 
 
-# Máquina  con escritorio
+# Configuración en una máquina  con escritorio
 
 Para autoarrancar FIRtro al inicio de la sesión de escritorio, consultar la documentación del gestor de escritorio de la máquina.
 
