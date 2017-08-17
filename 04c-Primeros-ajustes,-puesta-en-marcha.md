@@ -111,13 +111,13 @@ Para que FIRtro pueda arrancar, este archivo debe ser coherente con alguna de la
 
 En principio usaremos una de las carpetas de ejemplo `lspk/ejemplo2vias`.
 
-Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo para ubicar ahí los filtros pcm, etc ... :
+### Archivos `.pcm` de filtrado
 
-    cp -r lspk/ejemplo2vias lspk/MiAltavoz
+Se proporcionan archivos de filtrado típicos `lp-lo_2KHz_LR24.pcm` y `lp-hi_2KHz_LR24.pcm` (también version mp minimum phase)en la carpeta `/home/firtro/lspk/ejemplo2vias/44100`
 
-### Archivo de presets `lspk/ejemplo2vias/presets.ini`
+### Archivo `lspk/ejemplo2vias/presets.ini`
 
-Ajuste básico, ejemplo de 2 vías, se proporcionan archivos de filtrado estándar `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm`:
+Ajuste básico, ejemplo de 2 vías, usando los pcm de ejemplo proporcionados `mp-lo_2KHz_LR24.pcm` y `mp-hi_2KHz_LR24.pcm`:
 
     [plano]
                 # atten delay   pcm filter
@@ -162,6 +162,10 @@ Para lanzar órdenes a FIRtro podemos probar por ejemplo lo siguiente, observand
 
 
 # Configuración de nuestro altavoz
+
+Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo para ubicar ahí los filtros pcm, etc ... :
+
+    cp -r lspk/ejemplo2vias lspk/MiAltavoz
 
 ## Ajuste de filtrado `lspk/ejemplo2vias`
 
