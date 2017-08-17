@@ -3,11 +3,19 @@ El sistema FIRtro debe autoarrancar al encendido de la máquina.
 # Máquina dedicada sin escritorio (black box)
 
 ## Opción: rc.local
-Editar `/etc/rc.local` insertando la orden:
+
+Editar el archivo `sudo nano /etc/rc.local` insertando la orden de arranque de FIRtro:
 
     su -l firtro -c "/home/firtro/bin/initfirtro.py all" 
+    exit 0 
 
-nota: `exit 0` debe ser la última línea de `rc.local`.
+Nota: `exit 0` debe ser la última línea de `rc.local`.
+
+Si el archivo no existía y lo acabamos de crear, deberemos asegurarnos que tiene permisos de ejecución:
+
+    chmod +x /etc/rc.local
+    ls -l /etc/rc.local
+    -rwxr-xr-x 1 root root 306 jul 19  2016 /etc/rc.local
 
 Nota: es necesario revisar la policy para realtime del comando `su`, editar `/etc/pam.d/su` y añadir (o descomentar) esta linea:
 
