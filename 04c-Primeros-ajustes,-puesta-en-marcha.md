@@ -1,10 +1,20 @@
-Se proporcionan archivos de ejemplo, `xxxxx.example`, que nos servirán de base para nuestra instalación.
+# Archivos de configuración y de arranque de FIRtro
+
+Los principales archivos son:
+    
+    audio/config (configuración general)
+    audio/inputs (definición de entradas)
+    audio/status (archivo que memoriza el estado actual del sistema)
+
+    www/config/config.ini (configuracion de la página web de control)
+
+Se proporcionan unos archivos de ejemplo, `xxxxx.example`, que nos servirán de base para nuestra instalación. Los archivos de ejemplo permiten arrancar FIRtro en una configuración de pruebas sobre un "falso" driver de audio `dummy`.
 
 **Debemos** copiar dichos archivos eliminando el sufijo `.example` para luego poder editarlos al objeto de ajustarlos a nuestro sistema:
 
     cp audio/config.example audio/config
-    cp audio/status.example audio/status
     cp audio/inputs.example audio/inputs
+    cp audio/status.example audio/status
     cp www/config/config.ini.example www/config/config.ini
 
 ## Carpeta `audio`
@@ -15,10 +25,10 @@ La subsección de JACK en `audio/config` se entrega preconfigurada para usar un 
 
 El altavoz inicial previsto es `ejemplo2vias`
 
-Ajustes iniciales relevantes:
+Ajustes iniciales relevantes, las subsecciones de cada componente opcional se entregan deshabiitadas:
 
     [cards]
-    system_card = hw:CARD,DEVICE (*)
+    system_card = hw:0,0 (*)
     ...
     [path]
     ...
@@ -30,7 +40,7 @@ Ajustes iniciales relevantes:
     [speakers]
     loudspeaker = ejemplo2vias
 
-**Cuando queramos usar nuestra tarjeta de sonido**, deberemos usar la línea:
+En un principio, no se usará la `system_card hw:0,0` indicada. **Cuando queramos usar nuestra tarjeta de sonido**, deberemos descomentar la línea:
 
 `jack_options = -R -d alsa -p 128`
 
@@ -45,14 +55,26 @@ La tarjeta de sonido preconfigurada es:
 es decir la primera de las tarjetas manejadas por ALSA. Pero conviene averiguar el identificardor ALSA de nuestra tarjeta ya que pudiera no ser la primera. Usemos el comando `aplay -l`, ejemplo:
 
     ~$ aplay -l
-    card 0: ... ... ... alguna tarjeta integrada en placa base ... ... ... 
-    card 1: M1010LT [M Audio Delta 1010LT], device 0: ICE1712 multi [ICE1712 multi]
-    ... ... ...
+    **** Lista de PLAYBACK dispositivos hardware ****
+    tarjeta 0: PCH [HDA Intel PCH], dispositivo 0: ALC889 Analog [ALC889 Analog]
+      Subdispositivos: 1/1
+      Subdispositivo #0: subdevice #0
+    tarjeta 0: PCH [HDA Intel PCH], dispositivo 1: ALC889 Digital [ALC889 Digital]
+      Subdispositivos: 1/1
+      Subdispositivo #0: subdevice #0
+    tarjeta 0: PCH [HDA Intel PCH], dispositivo 3: HDMI 0 [HDMI 0]
+      Subdispositivos: 1/1
+      Subdispositivo #0: subdevice #0
+    tarjeta 1: DX [Xonar DX], dispositivo 0: Multichannel [Multichannel]
+      Subdispositivos: 0/1
+      Subdispositivo #0: subdevice #0
+    tarjeta 1: DX [Xonar DX], dispositivo 1: Digital [Digital]
+      Subdispositivos: 1/1
+      Subdispositivo #0: subdevice #0
 
-Con lo de arriba, vemos que nuestra tarjeta M-Audio sería la segunda (card 1). El nombre identificador completo que usaremos en el archivo `audio/config` sería:
+Con lo de arriba, vemos que nuestra tarjeta Asus Xonar sería la segunda (card 1, se empieza desde 0). En este caso el driver dispone del Device 0 para la sección analógica. El identificador completo (scard:device) que usaremos en el archivo `audio/config` _(o en cualquier comando de Linux)_ sería `hw:M1010LT,0`:
 
    `system_card = hw:M1010LT,0`
-
 
 ### Archivo `audio/inputs`
 
@@ -77,7 +99,7 @@ Archivo básico:
 
 ### Archivo `audio/status`
 
-Para poder arrancar, este archivo debe ser coherente con alguna de las entradas del sistema, se entrega con la entrada `analog`, y con alguno de los presets disponibles en el altavoz indicado en `audio/config`, se entrega con el preset `plano`
+Para que FIRtro pueda arrancar, este archivo debe ser coherente con alguna de las entradas del sistema, se entrega con la entrada `analog`, y con alguno de los presets disponibles en `presets.ini` de la carpeta del altavoz indicado en `audio/config`:
 
     ...
     preset = plano
@@ -85,11 +107,11 @@ Para poder arrancar, este archivo debe ser coherente con alguna de las entradas 
     input = analog
 
 
-## Carpeta del altavoz `lspk/MiAltavoz`
+## Carpeta del altavoz `lspk/ejemplo2vias`
 
 En principio usaremos una de las carpetas de ejemplo `lspk/ejemplo2vias`.
 
-Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo
+Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de ejemplo para ubicar ahí los filtros pcm, etc ... :
 
     cp -r lspk/ejemplo2vias lspk/MiAltavoz
 
