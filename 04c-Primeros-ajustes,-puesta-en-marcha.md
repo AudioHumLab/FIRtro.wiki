@@ -129,7 +129,7 @@ Ajuste básico, ejemplo de 2 vías, se proporcionan archivos de filtrado estánd
 
 # Primera prueba
 
-Si ejecutamos `initfirtro.py core` el sistema debe arrancar.
+Si ejecutamos `initfirtro.py` el sistema debe arrancar.
 
 Podemos ver si Jack trabaja listando sus puertos de audio:
 
