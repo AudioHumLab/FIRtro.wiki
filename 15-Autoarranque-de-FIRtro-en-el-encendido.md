@@ -30,7 +30,7 @@ La gestion de servicios en Systemd se realiza con el comando `systemctl`.
 
 Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo de gestión de servicios en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
 
-# Configuración en una máquina dedicada sin escritorio (black box)
+# Autoarranque en una máquina dedicada sin escritorio (black box):
 
 ## Opción: servicio de sistema (demonio)
 
@@ -106,7 +106,7 @@ Y habilitamos la carga del servicio al arranque usando el comando Systemd `sudo 
 
 [En esta web se detallan los pasos a seguir](https://www.linuxbabe.com/linux-server/how-to-enable-etcrc-local-with-systemd)
 
-# Configuración en una máquina  con escritorio
+# Autoarranque en una máquina con escritorio:
 
 Para autoarrancar FIRtro al inicio de la sesión de escritorio, consultar la documentación del gestor de escritorio de la máquina.
 
