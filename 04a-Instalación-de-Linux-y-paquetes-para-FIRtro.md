@@ -396,15 +396,20 @@ La localización de los archivos de “playlist”:
 
 La salida del audio desde aquí al servidor de audio (ejemplo):
 
+    # Salida a FIRtro (JACK)
     audio_output {
-            type               "jack"
-            name               "mpd_jack"
-            client_name        "mpd_jack"
-            format             "*:*:2"
-            #destination_ports  "brutefir:input-0,brutefir:input-1"
-            destination_ports  "ecasound:in_1,ecasound:in_2"
-            enabled            "yes"
-            always_on          "yes"
+        enabled     "yes"
+        type        "jack"
+        name        "mpd_jack"
+        client_name "mpd_jack"
+        always_on   "yes"
+        # MUY IMPORTANTE: debemos declarar destination_ports para evitar que MPD
+        #                 se conecte directamente a una via (system:playback_1/2)
+        destination_ports    "ecasound:input-0,ecasound:input-1"
+        # forzado opcional del formarto "fs:bits:channels", admite asteriscos.
+        #format          "*:*:2"
+        # Control de volumen ficticio para enlazar FIRtro con el control de volumen de MPD:
+        mixer_type "null"
     }
 
 Si ya dispusiéramos de otras carpetas con archivos musicales, deberemos enlazarlas a /home/firtro/music para que MPD las incorpore en su base de datos, ejemplo:
