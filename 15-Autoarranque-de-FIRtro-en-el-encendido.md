@@ -32,7 +32,32 @@ Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo
 
 # Configuración en una máquina dedicada sin escritorio (black box)
 
+## Opción: servicio de sistema (demonio)
+
+En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo del "servicio firtro" `/etc/init.d/firtro`.
+
+Obsérvese que se lanzará el servicio emulando el perfil de usuario `firtro`:
+
+    ....
+    su -c "/home/firtro/bin/initfirtro.py all" -l firtro
+    ....
+
+Una vez editado el archivo ajustamos sus permisos: 
+
+    sudo chmod 755 /etc/init.d/firtro
+    sudo chown root:root /etc/init.d/firtro
+
+Ahora lo podemos probar:
+
+    sudo service firtro start
+
+Una vez comprobado que funciona, lo añadimos al boot: 
+
+    sudo update-rc.d firtro defaults 
+
 ## Opción: arranqe indicado en `/etc/rc.local`
+
+Si elegimos esta opción debemos considerar lo expuesto en la introducción.
 
 Editar el archivo `sudo nano /etc/rc.local` insertando la orden de arranque de FIRtro:
 
@@ -41,11 +66,14 @@ Editar el archivo `sudo nano /etc/rc.local` insertando la orden de arranque de F
 
 Nota: `exit 0` debe ser la última línea de `rc.local`.
 
-Si el archivo no existía y lo acabamos de crear, deberemos asegurarnos que tiene permisos de ejecución:
+Si el archivo no existía y lo acabamos de crear, deberemos asegurarnos que tiene los permisos adecuados:
 
-    chmod +x /etc/rc.local
+    chmod 755 /etc/rc.local
+    chmown +x root:root
     ls -l /etc/rc.local
     -rwxr-xr-x 1 root root 306 jul 19  2016 /etc/rc.local
+
+A partir de ahora en el arranque del sistema se ejecutará el comando `initfirtro.py all` con el perfil del usuario `firtro`.
 
 Nota: es necesario revisar la policy para realtime del comando `su`, editar `/etc/pam.d/su` y añadir (o descomentar) esta linea:
 
@@ -55,7 +83,7 @@ Esto fuerza a aplicar los permisos realtime aunque no haya sesión iniciada.
 
 ### Pasos adicionales para Systemd
 
-Si nuestro sistema es Debian con Systemd es posible que debamos activar la compatibilidad con /etc/rc.local.
+Si nuestro sistema es Debian con Systemd es posible que necesitemos emular la compatibilidad con el método tradicional /etc/rc.local, para que dicho archivo tenga efecto al arranque de la máquina.
 
 Definimos un servicio llamado "rc-local", para ello editamos un nuevo archivo `sudo nano /etc/systemd/system/rc-local.service` con el siguiente contenido:
 
@@ -74,26 +102,9 @@ Definimos un servicio llamado "rc-local", para ello editamos un nuevo archivo `s
     [Install]
     WantedBy=multi-user.target
 
-Y activamos el servivio en Systemd usando el comando `sudo systemctl enable rc-local`
+Y habilitamos la carga del servicio al arranque usando el comando Systemd `sudo systemctl enable rc-local`.
 
 [En esta web se detallan los pasos a seguir](https://www.linuxbabe.com/linux-server/how-to-enable-etcrc-local-with-systemd)
-
-## Opción: servicio de sistema (demonio)
-
-En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo `/etc/init.d/firtro`
-
-Lo editamos y lo hacemos ejecutable: 
-
-    sudo chmod 755 /etc/init.d/firtro 
-
-Ahora lo podemos probar:
-
-    sudo service firtro start 
-
-Una vez comprobado que funciona, lo añadimos al boot: 
-
-    sudo update-rc.d firtro defaults 
-
 
 # Configuración en una máquina  con escritorio
 
