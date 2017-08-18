@@ -10,6 +10,8 @@ Necesitaremos un lector de CD o DVD, interno o externo.
 
 Podemos usar un pincho USB receptor de DVB-T como por ejemplo:
 
+AverMedia AverTV Volar HD2, USB
+
 NPG Real HDTV Nano 3D
 
 ![NPG](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/NPG%20HDTV%20Nano%203D.jpg)
@@ -60,17 +62,25 @@ Configuración de usuario:
     mkdir /home/firtro/.mplayer
     nano /home/firtro/.mplayer/config
 
-        # Write your default config options here! 
-        # Resample the sound to 44100Hz 
-        af=lavcresample=44100:16:1:11 
-        #af=resample=44100:0:2 
-        # Output audio to jack 
-        #ao=jack:name=mplayer:port=brutefir 
-        ao=jack:name=mplayer
-        # Output audio to alsa 
-        #ao=alsa:device=hw=0.0 
-        # Lirc
-        nolirc=1 
+
+        # Write your default config options here!
+        
+        # NOTA: mplayer automáticamente resamplea si es necesario, ademas la Fs se controla en initfirtro.py
+        # Resample the sound to 44100Hz
+        #af=resample=44100:0:2
+        
+        # NOTAS para FIRtro2
+        # - El nombre de puerto en jack depende del perfil (tdt/cdda)
+        # - No indicamos puertos de destino, para que no se autoconece en jack
+        #   al arrancar o al resintonizar aunque no esté seleccionado como entrada.
+        #ao=jack:name=mplayer:port=brutefir
+        
+        [tdt]
+        ao=jack:name=mplayer_tdt:noconnect
+        
+        [cdda]
+        ao=jack:name=mplayer_tdt:noconnect
+        
 
 Crear los archivos especiales fifo que servirán para enviar órdenes a mplayer:
 
