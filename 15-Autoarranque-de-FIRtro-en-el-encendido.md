@@ -32,7 +32,7 @@ Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo
 
 # Autoarranque en una máquina dedicada sin escritorio (black box):
 
-## Opción: servicio de sistema (demonio)
+## Configuración recomendada: servicio de sistema (demonio)
 
 En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo del "servicio firtro" `/etc/init.d/firtro`.
 
@@ -53,9 +53,11 @@ Ahora lo podemos probar:
 
 Una vez comprobado que funciona, lo añadimos al boot: 
 
-    sudo update-rc.d firtro defaults 
+    sudo update-rc.d firtro defaults
 
-## Opción: arranqe indicado en `/etc/rc.local`
+Y esto es todo.
+
+## Opción alternativa: arranqe indicado en `/etc/rc.local`
 
 Si elegimos esta opción debemos considerar lo expuesto en la introducción.
 
@@ -81,7 +83,7 @@ Nota: es necesario revisar la policy para realtime del comando `su`, editar `/et
 
 Esto fuerza a aplicar los permisos realtime aunque no haya sesión iniciada.
 
-### Pasos adicionales para Systemd
+_**Pasos adicionales para Systemd**_
 
 Si nuestro sistema es Debian con Systemd es posible que necesitemos emular la compatibilidad con el método tradicional /etc/rc.local, para que dicho archivo tenga efecto al arranque de la máquina.
 
