@@ -55,7 +55,7 @@ Una vez comprobado que funciona, lo añadimos al boot:
 
     sudo update-rc.d firtro defaults
 
-Y esto es todo.
+Y esto es todo lo necesario.
 
 ## Opción alternativa: arranqe indicado en `/etc/rc.local`
 
