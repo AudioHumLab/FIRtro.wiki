@@ -44,10 +44,7 @@ Futuros cambios (nuevos archivos o desaparición de archivos musicales) pueden s
 
 Es posible instalar en la máquina un tarjeta DVB-T para recibir las emisoras de radio de nuestra región. El software mplayer se ocupa de manejar la tarjeta. Ver la **Guía de instalación mplayer CD DVB**.
 
-FIRtro dispone de scripts para cambiar el canal sintonizado:
-
-- `radio_channel.py`: canal seleccionable por n.º memorizado (`~/audio/radio`)
-- `radio_channel_byName.py`: canal seleccionable por nombre de la emisora (`~/.mplayer/channels.conf`)
+FIRtro dispone del script `radio_channel.py` para cambiar el canal sintonizado según los disponibles en `~/audio/radio`. El cambio de canal también puede ordenarse desde la web de control o con un mando a distancia IR.
 
 # Audio por la LAN.
 
@@ -59,4 +56,3 @@ Algunas alternativas para enviar y recibir audio por la LAN:
 - **Pulseaudio** (habitualmente en máquinas con escritorio). Permite enviar audio en broadacast RTP. Por ejemplo una máquina FIRtro con desktop autocarga el módulo `module-rtp-recv`, entonces si se recibe audio de una máquina remota, pulseaudio lo presentará en Jack de FIRtro como cualquier otra apliciación del escritorio. Para enviar audio, PA dispone del módulo `module-rtp-send`, y del módulo `module-jack-source` que presenta Jack como una fuente de sonido en PA.
 
 Cabe destacar que con Netjack NO hay resampling, el mecanismo interno  asegura que master y slave funcionan sincronizados. En el resto de soluciones mencionadas se hacer resampling, cada extremo tiene reloj autónomo.
-
