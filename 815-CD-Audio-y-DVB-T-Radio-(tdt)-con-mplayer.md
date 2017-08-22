@@ -10,15 +10,19 @@ Necesitaremos un lector de CD o DVD, interno o externo.
 
 Podemos usar un pincho USB receptor de DVB-T como por ejemplo:
 
-AverMedia AverTV Volar HD2, USB
+- AverMedia AverTV Volar HD2, USB `https://github.com/OpenELEC/dvb-firmware/blob/master/firmware/dvb-usb-it9135-02.fw`
 
-NPG Real HDTV Nano 3D
+- NPG Real HDTV Nano 3D `http://www.npgtech.com/multimedia/24-categoria-productos/multimedia/51-real-hdtv-nano-3d.html`
 
 ![NPG](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/NPG%20HDTV%20Nano%203D.jpg)
 
-http://www.npgtech.com/multimedia/24-categoria-productos/multimedia/51-real-hdtv-nano-3d.html
+(i) IMPORTANTE: estas tarjetas necesitan un firmware, ver:
 
-(i) IMPORTANTE: esta tarjeta necesita un firmware se ha incluido en el repositorio de FIRtro `custom/firmware`. Podemos hacer un enlace o copiarlo en `/lib/firmware` para que sea reconocido por nuestro sistema Linux:
+`https://github.com/OpenELEC/dvb-firmware/blob/master/firmware`
+
+Los archivos de FW de estas dos tarjetas se han incluido en el repositorio de FIRtro `custom/firmware`.
+
+Podemos hacer un enlace o copiarlo en `/lib/firmware` para que sea reconocido por nuestro sistema Linux:
 
     sudo ln -s /home/firtro/custom/firmware/dvb_nova_12mhz_b0.inp /lib/firmware/
 
