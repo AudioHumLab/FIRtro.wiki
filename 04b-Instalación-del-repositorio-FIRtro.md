@@ -2,7 +2,7 @@
 
 Recordemos que el sistema FIRtro consiste en una estructura de carpetas y archivos alojados en el directorio home del usuario firtro.
 
-Los archivos y carpetas los podemos descargar de la rama `master` del repo de GitHub, usaremos una carpeta temporal y después los copiaremos a `/home/firtro`
+Los archivos y carpetas los podemos descargar de la rama `master` del repo de GitHub, crearemos la carpeta temporal **`/home/firtro/tmp`** para desacargar el repositorio y después los copiaremos a **`/home/firtro`**
 
     $ mkdir /home/firtro/tmp
     $ cd /home/firtro/tmp
