@@ -109,6 +109,14 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 # 4 Paquetes de software necesarios para FIRtro
 
+## 4.0 ALSA
+
+Debemos activar el modulo `snd_dummy` para la funcionalidad del control de volumen ficticio en MPD enlazado con FIRtro, que se basa en una tarjeta alsa virtual.
+
+Editamos el archivo **`/etc/modules`** con el comando `sudo nano /etc/modules` e insertamos la siguiente línea:
+
+    snd_dummy
+
 ## 4.1 ssh (OpenSSH)
 
 El servidor seguro para conectarse a FIRtro.
