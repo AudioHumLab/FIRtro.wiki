@@ -27,7 +27,7 @@ Los recientes clientes de Spotify, disponen de un mecanismo de interacción entr
 
 Por ejemplo, podemos tener un reproductor de Spotify "oculto" embebido en una máquina de audio con altavoces(*), y manejarlo con la App Spotify de nuestro smartphone o tablet. Este es el mecanismo que ofrecen en la actualidad muchos equipos de música modernos "Spotify ready".
 
-(*) La referida máquina de audio con altavoces puede ser nuestro FIRtro con escritorio y con la aplicación Spotify para Linux funcionando.
+(*) La referida máquina de audio con altavoces puede ser nuestro FIRtro si dispone de escritorio y tiene la aplicación Spotify para Linux funcionando.
 
 La ventaja de este mecanismo es que el flujo de audio no pasa por la máquina que controla la reproducción, es decir no pasa por el smartphone o tablet. Es la máquina que tiene los altavoces la que recibe directamente el streaming de audio de Spotify desde internet.
 
