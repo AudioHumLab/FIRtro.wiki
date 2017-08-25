@@ -1,6 +1,17 @@
 # Anexo. Control de un módulo de relés
 
-Podemos desear controlar el encendido y apagado de los amplificadores mediante un módulo de relés, por ejemplo si disponemos de una máquina FIRtro de bajo consumo que siempre está encendida, como una Raspberry PI. 
+Podemos desear controlar el encendido y apagado de los amplificadores mediante un módulo de relés, por ejemplo si disponemos de una máquina FIRtro de bajo consumo que siempre está encendida, como una Raspberry PI.
+
+Veamos algunos ejemplos:
+
+## Módulo de relés USB low cost
+
+**https://github.com/darrylb123/usbrelay**
+
+Deberemos compilar el binario usbrelay según las instrucciones de arriba y lo podremos usar con el script que se facilita a modo de ejemplo en **`/home/firtro/bin_custom.example/ampli.sh`**
+
+Se facilta también el binario ya compilado para Raspberry Pi 3 en `/home/firtro/bin_custom.example/rpi3/usbrelay`
+
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
