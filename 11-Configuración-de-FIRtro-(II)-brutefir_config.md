@@ -23,7 +23,10 @@ Los `coeff` cargados al arranque en las etapas `filter` podrán ser cambiados al
 
 ## Mapeo de vías
 
-Es recomendable mapear las vías de graves en los puertos `system:playback_1 y 2` de Jack. Si experimentamos con aplicaciones de audio en jack, a veces vienen diseñadas para autoconectarse a los primeros puertos `system:playback_X` disponibles en Jack, lo cual puede ser peligroso si ahí hay conectado un tweeter.
+### (i) NOTA IMPORTANTE
+Una buena práctica es **NO mapear** las **vías de agudos** (tweeters) en los puertos **`system:playback_1/2`** de Jack
+
+Algunas aplicaciones de reproducción como MPD, y otras, vienen diseñadas por defecto para autoconectarse a los primeros puertos `system:playback_X` disponibles en Jack, lo cual puede ser peligroso si ahí hay conectado un tweeter. Mejor empezar el mapeo por las vías de graves :-)
 
 # Generación automática de `brutefir_config`
 
