@@ -29,7 +29,7 @@ Los archivos y carpetas los podemos descargar de la rama `master` del repo de Gi
 
 ## Descarga manual
 
-Crearemos la carpeta temporal **`/home/firtro/tmp`** para desacargar el **.zip** del repositorio, y lo descomprimimos.  La instalación consistirá en la copia definitiva de todo lo bajado en **`/home/firtro`**
+Crearemos la carpeta temporal `/home/firtro/tmp` para desacargar el .zip del repositorio, y lo descomprimimos.  La instalación consistirá en la copia definitiva de todo lo bajado en `/home/firtro`
 
     mkdir -p /home/firtro/tmp
     cd /home/firtro/tmp
