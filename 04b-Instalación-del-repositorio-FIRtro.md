@@ -67,6 +67,8 @@ En este momento podemos avanzar al [siguiente paso](https://github.com/AudioHumL
 
 ## Instalación automática:
 
+Tras ejecutar `bajaFIRtro.sh` disponemos del siguiente script:
+
     sh tmp/actualizaFIRtro.sh master
 
 Nota: deberemos responder **N** a la pregunta de `conservar las configuraciones actuales? [Y/n]`
