@@ -73,7 +73,14 @@ Nota: deberemos responder **N** a la pregunta de `conservar las configuraciones 
 
 # Actualización automática:
 
-El script `actualizaFIRtro.sh` se ocupa de mantener nuestros archivos de configuración del sistema intactos si repondemos **Y** a la pregunta indicada arriba. 
+Lo primero será bajarnos la última versión
 
+    sh tmp/bajaFIRtro.sh master
+
+Y para actualizar:
+
+    sh tmp/actualizaFIRtro.sh master 
+
+Se ocupará de mantener nuestros archivos de configuración del sistema intactos si repondemos **Y** a la pregunta indicada arriba. 
 
 
