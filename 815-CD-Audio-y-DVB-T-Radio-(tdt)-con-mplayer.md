@@ -77,7 +77,7 @@ Configuración de usuario:
         # - El nombre de puerto en jack depende del perfil (tdt/cdda)
         # - No indicamos puertos de destino, para que no se autoconece en jack
         #   al arrancar o al resintonizar aunque no esté seleccionado como entrada.
-        #ao=jack:name=mplayer:port=brutefir
+        ao=jack:name=mplayer_tdt:noconnect
         
         [tdt]
         ao=jack:name=mplayer_tdt:noconnect
@@ -95,20 +95,6 @@ Crear los archivos especiales fifo que servirán para enviar órdenes a mplayer:
 
     sudo apt-get install dvb-apps w-scan
 
-Creamos el directorio de configuración de mplayer para el usuario firtro:
-
-    mkdir /home/firtro/.mplayer
-
-Editamos el archivo de configuración de mplayer `/home/firtro/.mplater/config`:
-
-    #Profile para la tarjeta DVB:
-    [tdt]
-    # OjO no definir aquí el puerto, se encarga initfirtro.py
-    # ao=jack:name=tdt:port=brutefir
-    # NOTA: mplayer automáticamente resamplea si es necesario
-    # Resample the sound to 44100Hz 
-    #af=lavcresample=44100:16:1:11 
-    #af=resample=44100:0:2 
 
 ## 4.1. Escaneo de los canales DBV-T (tdt)
 
