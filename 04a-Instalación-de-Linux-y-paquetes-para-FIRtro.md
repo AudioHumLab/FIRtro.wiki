@@ -67,7 +67,7 @@ se abrirá el editor nano, configuraremos la siguiente línea:
 
 Un vez creado el usuario, comprobamos que podamos iniciar sesion. A continuación añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
-    echo export "PATH=$HOME/bin_custom:$HOME/bin:$PATH" >> /home/firtro/.bashrc
+    echo export PATH=\$HOME/bin_custom:\$HOME/bin:\$PATH >> /home/firtro/.bashrc
 
 Otras variables de entorno:
 
