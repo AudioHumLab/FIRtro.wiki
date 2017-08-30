@@ -120,26 +120,44 @@ probar la reproducción de forma manual:
 
     mplayer dvb://'Radio Nacional'
 
-# 5. Reproducción de CD Audio
+# 5. Observaciones sobre formatos de audio en DVB-T Radio (TDT)
 
-Editamos el archivo de configuración de mplayer `~/.mplater/config`:
+Es posible percibir un volumen distinto resintonizando la misma emisora.
 
-    # Profile para el lector de CDs: 
-    [cdda] 
-    # OjO no definir aquí el puerto, se encarga initfirtro.py
-    # ao=jack:name=cdda:port=brutefir
-    # NOTA: mplayer automáticamente resamplea si es necesario
-    # Resample the sound to 44100Hz 
-    #af=lavcresample=44100:16:1:11 
-    #af=resample=44100:0:2 
-    cdrom-device=/dev/sr0 
-    # PROBAR VALORES:
-    cdda=speed=2
-    cdda=paranoia=0 
-    cache=4000
-    cache-min=30
-    # nota: cache-min indica percentage
+A veces mplayer sintoniza la misma emisora pero toma distintos PID por una mecanismo que no conocemos. Cada PID viene con un formato de audio distinto y mplayer usa un decoder distinto. Eso puede resultar en que 2 ch montados en A52 (Dolby multicanal) se oirán más bajo que si van montados en MPA.
 
-Para reproducir un disco CD:
+Ejemplo: el archivo de emisoras escaneadas `.mplayer/channels.conf` tiene dos PID (penúltimo campo) en la emisora "Radio Clasica HQ"
 
-    mplayer cdda:// -profile cdda 
+`Radio Clasica HQ:634000000:INVERSION_AUTO:BANDWIDTH_8_MHZ:FEC_AUTO:FEC_AUTO:QAM_AUTO:TRANSMISSION_MODE_AUTO:GUARD_INTERVAL_AUTO:HIERARCHY_AUTO:0:2012+2010:40005`
+
+En esta emisora los PID disponibles son 2012 + 2010, veamos como la sintoniza en dos ocasiones:
+
+- En el siguiente caso podría usar ffmpeg o mpg123, eso es configurable, y usa mpg123:
+```
+NO VIDEO! AUDIO MPA(pid=2010) NO SUBS (yet)!  PROGRAM N. 0
+===========================================================
+Opening audio decoder: [mpg123] MPEG 1.0/2.0/2.5 layers I, II, III
+AUDIO: 48000 Hz, 2 ch, s16le, 192.0 kbit/12.50% (ratio: 24000->192000)
+Selected audio codec: [mpg123] afm: mpg123 (MPEG 1.0/2.0/2.5 layers I, II, III)
+
+```
+
+- En el siguiente caso solo es posible usar ffmpeg:
+
+```
+NO VIDEO! AUDIO A52(pid=2012) NO SUBS (yet)!  PROGRAM N. 0
+===========================================================
+Opening audio decoder: [ffmpeg] FFmpeg/libavcodec audio decoders
+libavcodec version 56.60.100 (external)
+AUDIO: 48000 Hz, 2 ch, floatle, 320.0 kbit/10.42% (ratio: 40000->384000)
+Selected audio codec: [ffac3] afm: ffmpeg (FFmpeg AC-3)
+```
+
+
+Una solución es duplicar la emisora en `.mplayer/channels.conf` dejando un solo PID en cada instancia para luego poder seleccionar la que queramos:
+
+`Radio Clasica HQ:634000000:INVERSION_AUTO:BANDWIDTH_8_MHZ:FEC_AUTO:FEC_AUTO:QAM_AUTO:TRANSMISSION_MODE_AUTO:GUARD_INTERVAL_AUTO:HIERARCHY_AUTO:0:2010:40005`
+
+`Radio Clasica Dolby:634000000:INVERSION_AUTO:BANDWIDTH_8_MHZ:FEC_AUTO:FEC_AUTO:QAM_AUTO:TRANSMISSION_MODE_AUTO:GUARD_INTERVAL_AUTO:HIERARCHY_AUTO:0:2012:40005`
+
+
