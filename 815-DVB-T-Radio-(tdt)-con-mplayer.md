@@ -59,7 +59,7 @@ Al pinchar el receptor TDT en un puerto usb podremos comprobar que el sistema lo
 
     sudo apt-get install mplayer
 
-Recomendamos el uso de **mplayer** en lugar de **mplayer2** ya que este último ha quedado sin mantenimiento.
+Optamos por **mplayer** en lugar de **mplayer2** ya que este último ha quedado sin mantenimiento.
 
 Configuración de usuario:
 
