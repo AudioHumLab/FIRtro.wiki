@@ -154,7 +154,7 @@ Selected audio codec: [ffac3] afm: ffmpeg (FFmpeg AC-3)
 ```
 
 
-Una solución es duplicar la emisora en `.mplayer/channels.conf` dejando un solo PID en cada instancia para luego poder seleccionar la que queramos:
+Una solución es duplicar la emisora en `.mplayer/channels.conf`, con otro nombre significativo, pero dejando un solo PID en cada línea para luego poder seleccionar la emisora usando el PID que queramos:
 
 `Radio Clasica HQ:634000000:INVERSION_AUTO:BANDWIDTH_8_MHZ:FEC_AUTO:FEC_AUTO:QAM_AUTO:TRANSMISSION_MODE_AUTO:GUARD_INTERVAL_AUTO:HIERARCHY_AUTO:0:2010:40005`
 
