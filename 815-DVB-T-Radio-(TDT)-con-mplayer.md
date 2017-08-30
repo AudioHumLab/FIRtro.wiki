@@ -6,7 +6,7 @@ El programa mplayer nos sirve para La reprodución de emisoras DVB-T. También p
 
 Necesitaremos un lector de CD o DVD, interno o externo.
 
-## HW para DVB-T (tdt)
+## HW para DVB-T Radio (TDT)
 
 Podemos usar un pincho USB receptor de DVB-T como por ejemplo:
 
@@ -26,7 +26,7 @@ Podemos hacer un enlace o copiarlo en `/lib/firmware` para que sea reconocido po
 
     sudo ln -s /home/firtro/custom/firmware/dvb_nova_12mhz_b0.inp /lib/firmware/
 
-# 2. Módulos del kernel para DVB-T
+# 2. Módulos del kernel para DVB
 
 Comprobaremos si ya está cargado el módulo smsdvb:
 
@@ -77,7 +77,7 @@ Configuración de usuario:
         # - El nombre de puerto en jack depende del perfil (tdt/cdda)
         # - No indicamos puertos de destino, para que no se autoconece en jack
         #   al arrancar o al resintonizar aunque no esté seleccionado como entrada.
-        ao=jack:name=mplayer_tdt:noconnect
+        ao=jack:name=mplayer:noconnect
         
         [tdt]
         ao=jack:name=mplayer_tdt:noconnect
@@ -96,7 +96,7 @@ Crear los archivos especiales fifo que servirán para enviar órdenes a mplayer:
     sudo apt-get install dvb-apps w-scan
 
 
-## 4.1. Escaneo de los canales DBV-T (tdt)
+## 4.1. Escaneo de los canales DVB-T
 
 Buscamos canales y los guardamos en un archivo
 
