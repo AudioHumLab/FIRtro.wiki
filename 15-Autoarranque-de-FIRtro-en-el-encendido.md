@@ -127,7 +127,7 @@ También podemos generar manualmente un archivo llamado `initfirtro.py.desktop` 
 
 Es posible rearrancar FIRtro manualmente abriendo un terminal con el comando `initfirtro.py all`. 
 
-### Ajustes adicionales 
+### Uso de FIRtro desde otros usuarios: ajustes adicionales 
 
 Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
 
