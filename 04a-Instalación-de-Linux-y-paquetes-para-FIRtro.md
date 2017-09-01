@@ -97,7 +97,7 @@ El script `.install/entornoFIRtro.sh` automatiza lo anterior (BETA).
 
 Podemos considerar instalar FIRtro en una máquina Linux ya existente.
 
-Por ejemplo si vamos a usar una sesión de escritorio con otro `USUARIO` distinto de `firtro`, es posible que deseemos que el audio de dicha sesión (por ejemplo un navegador, Spotify, etc) sea procesado por FIRtro. En este caso, `initfirtro.py` deberá ser ejecutado por `USUARIO` en lugar de por `firtro`. Ver la sección [15 Autoarranque de FIRtro en el encendido](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#ajustes-adicionales)
+Por ejemplo si vamos a usar una sesión de escritorio con otro `USUARIO` distinto de `firtro`, es posible que deseemos que el audio de dicha sesión (por ejemplo un navegador, Spotify, etc) sea procesado por FIRtro. En este caso, `initfirtro.py` deberá ser ejecutado por `USUARIO` en lugar de por `firtro`. Ver la sección [15 Autoarranque de FIRtro en el encendido - otro usuarios](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#uso-de-firtro-desde-otros-usuarios-ajustes-adicionales)
 
 # 2 Actualizar el sistema de paquetes
 
