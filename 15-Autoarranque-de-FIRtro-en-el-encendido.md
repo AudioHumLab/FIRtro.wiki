@@ -127,4 +127,22 @@ También podemos generar manualmente un archivo llamado `initfirtro.py.desktop` 
 
 Es posible rearrancar FIRtro manualmente abriendo un terminal con el comando `initfirtro.py all`. 
 
-**Nota:** ver configuraciones adicionales para otros usuarios distintos de firtro en [04a Instalación de Linux y paquetes para FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalaci%C3%B3n-de-Linux-y-paquetes-para-FIRtro#12-otros-usuarios-linux)
+### Ajustes adicionales 
+
+Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
+
+1) Añadimos el directorio de scripts de FIRtro al PATH del usuario editando el archivo `/home/USUARIO/.bashrc`:
+
+        ...
+        export PATH=$PATH:/home/firtro/bin:/home/firtro/bin_custom 
+
+2) Hacer un enlace a los archivos de configuración de MPLAYER:
+
+        mkdir -p /home/USUARIO/.mplayer
+        ln -s /home/firtro/.mplayer/config        /home/USUARIO/.mplayer/
+        ln -s /home/firtro/.mplayer/channels.conf /home/USUARIO/.mplayer/
+
+3) Tener una copia de `.mpdconf` modificada para que `USUARIO` pueda ejecutar el servidor de música MPD:
+
+        cp /home/firtro/.mpdconf /home/USARIO/
+        sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
