@@ -29,24 +29,6 @@ Si optamos por un sistema **Debian** nativo, deberemos incorporar el paquete **`
 
     (*) NOTA: 'miusuario' puede ser 'firtro' si lo deseamos.
 
-### Usuario `firtro`
-
-Una vez instalado el S.O., añadiremos un usuario llamado “firtro”, integrado en los grupos adecuados del S.O.:
-
-    sudo adduser firtro
-
-    sudo usermod -a -G cdrom,audio,video,plugdev firtro
-
-Si queremos que el usuario firtro pueda instalar software:
-
-    sudo visudo  
-
-Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
-
-        firtro ALL=(ALL) ALL            #  -> Pide password
-
-        firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
-
 ### Nombre de la máquina
 
 Si queremos que la máquina (host) se llame firtro:
@@ -63,9 +45,31 @@ se abrirá el editor nano, configuraremos la siguiente línea:
 
     127.0.1.1    firtro
 
-### Variables de entorno del usuario `firtro`:
+### Usuario `firtro`
 
-Un vez creado el usuario, comprobamos que podamos iniciar sesion. A continuación añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
+Una vez instalado el S.O., si no lo hemos hecho ya, añadiremos un usuario llamado “firtro”
+
+    sudo adduser firtro
+
+Si queremos que el usuario firtro pueda instalar software:
+
+    sudo visudo  
+
+Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
+
+        firtro ALL=(ALL) ALL            #  -> Pide password
+
+        firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
+
+#### Entorno del usuario `firtro`:
+
+Un vez creado el usuario, comprobamos que podamos iniciar sesion. 
+
+Integración en los grupos adecuados del S.O.:
+
+    sudo usermod -a -G cdrom,audio,video,plugdev firtro
+
+A continuación añadimos el directorio de scripts de FIRtro al PATH del usuario firtro:
 
     echo export PATH=\$HOME/bin_custom:\$HOME/bin:\$PATH >> /home/firtro/.bashrc
 
@@ -83,6 +87,10 @@ Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
     echo "set tabsize 4"    >> /home/firtro/.nanorc
     echo "set tabstospaces" >> /home/firtro/.nanorc
 
+#### Ajuste automatizado del entorno del usuario `firtro` (BETA):
+
+El script `.install/entornoFIRtro.sh` automatiza lo anterior (BETA).
+
 ## 1.2 Otros usuarios Linux
 
 Podemos considerar instalar FIRtro en una máquina Linux ya existente.
@@ -94,6 +102,10 @@ Por ejemplo si vamos a usar una sesión de escritorio con otro `USUARIO` distint
 Antes de empezar a instalar software, incluso en una instalación reciente del S.O., deberemos poner al día la base de datos de paquetes software:
 
     sudo apt-get update
+
+### Instalacion automatizada de paquetes SW (BETA)
+
+El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartados 3 y 4.
 
 # 3 Paquetes de software de utilidad general
 
