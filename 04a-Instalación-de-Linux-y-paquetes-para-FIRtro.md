@@ -85,13 +85,12 @@ Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
 
 ## 1.2 Otros usuarios Linux
 
-Podemos considerar instalar FIRtro en una máquina Linux ya existente. En el apartado instalación del software de FIRtro se indica cómo.
+Podemos considerar instalar FIRtro en una máquina Linux ya existente.
 
-Añadimos el directorio de scripts de FIRtro al PATH del usuario existente:
-
-    echo "export PATH=$PATH:/home/firtro/bin" >> /home/miusurioexistente/.bashrc
+Por ejemplo si vamos a usar una sesión de escritorio con otro `USUARIO` distinto de `firtro`, es posible que deseemos que el audio de dicha sesión (por ejemplo un navegador, Spotify, etc) sea procesado por FIRtro. En este caso, `initfirtro.py` deberá ser ejecutado por `USUARIO` en lugar de por `firtro`. Ver la sección [15 Autoarranque de FIRtro en el encendido](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#ajustes-adicionales)
 
 # 2 Actualizar el sistema de paquetes
+
 Antes de empezar a instalar software, incluso en una instalación reciente del S.O., deberemos poner al día la base de datos de paquetes software:
 
     sudo apt-get update
