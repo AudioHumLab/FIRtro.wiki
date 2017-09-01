@@ -110,8 +110,21 @@ Y habilitamos la carga del servicio al arranque usando el comando Systemd `sudo 
 
 # Autoarranque en una máquina con escritorio:
 
-Para autoarrancar FIRtro al inicio de la sesión de escritorio, consultar la documentación del gestor de escritorio de la máquina.
+Debemos consultar la documentación del gestor de escritorio de la máquina.
 
 Por ejemplo para sistemas basados en Gnome se puede usar el cuadro de diálogo `gnome-session-properties` incluyendo una entrada llamada “FIRtro” que ejecute el comando `/home/firtro/bin/initfirtro.py all`.
 
-Para (re)arrancar FIRtro manualmente desde una sesión de terminal usar el comando `initfirtro.py all`. NOTA: previamente habremos añadido el path de ejecutables de FIRtro en nuestro `.bashrc` , como se indica al inicio de esta guía.
+También podemos generar manualmente un archivo llamado `initfirtro.py.desktop` en la carpeta  `/home/USUARIO/.config/autostart/` con el siguiente contenido:
+
+    [Desktop Entry]
+    Type=Application
+    Exec=/home/firtro/bin/initfirtro.py all
+    Hidden=false
+    NoDisplay=false
+    X-GNOME-Autostart-enabled=true
+    Name=FIRtro
+    Comment=
+
+Es posible rearrancar FIRtro manualmente abriendo un terminal con el comando `initfirtro.py all`. 
+
+**Nota:** ver configuraciones adicionales para otros usuarios distintos de firtro en [04a Instalación de Linux y paquetes para FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalaci%C3%B3n-de-Linux-y-paquetes-para-FIRtro#12-otros-usuarios-linux)
