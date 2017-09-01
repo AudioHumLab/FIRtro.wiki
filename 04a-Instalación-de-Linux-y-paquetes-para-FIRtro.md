@@ -12,11 +12,19 @@ A continuación se detallan los pasos a seguir una vez instalada una **distribuc
 
 ## 1.1 Nueva instalación Linux
 
-Se recomienda instalar el S.O. con un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario pi.
+Las labores de configuración del S.O. y de instalación de paquetes necesitan de un usuario autorizado (administrador). El administrador estandar es `root`. Su directorio 'home' es `/etc/root`.
+
+Pero se recomienda instalar en el S.O. al menos un usuario personal. Por ejemplo Raspbian de Raspberry Pi se entrega con el usuario `pi`. Su directorio 'home' es `/home/pi`.
+
+El programa `sudo` permite otorgar permisos para labores de administración a un usuario 'normal', como por ejemplo `pi`.
 
 Ubuntu y Raspbian ya disponen del mecanismo **sudo** que permite que un usuario autorizado pueda ejecutar labores administrativas como por ejemplo instalar paquetes sin necesidad de hacer un login como root en la máquina.
 
-Si optamos por un sistema **Debian** nativo, deberemos incorporar el paquete **`sudo`** manualmente:
+Podemos verificar si nuestro S.O. dispone del mecanismo `sudo`:
+
+    ~$ sudo
+
+Si no funciona, por ejemplo por que hemos optado por un sistema **Debian** puro, deberemos incorporar el paquete **`sudo`** manualmente:
 
     firtro@miusuario:~$ su    <<-- entramos como administrador
     password:                 <<-- la password de root que indicamos en la instalación del S.O.
@@ -31,17 +39,11 @@ Si optamos por un sistema **Debian** nativo, deberemos incorporar el paquete **`
 
 ### Nombre de la máquina
 
-Si queremos que la máquina (host) se llame firtro:
+Si queremos que la máquina (host) se llame firtro editamos con el comando `sudo nano /etc/hostname`:
 
-    sudo nano /etc/hostname
+    firtro
 
-se abrirá el editor nano y podremos cambiar el nombre de la máquina
-
-        firtro
-
-    sudo nano /etc/hosts
-
-se abrirá el editor nano, configuraremos la siguiente línea:
+Tanbién debemos ejustar otro archivo con el comando `sudo nano /etc/hosts` ajustando la siguiente línea:
 
     127.0.1.1    firtro
 
