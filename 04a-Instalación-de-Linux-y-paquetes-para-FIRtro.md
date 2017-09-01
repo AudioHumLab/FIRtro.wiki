@@ -178,9 +178,9 @@ Failed to connect to session bus for device reservation Unable to autolaunch a d
 
 En una máquina sin servidor X será necesario ajustar lo siguiente:
 
-1.- Declarar varibles de entorno del usuario firtro:
+1.- Declarar varibles de entorno del usuario firtro, añadimos lo siguiente en el archivo `/home/firtro/.profile`:
 
-    echo "export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket" >> /home/firtro/.profile
+    export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 
 2.- Editar:  `sudo nano /etc/dbus-1/system.conf` (ver notas) insertando en `<busconfig>…</busconfig>` lo siguiente:
 
