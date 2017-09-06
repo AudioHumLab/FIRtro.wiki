@@ -146,3 +146,4 @@ Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
 
         cp /home/firtro/.mpdconf /home/USARIO/
         sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
+        mkdir -p /home/USARIO/.config/mpd/playlists
