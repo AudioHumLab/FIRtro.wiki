@@ -63,7 +63,11 @@ Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
         firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
 
-#### Entorno del usuario `firtro`:
+#### Ajuste automatizado del entorno del usuario `firtro` (BETA):
+
+El script `.install/entornoFIRtro.sh` automatiza lo que sigue (OjO en fase BETA).
+
+#### Ajustes del entorno del usuario `firtro`:
 
 Un vez creado el usuario, comprobamos que podamos iniciar sesion. 
 
@@ -88,10 +92,6 @@ Ajuste para que el editor nano use 4 espacios al tabular (standard de Python):
 
     echo "set tabsize 4"    >> /home/firtro/.nanorc
     echo "set tabstospaces" >> /home/firtro/.nanorc
-
-#### Ajuste automatizado del entorno del usuario `firtro` (BETA):
-
-El script `.install/entornoFIRtro.sh` automatiza lo anterior (BETA).
 
 ## 1.2 Otros usuarios Linux
 
