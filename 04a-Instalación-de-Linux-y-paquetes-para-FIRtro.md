@@ -471,16 +471,16 @@ Se ha detectado que al iniciar MPD pudiera aparecer un error como:
 
 Sin embargo, el problema puede ser debido a que el directorio decarado en playlist_directory en .mpdconf no está disponible. Una vez corregido este problema, desaparece el mensaje de error mencionado. Entendemos que es un bug de MPD.
 
-**NOTA:** para otros usuarios en un sistema de escritorio:
+#### NOTA para otros usuarios en un sistema de escritorio:
 
-Es posible que un usuario existente distinto de firtro pueda ejecutar FIRtro en su sesión, y también MPD.
-Para ello el usuario debe disponer en su “home” de una copia del archivo .mpdconf de firtro, modificada apuntando a su propio directorio:
+Es posible que un `USARIO` existente distinto de `firtro` pueda ejecutar FIRtro en su sesión, y también MPD.
+Para ello el `USARIO` debe disponer en su “home” de una copia del archivo original `.mpdconf` de `firtro`, y debidamente modificada apuntando a su propio directorio:
 
-    cp /home/firtro/.mpdconf /home/MiUsuario/.mpdconf
+    cp /home/firtro/.mpdconf /home/USARIO/.mpdconf
     # Modificamos el archivo reapuntando a nuestro 'home'
-    sed -i -e 's/\/firtro/\/MyUsuario/g' /home/MiUsuario/.mpdconf
+    sed -i -e 's/home\/firtro/home\/USARIO/g' /home/USARIO/.mpdconf
     # Y preparamos nuestro directorio para ser usado por mpd
-    mkdir -p /home/MyUsuario/.config/mpd/playlists
+    mkdir -p /home/USARIO/.config/mpd/playlists
 
 ## 7.2 El reproductor multimedia Mplayer
 
