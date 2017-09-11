@@ -71,7 +71,7 @@ Tras ejecutar `bajaFIRtro.sh` disponemos del siguiente script:
 
     sh tmp/actualizaFIRtro.sh master
 
-Nota: deberemos responder **N** a la pregunta de `conservar las configuraciones actuales? [Y/n]`
+**Nota:** deberemos responder **`N`** a la pregunta de `conservar las configuraciones actuales? [Y/n]`
 
 # Actualización automática:
 
@@ -83,6 +83,6 @@ Y para actualizar:
 
     sh tmp/actualizaFIRtro.sh master 
 
-Se ocupará de mantener nuestros archivos de configuración del sistema intactos si respondemos **Y** a la pregunta indicada arriba. 
+Se ocupará de mantener nuestros archivos de configuración del sistema intactos si respondemos **`Y`** a la pregunta indicada arriba. 
 
 
