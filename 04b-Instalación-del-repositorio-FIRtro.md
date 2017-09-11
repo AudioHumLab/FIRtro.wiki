@@ -83,6 +83,6 @@ Y para actualizar:
 
     sh tmp/actualizaFIRtro.sh master 
 
-Se ocupará de mantener nuestros archivos de configuración del sistema intactos si repondemos **Y** a la pregunta indicada arriba. 
+Se ocupará de mantener nuestros archivos de configuración del sistema intactos si respondemos **Y** a la pregunta indicada arriba. 
 
 
