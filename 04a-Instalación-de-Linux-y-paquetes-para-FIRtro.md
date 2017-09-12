@@ -122,7 +122,7 @@ El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartado
 
 Y lo ejecutamos, debemos usar permisos de administrador del sistema:
 
-    sudo "sh tmp/paquetesFIRtro.sh"
+    sudo sh tmp/paquetesFIRtro.sh
 
 # 3 Paquetes de software de utilidad general
 
