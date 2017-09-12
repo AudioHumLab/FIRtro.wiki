@@ -147,3 +147,7 @@ Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
         mkdir -p /home/USARIO/.config/mpd/playlists
         cp /home/firtro/.mpdconf /home/USARIO/
         sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
+
+4) Copiar el archivo de configuración básica de Brutefir para ejecutar FIRtro:
+
+        cp /home/firtro/.brutefir_defaults /home/USUARIO/
