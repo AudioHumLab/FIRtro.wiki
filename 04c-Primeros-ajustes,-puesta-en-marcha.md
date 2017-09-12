@@ -74,9 +74,9 @@ es decir la primera de las tarjetas manejadas por ALSA. Pero conviene averiguar 
       Subdispositivos: 1/1
       Subdispositivo #0: subdevice #0
 
-Con lo de arriba, vemos que nuestra tarjeta Asus Xonar sería la segunda (card 1, se empieza desde 0). En este caso el driver dispone del Device 0 para la sección analógica. El identificador completo (scard:device) que usaremos en el archivo `audio/config` _(o en cualquier comando de Linux)_ sería `hw:M1010LT,0`:
+Con lo de arriba, vemos que nuestra tarjeta "Asus Xonar DX" sería la segunda (card 1, se empieza desde 0). En este caso el driver dispone del Device 0 para la sección analógica. El identificador completo (scard:device) que usaremos en el archivo `audio/config` _(o en cualquier comando relacionado con ALSA)_ sería `hw:DX,0`. Por tanto pondremos:
 
-   `system_card = hw:M1010LT,0`
+   `system_card = hw:DX,0`
 
 ### Archivo `audio/inputs`
 
