@@ -142,8 +142,8 @@ Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
         ln -s /home/firtro/.mplayer/config        /home/USUARIO/.mplayer/
         ln -s /home/firtro/.mplayer/channels.conf /home/USUARIO/.mplayer/
 
-3) Tener una copia de `.mpdconf` modificada para que `USUARIO` pueda ejecutar el servidor de música MPD:
+3) Preparar el directorio interno de MPD y tener una copia de `.mpdconf` modificada para que `USUARIO` pueda ejecutar el servidor de música MPD.
 
+        mkdir -p /home/USARIO/.config/mpd/playlists
         cp /home/firtro/.mpdconf /home/USARIO/
         sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
-        mkdir -p /home/USARIO/.config/mpd/playlists
