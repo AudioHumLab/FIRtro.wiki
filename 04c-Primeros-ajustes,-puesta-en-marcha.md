@@ -17,6 +17,8 @@ Se proporcionan unos archivos de ejemplo, `xxxxx.example`, que nos servirán de 
     cp audio/status.example audio/status
     cp www/config/config.ini.example www/config/config.ini
 
+**Nota:** Si hubiéramos usado el script de instalación automática descrito en la página anterior, ya dispondremos de los archivos de arriba, no es necesario que hagamos la copia indicada.
+
 ## Carpeta `audio`
 
 ### Archivo `audio/config`
