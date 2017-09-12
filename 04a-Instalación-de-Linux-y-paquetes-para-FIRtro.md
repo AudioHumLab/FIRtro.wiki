@@ -65,7 +65,15 @@ Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
 #### Ajuste automatizado del entorno del usuario `firtro` (BETA):
 
-El script `.install/entornoFIRtro.sh` automatiza lo que sigue (OjO en fase BETA).
+El script `.install/entornoFIRtro.sh` automatiza lo que sigue (OjO en fase BETA). Lo bajamos:
+
+    mkdir -p /home/firtro/tmp && cd /home/firtro/tmp
+    wget https://raw.githubusercontent.com/AudioHumLab/FIRtro/master/.install/entornoFIRtro.sh && cd
+
+Y lo ejecutamos:
+
+    sh tmp/entornoFIRtro.sh
+
 
 #### Ajustes del entorno del usuario `firtro`:
 
@@ -107,7 +115,14 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 ### Instalacion automatizada de paquetes SW (BETA)
 
-El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartados 3 y 4.
+El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartados 3 y 4. Lo bajamos:
+
+    cd /home/firtro/tmp
+    wget https://raw.githubusercontent.com/AudioHumLab/FIRtro/master/.install/paquetesFIRtro.sh && cd
+
+Y lo ejecutamos, debemos usar permisos de administrador del sistema:
+
+    sudo "sh tmp/paquetesFIRtro.sh"
 
 # 3 Paquetes de software de utilidad general
 
