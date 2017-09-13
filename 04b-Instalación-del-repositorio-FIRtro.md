@@ -10,7 +10,7 @@ Recordemos que el sistema FIRtro consiste en una estructura de carpetas y archiv
     ├── bin_custom     ejecutables auxiliares ad hoc definidos por el usuario
     ├── custom         otros archivos auxiliares ad hoc
     ├── doc
-    ├── install        contiene los scripts para instalar FIRtro
+    ├── .install       contiene los scripts para instalar FIRtro
     ├── lspk           carpetas para cada altavoz
     |   ├── altavoz1       archivo de presets, filtros opcionales IIR (PEQ)
     |   |   ├── 44100          brutefir_config, filtros FIR para xover y drc
