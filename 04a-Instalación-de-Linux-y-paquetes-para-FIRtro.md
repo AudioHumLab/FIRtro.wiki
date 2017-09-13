@@ -318,7 +318,8 @@ Y la librería Python para interactuar con Jack:
 
 Opc.1)  
 
-    sudo apt-get install python-pip   # pip es el gestor de paketes de python
+    sudo apt-get install python-pip         # pip es el gestor de paketes de python
+    sudo pip install --upgrade python-pip   # actualizamos pip a la version más reciente
     sudo pip install py-jack
 
 Opc.2) 
