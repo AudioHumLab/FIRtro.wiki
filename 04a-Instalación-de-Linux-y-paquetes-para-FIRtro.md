@@ -323,7 +323,7 @@ Opc.1)
 
 Opc.2) 
 
-    wget http://sourceforge.net/projects/py-jack/files/py-jack/0.5.2/pyjack-0.5.2.tar.gz
+    wget http://download.sourceforge.net/projects/py-jack/files/py-jack/0.5.2/pyjack-0.5.2.tar
 
 Descomprimir y ver el README para su instalación (sudo)
 
