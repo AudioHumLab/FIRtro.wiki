@@ -101,7 +101,7 @@ Archivo básico:
 
 ### Archivo `audio/status`
 
-Para que FIRtro pueda arrancar, este archivo debe ser coherente con alguna de las entradas del sistema, se entrega con la entrada `analog`, y con alguno de los presets disponibles en `presets.ini` de la carpeta del altavoz indicado en `audio/config`:
+Para que FIRtro pueda arrancar, este archivo debe ser coherente con alguna de las entradas del sistema, se entrega con la entrada `analog`, y con alguno de los presets disponibles en `presets.ini` de la carpeta del altavoz indicado en la sección `[loudspeaker]` del archivo `audio/config`:
 
     ...
     preset = plano
@@ -123,8 +123,8 @@ Ajuste básico, ejemplo de 2 vías, usando los pcm de ejemplo proporcionados `mp
 
     [plano]
                 # atten delay   pcm filter
-    lo          = 0.0   0.0     lp-lo_2KHz_LR24
-    hi          = 0.0   0.0     lp-hi_2KHz_LR24
+    lo          = 0.0   0.0     mp-lo_2KHz_LR24
+    hi          = 0.0   0.0     mp-hi_2KHz_LR24
     peq         = off
     drc         = off
     balance     = 0
@@ -149,18 +149,26 @@ Abrimos otro terminal y podemos listar los puertos de JACK, también podemos dia
     brutefir:lo_L
     brutefir:lo_R
 
-    ~$ telnet localhost 3000 (o bien nc localhost 3000)
+    ~$ telnet localhost 3000      # o bien 'nc localhost 3000', o simplemente los alias de bin/ 'tb' o 'bt'
     Trying 127.0.0.1...
     Connected to localhost.
     Escape character is '^]'.
     Welcome to BruteFIR, type "help" for help.
-    >
+    > lo
+    Output channels:
+      0: "hi_L" (delay: 0:0)
+      1: "hi_R" (delay: 0:0)
+      2: "lo_L" (delay: 0:0)
+      3: "lo_R" (delay: 0:0)
+    > quit
+    Connection closed by foreign host.
+    $ _
 
 Para lanzar órdenes a FIRtro podemos probar por ejemplo lo siguiente, observando su resultado en el primer terminal (el que ejecutó initfirtro.py):
 
-    control status
+    $ control status
 
-    control level -20
+    $ control level -20
 
 
 # Introducción a la configuración de nuestro altavoz
@@ -187,7 +195,7 @@ Es un archivo complejo, pero podemos generarlo automáticamente en dos fases:
 
 1.- Copiamos una de las 'plantillas' de ejemplo para adaptarla a nuestra configuración de vías
 
-   cp /home/firtro/custom/brutefir_ejemplo2vias.ini /home/firtro/custom/brutefir_MiAltavoz.ini
+    cp /home/firtro/custom/brutefir_ejemplo2vias.ini /home/firtro/custom/brutefir_MiAltavoz.ini
 
 Y lo editamos `nano /home/firtro/custom/brutefir_MiAltavoz.ini`
 
