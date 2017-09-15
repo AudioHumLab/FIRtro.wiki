@@ -39,7 +39,7 @@ En todo caso, podemos añadir solamente la sección de Spotify.
     redhat-rpm-config flex
     nano htop mc unzip rsync ipython
     fftw3
-    alsa-firmware alsa-lib alsa-lib-devel alsa-utils alsa-firmware
+    alsa-firmware alsa-lib alsa-lib-devel alsa-utils
     python-devel
     python2-scipy
     jack-audio-connection-kit
