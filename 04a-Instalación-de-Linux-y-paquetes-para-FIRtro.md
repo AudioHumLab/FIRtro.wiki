@@ -139,6 +139,12 @@ Y lo ejecutamos, debemos usar permisos de administrador del sistema:
 
 ## 4.0 ALSA
 
+Viene instalado el sistema base ALSA, añadiremos `alsa-utils`:
+
+    sudo apt-get install alsa-utils
+
+### Control de volumen enlazado con MPD
+
 Debemos activar el modulo `snd_dummy` para la funcionalidad del control de volumen ficticio en MPD enlazado con FIRtro, que se basa en una tarjeta alsa virtual.
 
 Editamos el archivo **`/etc/modules`** con el comando `sudo nano /etc/modules` e insertamos la siguiente línea:
