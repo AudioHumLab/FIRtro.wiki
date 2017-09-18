@@ -198,7 +198,8 @@ Para poder usar JACK con privilegios “real time audio” añadimos al usuario 
 
 Se prefiere JACK2 (jackd2) por la mejora de uso de su módulo de audio por la red. Pero JACK2 requiere que el perfil de la sesión desde la que se arranca jackd indique a DBUS que se dispone de un X display con acceso al recurso (la tarjeta). En una máquina sin servidor X obtendremos un error al intentar arrancar Jack2:
 
-Failed to connect to session bus for device reservation Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
+    Failed to connect to session bus for device reservation
+    Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
 
 En una máquina sin servidor X será necesario ajustar lo siguiente:
 
@@ -206,12 +207,9 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
     export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 
-2.- Editar:  `sudo nano /etc/dbus-1/system.conf` (ver notas) insertando en `<busconfig>…</busconfig>` lo siguiente:
+2.- Crear un archivo:  `sudo nano /etc/dbus-1/system-local.conf` (ver notas) con el siguiente contenido:
 
     <busconfig>
-      ...
-      ...
-      ...
       <!-- FIRtro -->
         <policy user="firtro">
           <allow own="org.freedesktop.ReserveDevice1.Audio0"/>
@@ -223,7 +221,8 @@ En una máquina sin servidor X será necesario ajustar lo siguiente:
 
 **Nota1:** Audio0....Audio4 cubre hasta cuatro posibles tarjetas automágicamente descubiertas por el servicio DBUS)
 
-**Nota2:** en una instalación moderna Debian 9.1 sin escritorio, deberemos crear el archivo **`/etc/dbus-1/system-local.conf`** con el contenido arriba indicado (sin los puntos suspensivos)
+**Nota2:** En caso de que el archivo ya existiera y tuviera una sección `<busconfig> ... </busconfig>`, insertaremos en dicha sección la líneas de arriba.
+
 
 3.- Reiniciar el servicio:
 
