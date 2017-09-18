@@ -27,7 +27,7 @@ Para ajustar los niveles y switches de la tarjeta:
 
 ## Conservación de los ajustes de mezclador de las tarjetas
 
-FIRtro al arranque leerá los ajustes del mezclador de cada tarjeta que puedan existir en archivos dedicados al efecto. **Estos archivos aseguran el arranque con ajustes correctos incluso después de una manipulación accidental de algún mezclador.**
+FIRtro al arranque leerá los ajustes del mezclador de cada tarjeta en archivos dedicados al efecto (son opcionales). **Estos archivos aseguran el arranque con ajustes correctos incluso después de una manipulación accidental de algún mezclador.**
 
 Previamente debe haberse guardado dichos ajustes en un archivo para cada tarjeta:
 
@@ -53,7 +53,11 @@ y para salvar la configuración:
 
     alsactl --file /home/firtro/audio/asound.TARJETA store TARJETA
 
+Para recuperar una configuración:
 
+    alsactl --file /home/firtro/audio/asound.TARJETA restore TARJETA
+
+Esto último lo hace FIRtro en cada arranque.
 
 ## El comando amixer
 Ver la documentación de `amixer` con el comando `man amixer`. Este comando es de bajo nivel y da acceso a todas las funciones que permite el driver ALSA sobre la tarjeta. Es interesante por ejemplo para los ajustes de reloj.
