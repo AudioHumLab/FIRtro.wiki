@@ -117,6 +117,7 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartados 3 y 4. Lo bajamos:
 
+    mkdir -p /home/firtro/tmp
     cd /home/firtro/tmp
     wget https://raw.githubusercontent.com/AudioHumLab/FIRtro/master/.install/paquetesFIRtro.sh && cd
 
