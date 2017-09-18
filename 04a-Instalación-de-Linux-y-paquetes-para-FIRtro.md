@@ -115,7 +115,9 @@ Antes de empezar a instalar software, incluso en una instalación reciente del S
 
 ### Instalacion automatizada de paquetes SW (BETA)
 
-El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartados 3 y 4. Lo bajamos:
+El script `.install/paquetesFIRtro.sh` automatiza (en fase BETA) la instalación de las principales secciones de SW descritas a continuación: **3, 4, 6, 7.1 y 7.2**. Las secciones no incluidas son para usuarios avanzados.
+
+Debemos bajar el script a nuestra máquina:
 
     mkdir -p /home/firtro/tmp
     cd /home/firtro/tmp
@@ -124,6 +126,8 @@ El script `.install/paquetesFIRtro.sh` automatiza (BETA) los siguientes apartado
 Y lo ejecutamos, debemos usar permisos de administrador del sistema:
 
     sudo sh tmp/paquetesFIRtro.sh
+
+A continuación se describe la instalación manual del SW:
 
 # 3 Paquetes de software de utilidad general
 
