@@ -17,9 +17,10 @@ Cuando diseñamos el firtro FIR de corte de una vía tomamos nota de la ganancia
 
 Se recomienda que las salidas de Brutefir “vean” una ganacia SPL similar en todas las vías conectadas, es más que esta homogeneidad sea vista desde la propia tarjeta de sonido, dejando en ésta todos los canales a 0 dB para tener la mejor S/N posible de los DAC (*).
 
-(*) Nota: ver [aqui](https://github.com/AudioHumLab/FIRtro/wiki/17-Herramientas-y-troubleshooting-(II)-ALSA) para revisar el mixer de las tarjetas.
+### (*) IMPORTANTE el ajuste del mixer de la tarjeta de sonido
+Ver [aqui](https://github.com/AudioHumLab/FIRtro/wiki/17-Herramientas-y-troubleshooting-(II)-ALSA) para revisar el mixer de las tarjetas.
 
-El equilibrio de ganancia SPL de todas las vías se debe conseguir jugando con los factores desde el punto 4 en adelante, aunque en la práctica no siempre es posible.  El nivelado de vías lo verificaremos con medidas semianecoicas (exentas de la influencia de la sala).
+El equilibrio de ganancia SPL de todas las vías se debe conseguir preferiblemente jugando con los factores desde el punto 4 en adelante, aunque en la práctica no siempre es posible.  El nivelado de vías lo verificaremos con medidas semianecoicas (exentas de la influencia de la sala).
 
 ## Ajustes en Brutefir:
 
