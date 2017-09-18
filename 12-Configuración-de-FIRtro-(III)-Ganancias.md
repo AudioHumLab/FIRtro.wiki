@@ -6,7 +6,7 @@ Son numerosos los posibles puntos de ajuste de ganacia a nivel de vía:
 
 1. La ganacia de cada filtro FIR (`coeff`)
 2. La de cada salida o vía de Brutefir (`filter`)
-3. La de cada canal de la tarjeta de sonido (`alsamixer`)
+3. La de cada canal de la tarjeta de sonido (`alsamixer`) (*)
 4. Atenuadores fijos de linea antes del amplificador de cada vía.
 5. La propia ganancia del amplificador de la vía.
 6. Posible “lpad” antes de un tweeter.
@@ -15,7 +15,9 @@ Son numerosos los posibles puntos de ajuste de ganacia a nivel de vía:
 
 Cuando diseñamos el firtro FIR de corte de una vía tomamos nota de la ganancia del firtro y la incorporamos en la sección `coeff` de Brutefir que carga dicho filtro, de manera que la convolución resulte en ganancia unitaria, ver comentarios más abajo.
 
-Se recomienda que las salidas de Brutefir “vean” una ganacia SPL similar en todas las vías conectadas, es más que esta homogeneidad sea vista desde la propia tarjeta de sonido, dejando en ésta todos los canales a 0 dB para tener la mejor S/N posible de los DAC.
+Se recomienda que las salidas de Brutefir “vean” una ganacia SPL similar en todas las vías conectadas, es más que esta homogeneidad sea vista desde la propia tarjeta de sonido, dejando en ésta todos los canales a 0 dB para tener la mejor S/N posible de los DAC (*).
+
+(*) Nota: ver [aqui](https://github.com/AudioHumLab/FIRtro/wiki/17-Herramientas-y-troubleshooting-(II)-ALSA) para revisar el mixer de las tarjetas.
 
 El equilibrio de ganancia SPL de todas las vías se debe conseguir jugando con los factores desde el punto 4 en adelante, aunque en la práctica no siempre es posible.  El nivelado de vías lo verificaremos con medidas semianecoicas (exentas de la influencia de la sala).
 
