@@ -244,8 +244,18 @@ Brutefir es el convolver que posibilita el filtrado FIR para el corte de vías (
 
 (i)  Brutefir es el proceso más exigente con el PC, se recomienda desactivar el swap de memoria a disco. Ver la guía del usuario: herramientas y troubleshooting.
 
-    nano /etc/rc.local
-        swapoff -a
+Para descativar swap en el sistema, podemos editar **`sudo nano /etc/fstab`** anteponiendo un `#` en la línea correspondiente, ejemplo:
+
+    ...
+    #UUID=<UUID> none swap defaults 0 0
+    ...
+
+Otra alternativa es ordenar su desactivación en **`/etc/rc.local`**, pero algunos usuarios de Debian 9.1 han reportado que no tiene efecto:
+
+    ...
+    swapoff -a
+    exit 0
+
 
 Una primera ejecución de brutefir es necesaria para que genere algunos archivos en `/home/firtro`
 
