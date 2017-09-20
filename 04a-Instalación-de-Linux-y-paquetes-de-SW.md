@@ -63,19 +63,17 @@ Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
         firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
 
-#### Ajuste automatizado del entorno del usuario `firtro` (BETA):
+#### Ajuste automatizado del entorno del usuario `firtro`:
 
-El script `.install/entornoFIRtro.sh` automatiza lo que sigue (OjO en fase BETA). Lo bajamos:
+El script `entornoFIRtro.sh` automatiza los ajustes del siguiente apartado. 
 
-    mkdir -p /home/firtro/tmp && cd /home/firtro/tmp
-    wget https://raw.githubusercontent.com/AudioHumLab/FIRtro/master/.install/entornoFIRtro.sh && cd
+Podemos disponer de este script si descargamos FIRtro como se explica en el [siguiente capítulo de la Wiki](https://github.com/AudioHumLab/FIRtro/wiki/04c-Instalaci%C3%B3n-automatizada#instalaci%C3%B3n-automatizada-de-firtro)
 
-Y lo ejecutamos:
+Para ejecutarlo:
 
     sh tmp/entornoFIRtro.sh
 
-
-#### Ajustes del entorno del usuario `firtro`:
+#### Ajuste manual del entorno del usuario `firtro`:
 
 Un vez creado el usuario, comprobamos que podamos iniciar sesion. 
 
@@ -107,25 +105,21 @@ Podemos considerar instalar FIRtro en una máquina Linux ya existente.
 
 Por ejemplo si vamos a usar una sesión de escritorio con otro `USUARIO` distinto de `firtro`, es posible que deseemos que el audio de dicha sesión (por ejemplo un navegador, Spotify, etc) sea procesado por FIRtro. En este caso, `initfirtro.py` deberá ser ejecutado por `USUARIO` en lugar de por `firtro`. Ver la sección [15 Autoarranque de FIRtro en el encendido - otro usuarios](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#uso-de-firtro-desde-otros-usuarios-ajustes-adicionales)
 
-# 2 Actualizar el sistema de paquetes
+# 2 Actualizar la BD del catálogo de paquetes del SO
 
 Antes de empezar a instalar software, incluso en una instalación reciente del S.O., deberemos poner al día la base de datos de paquetes software:
 
     sudo apt-get update
 
-### Instalacion automatizada de paquetes SW (BETA)
+### Instalacion automatizada de paquetes SW
 
-El script `.install/paquetesFIRtro.sh` automatiza (en fase BETA) la instalación de las principales secciones de SW descritas a continuación: **3, 4, 6, 7.1 y 7.2**. Las secciones no incluidas son para usuarios avanzados.
+El script `paquetesFIRtro.sh` automatiza la instalación de las principales secciones de SW descritas a continuación: **3, 4, 6, 7.1 y 7.2**. Las secciones no incluidas sólo son necesarias para una configuración avanzada.
 
-Debemos bajar el script a nuestra máquina:
+Podemos disponer de este script si descargamos FIRtro como se explica en el [siguiente capítulo de la Wiki](https://github.com/AudioHumLab/FIRtro/wiki/04c-Instalaci%C3%B3n-automatizada#instalaci%C3%B3n-automatizada-de-firtro)
 
-    mkdir -p /home/firtro/tmp
-    cd /home/firtro/tmp
-    wget https://raw.githubusercontent.com/AudioHumLab/FIRtro/master/.install/paquetesFIRtro.sh && cd
+Para ejecutarlo debemos disponer de permisos de administrador del sistema:
 
-Y lo ejecutamos, debemos usar permisos de administrador del sistema:
-
-    sudo sh tmp/paquetesFIRtro.sh
+    sh tmp/paquetesFIRtro.sh
 
 A continuación se describe la instalación manual del SW:
 
