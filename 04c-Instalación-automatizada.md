@@ -12,7 +12,7 @@ Ejecutamos en un terminal los tres comandos siguientes:
 
 Nota: podemos indicar otra _branch_ en lugar de `master` al ejecutar `tmp/bajaFIRtro.sh`
 
-Llegados a este punto tendremos la última versión de FIRtro en /home/firtro/tmp/FIRtro-master, lista para ser instalada.
+Llegados a este punto tendremos la última versión de FIRtro en `/home/firtro/tmp/FIRtro-master`, lista para ser instalada.
 
 ## Ajustes del SO para el usuario 'firtro' y paquetes de SW necesarios
 
@@ -34,7 +34,7 @@ Nota: aquí también podemos indicar otra _branch_ en lugar de `master` al ejecu
 
 # Mantenimiento: actualización de FIRtro
 
-Basta con volver a ejecutar los scripts de bajada y de actualización, indicando `master` o el nombre de la _branch _que deseemos.
+Basta con volver a ejecutar los scripts de bajada y de actualización, indicando `master` o el nombre de la _branch_ que deseemos.
 
     sh tmp/bajaFIRtro.sh master
     sh tmp/actualizaFIRtro.sh master
@@ -45,5 +45,5 @@ Si queremos CONSERVAR los ajustes de nuestro FIRtro, responderemos `Y` a la preg
 
 Un error probable es que el nuevo archivo de configuración del sistema `audio/config` disponga de nuevas opciones. Si es el caso, deberemos fijarnos en las nuevas opciones de `audio/config.example` para incorporarlas al archivo `audio/config` que ya teníamos en nuestro sistema.
 
-Otro posible error (poco probable) es que ocurra algo parecido por haber nuevas opciones en el archivo de estado `audio/status`, si fuera el caso lo revisaremos con `audio/status.example`.
+Otro posible error (poco probable) es que ocurra algo parecido por haber nuevas opciones en el archivo de estado `audio/status`, si fuera el caso lo revisaremos tomando como referencia `audio/status.example`.
 
