@@ -20,7 +20,9 @@ Ejecutamos en el terminal el siguiente comando:
 
     sh tmp/paquetes-y-entornoFIRtro.sh
 
-Esto llevará un tiempo... y necesitaremos permisos de administrador, ver lo relativo a la **creación del usuario 'firtro'**.
+Esto llevará un tiempo... y deberemos estar pendientes para responder **`Y`** en las sucesivas preguntas para instalar los paquetes.
+
+**NOTA:** necesitaremos permisos de administrador para poder instalar paquetes SW, ver lo relativo a la **creación del usuario 'firtro'**.
 
 ## Instalación de FIRtro
 
