@@ -1,8 +1,8 @@
-# El SO Linux y creación del usuario 'firtro'
+# 1. El SO Linux y creación del usuario 'firtro'
 
 Ver el primer apartado de [04a](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalaci%C3%B3n-de-Linux-y-paquetes-de-SW#1-so-linux) en la Wiki.
 
-# Instalación automatizada de FIRtro
+# 2. Instalación automatizada de FIRtro
 
 Ejecutamos en un terminal los tres comandos siguientes:
 
@@ -32,7 +32,7 @@ Si es la primera vez que lo instalamos, responderemos `N` a la pregunta `ATENCIO
 
 Nota: aquí también podemos indicar otra _branch_ en lugar de `master` al ejecutar `tmp/actualizaFIRtro.sh`
 
-# Mantenimiento: actualización de FIRtro
+# 3. Mantenimiento: actualización de FIRtro
 
 Basta con volver a ejecutar los scripts de bajada y de actualización, indicando `master` o el nombre de la _branch_ que deseemos.
 
