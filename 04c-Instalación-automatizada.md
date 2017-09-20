@@ -30,7 +30,7 @@ Ejecutamos en el terminal el siguiente comando:
 
 Si es la primera vez que lo instalamos, responderemos `N` a la pregunta `ATENCION: deseas conservar las configuraciones actuales? [Y/n]`
 
-Nota: aquí también podemos indicar otra _branch_ en lugar de `master` al ejecutar `tmp/actualizaFIRtro.sh`
+Nota: aquí también podemos indicar otra _branch_ que hayamos descargado, en lugar de `master`.
 
 # 3. Mantenimiento: actualización de FIRtro
 
