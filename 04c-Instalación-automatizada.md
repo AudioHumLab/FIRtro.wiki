@@ -12,7 +12,7 @@ Ejecutamos en un terminal los tres comandos siguientes:
 
 Nota: podemos indicar otra _branch_ en lugar de `master` al ejecutar `tmp/bajaFIRtro.sh`
 
-Llegados a este punto tendremos la última versión de FIRtro en /home/firtro/tmp/FIRtro-master
+Llegados a este punto tendremos la última versión de FIRtro en /home/firtro/tmp/FIRtro-master, lista para ser instalada.
 
 ## Ajustes del SO para el usuario 'firtro' y paquetes de SW necesarios
 
