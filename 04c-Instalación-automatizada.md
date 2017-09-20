@@ -39,7 +39,7 @@ Basta con volver a ejecutar los scripts de bajada y de actualización, indicando
     sh tmp/bajaFIRtro.sh master
     sh tmp/actualizaFIRtro.sh master
 
-Si queremos **CONSERVAR** los ajustes de nuestro FIRtro, responderemos `Y` a la pregunta `ATENCION: deseas conservar las configuraciones actuales? [Y/n]`
+Si queremos **CONSERVAR LOS AJUSTES** de nuestro FIRtro, responderemos `Y` a la pregunta `ATENCION: deseas conservar las configuraciones actuales? [Y/n]`
 
 ### FAQ: errores tras la actualización
 
