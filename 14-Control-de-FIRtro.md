@@ -8,6 +8,8 @@ Desde una terminal local o remota (ssh), se pueden ordenar cambios al vuelo dial
 
 Los comandos disponibles están descritos en la **Guía del servidor y de comandos.pdf**.
 
+Para los aficionados al terminal, en /bin_custom.example se proporcionan abreviaturas para lo más usual, por ejemplo `i mpd` selecciona la entrada mpd.
+
 # Web de control de FIRtro
 
 Basta abrir en un navegador la url 
