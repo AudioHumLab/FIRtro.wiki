@@ -9,7 +9,8 @@ FIRtro puede mostrar diversa información en un display LCD, por ejemplo
 
 ## 1. Hardware
 
-**@amr** ha realizado una PCB variante de la placa de USB4ALL, a la que se conecta el LCD. El LCD es un módulo compatible con hd44780, estándar de facto, de fácil disponibilidad. La PCB USB4ALL es esencialmente un microcontrolador PIC con conexión paralelo para el LCD y una conexión USB para FIRtro.
+**@amr** ha realizado una PCB variante de la placa de **[USB4ALL](http://www.sprut.de/electronic/pic/projekte/usb4all/usb4all_en.html)**, a la que se conecta el LCD. El LCD es un módulo compatible con hd44780, estándar de facto, de fácil disponibilidad. La PCB USB4ALL es esencialmente un microcontrolador PIC con conexión paralelo para el LCD y una conexión USB para FIRtro.
+
     
 Notas:
 
@@ -86,17 +87,19 @@ Los pasos básicos serían:
 
 Lo del --prefix solo hay que tenerlo en cuenta si vamos a realizar la instalación en /usr/local de la máquina (make install). Conviene tomar nota de lo que queda instalado ahí.
 
-4. Editar el fichero LCDd.conf y cambiar (o mejor coger directamente el que esta en `miscel/usb4all/pruebas/conf`):
-  
-    # La seccion server
-    [server]
-    DriverPath=/xx/xxx/xxxx/server/drivers/   <<<< OjO importante el slash al final
-    Driver=hd44780
+4. Editar el fichero LCDd.conf y cambiar, o mejor coger directamente el que esta en `miscel/usb4all/pruebas/conf`:
 
-    # La seccion driver
-    ## Hitachi HD44780 driver ##
-    [hd44780]
-    ConnectionType=usb4all
+```
+# La seccion server
+[server]
+DriverPath=/xx/xxx/xxxx/server/drivers/   <<<< OjO importante el slash al final
+Driver=hd44780
+
+# La seccion driver
+## Hitachi HD44780 driver ##
+[hd44780]
+ConnectionType=usb4all
+```
 
 5. Ejecutar el server
 
@@ -110,14 +113,14 @@ Vale, si llegamos hasta aqui y funciona, ya hemos pasado lo peor!!
 
 ## 4. Clientes que se pueden usar
 
-- Para mostrar carga de CPU: lcdproc
+- Para mostrar carga de CPU: **lcdproc**
     
 - Para mostrar el estado del FIRtro: ya se incluye en los scripts actuales, solo debe habilitarse en el fichero de configuracion `audio/config`
     
 - Para mostrar el estado de MPD (o de MOPIDY...): se incluye en los scripts actuales su gestion, solo debe habilitarse en el fichero de configuracion y compilar un binario:
     
-#### Binario lcd-stuff (http://lcd-stuff.berlios.de/) 
-        
+#### Binario `lcd-stuff` http://lcd-stuff.berlios.de/
+
 Da problemillas con la libreria glib, asi que me he pasado a otro llamado mpdlcd.
 
 #### Binario `mpdlcd`
@@ -136,11 +139,11 @@ Luego instalar mpdlcd según instrucciones de la web
             2. apt-get install lcdproc (nosotros ya lo tenemos)
             3. pip install mpdlcd
 
-El ejecutable se instala en /usr/local/bin/mpdlcd, y el fichero de configuracion en /etc/mpdlcd.conf
+El ejecutable se instala en `/usr/local/bin/mpdlcd`, y el fichero de configuracion en `/etc/mpdlcd.conf`
 
 **NOTA:** No vamos a usar el script initd que se facilita, ya que se gestiona desde los script del FIRtro.
     
-## 5 Scripts de arranque/parada
+## 5. Scripts de arranque/parada
 
 Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
 
