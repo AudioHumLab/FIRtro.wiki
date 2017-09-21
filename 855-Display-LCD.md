@@ -38,7 +38,7 @@ Utilizaremos el modo MCD ya que **lcdproc** (*) soporta dicho modo y da mas jueg
 
 Si el microcontrolador es nuevo, necesitaremos grabar el bootloader con un programador. Este programa nos permitirá poder cambiar o actualizar el firmware a través del propio puerto USB sin tener que quitar el microprocesador. Ver instrucciones en la documentación usb4all_10_en.pdf
 
-Una vez tengamos el bootloader grabado, podemos ya poner el micro en su zócalo. PAra activar el bootloader, usaremos jumper JP1. Basta tenerlo puenteado tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
+Una vez tengamos el bootloader grabado, podemos ya poner el micro en su zócalo. Para activar el bootloader, usaremos jumper JP1. Basta tenerlo puenteado tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
     
 Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en misc/usb4all/usb4all_v10.zip que deberemos descargar en un PC Windows:
 
