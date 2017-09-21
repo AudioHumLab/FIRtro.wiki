@@ -1,0 +1,150 @@
+# Display LCD 
+
+FIRtro puede mostrar diversa información en un display LCD, por ejemplo
+
+- Estado del FIRtro
+- Reproducción en curso de MPD (o de spotify Mopidy)
+- Estado de la CPU, temperaturas, etc...
+    
+
+## 1. Hardware
+
+**@amr** ha realizado una PCB variante de la placa de USB4ALL, a la que se conecta el LCD. El LCD es un módulo compatible con hd44780, estándar de facto, de fácil disponibilidad. La PCB USB4ALL es esencialmente un microcontrolador PIC con conexión paralelo para el LCD y una conexión USB para FIRtro.
+    
+Notas:
+
+- El módulo usb4all se puede usar como una tarjeta de E/S generica, puede ser de utilidad para otras aplicaciones.
+    
+- El cable multivía de unión entre la placa USB4ALL y el LCD no dede exceder de unos 40cm, ello provocaría errores en las señales. En todo caso si se integran ambas placas en una cajita, dicho cable de cinta bastará con unos 10 cm.
+    
+- El LCD necesita una tensión de ajuste de contraste. Se puede montar un trimmer al aire en el cable multivía que une las placas.  Otra opción es modificar la placa USB4ALL de @amr. Hay una vía del 'bus B' de la placa usb4all que no se usa. Se puede llevar por ahí la tensión de contraste. Se monta un trimmer de unos 10K en el lugar del condensador que va entre +5 y GND, cerca del 'bus B'. El condensador pasa a ir soldado por abajo. Se saca el cursor del trimmer  hacia la vía no usada, claro que cortando la pista impresa que viene del PIC. Ver fotos. También se podría montar el trimmer en la propia placa del LCD llevando el cursor al pin 3 de la placa LCD. Ver apartado 5.8 en http://www.sprut.de/electronic/pic/projekte/usb4all/usb4all_10_en.pdf
+    
+Una vez montadas las placas, podemos verificar pinchándolo a un puerto USB del FIRtro con el comando:
+    
+        ~$ lsusb
+        Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+        ...
+        ....
+        Bus 003 Device 003: ID 04d8:000a Microchip Technology, Inc. CDC RS-232 Emulation Demo
+
+## 2. Firmware (actualización del PIC a modo MCD)
+
+Hay dos formas de hacer funcionar USB4ALL, modo CDC, donde se comporta y se maneja como un puerto serie, y modo MCD, donde el dispositivo se maneja via USB con una serie de rutinas específicas.
+
+El micro PIC fue inicialmente programado en modo CDC, pero se ha decidido cambiar el microprograma al modo MCD, viendo que **lcdproc** (*) soporta dicho modo y da mas juego.
+    
+**lcdproc** es un paquete estándar en Linux para gobernar pantallas LCD.
+
+No necesitaremos un programador PIC. El firmware lo cambiaremos "in-situ" activando el modo bootloader, mediante el jumper JP1. Basta tener puenteado el JP1 tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
+    
+Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en misc/usb4all/usb4all_v10.zip que deberemos descargar en un PC Windows:
+
+    bootloader_5   ->   Microchip Custom Driver
+    USBoot-Windows ->   Software para cargar el firmware
+    usb4all-mcd    ->   Firmware, para la placa USB4ALL de Alberto usar el de 40 pines
+
+**Nota:** Atención al conectarlo a Windows, nos solicitará un driver, hay que indicarle que use el existente en la carpeta "bootloader_5" que habremos descomprimido.
+
+Una vez realizado el cambio de firmware, dentro de la carpeta USBtest-Windows hay un programita para verificar que funciona, te permite inicializar el lcd y escribir cosas. Esto se puede probar con el firmware actual si se quiere, antes de cambiar nada, para verificar que el montaje es correcto.
+    
+**Nota:** Si no funcionara ese programita de Windows, se puede probar desde Linux con el programa `server_lcdproc.py` disponible en bin/ de FIRtro.
+
+## 3. Configuracion del servidor lcdproc
+
+Es posible lanzar y parar el server desde el script de inicio. Pero esto es a gusto del consumidor, el resultado es el mismo. 
+
+Necesitaremos la version >= 0.5.6, que es la que soporta el USB4ALL. Consultamos la versión del paquete disponible en nuestro sistema, por ejemplo en Debian 9.1 (stretch):
+
+    firtro@firtro:~ $ apt list lcdproc
+    Listing... Done
+    lcdproc/stable 0.5.7-7 armhf
+
+#### Si el paquete disponible es >= 0.5.6
+
+Lo instalamos: `sudo apt-get install lcdproc`
+
+#### Si el paquete disponible es < 0.5.6 hay que compilar.
+   
+Bajar fuentes y compilar. Antes de nada, tenemos dos opciones. Compilar y ejecutar el server a voluntad en ese directorio, o bien compilar e instalar para que los ficheros se copien en los directorios de sistema predeterminados, pudiendo dejar el server como un servicio.
+
+Los pasos básicos serían:
+
+1. Paquetes que necesitaremos para compilar (puede que ya los tengamos):
+    build-essential
+    pkg-config
+    libncurses-dev
+    libusb
+    libusb-dev
+    libfreetype6-dev
+
+2. Descomprimimos los fuentes de lcproc, por ejemplo en /usr/local/bin/lcdproc.
+  
+3. Nos situamos en ese directorio y lo configuramos. En principio solo para soportar el USB4ALL
+
+    ./configure --prefix=/usr/local --enable-drivers=hd44780
+    make
+
+Lo del --prefix solo hay que tenerlo en cuenta si vamos a realizar la instalación en /usr/local de la máquina (make install). Conviene tomar nota de lo que queda instalado ahí.
+
+4. Editar el fichero LCDd.conf y cambiar (o mejor coger directamente el que esta en `miscel/usb4all/pruebas/conf`):
+  
+    # La seccion server
+    [server]
+    DriverPath=/xx/xxx/xxxx/server/drivers/   <<<< OjO importante el slash al final
+    Driver=hd44780
+
+    # La seccion driver
+    ## Hitachi HD44780 driver ##
+    [hd44780]
+    ConnectionType=usb4all
+
+5. Ejecutar el server
+
+    ./server/LCDd -c LCDd.conf
+
+6. Y probar con un cliente:
+
+    ./clients/lcdproc K   (mostrará un reloj)
+
+Vale, si llegamos hasta aqui y funciona, ya hemos pasado lo peor!!
+
+## 4. Clientes que se pueden usar
+
+- Para mostrar carga de CPU: lcdproc
+    
+- Para mostrar el estado del FIRtro: ya se incluye en los scripts actuales, solo debe habilitarse en el fichero de configuracion `audio/config`
+    
+- Para mostrar el estado de MPD (o de MOPIDY...): se incluye en los scripts actuales su gestion, solo debe habilitarse en el fichero de configuracion y compilar un binario:
+    
+#### Binario lcd-stuff (http://lcd-stuff.berlios.de/) 
+        
+Da problemillas con la libreria glib, asi que me he pasado a otro llamado mpdlcd.
+
+#### Binario `mpdlcd`
+
+Es sencillo y funciona bien. Está disponible en pip, el catálogo de paquetes de Python.
+        
+        sudo apt-get install python-pip  # nota: pip normalmente ya está instalado en FIRtro
+        
+Luego instalar mpdlcd según instrucciones de la web
+
+    https://pypi.python.org/pypi/mpdlcd
+
+            Debian/Ubuntu
+            """""""""""""
+            1. apt-get install python-mpd
+            2. apt-get install lcdproc (nosotros ya lo tenemos)
+            3. pip install mpdlcd
+
+El ejecutable se instala en /usr/local/bin/mpdlcd, y el fichero de configuracion en /etc/mpdlcd.conf
+
+**NOTA:** No vamos a usar el script initd que se facilita, ya que se gestiona desde los script del FIRtro.
+    
+## 5 Scripts de arranque/parada
+
+Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
+
+        /usr/local/bin/startlcdproc
+        /usr/local/bin/stoplcdproc
+
+A su vez estos script se llaman desde `/etc/init.d/firtro`, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema.
