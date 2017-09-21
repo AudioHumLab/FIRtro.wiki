@@ -5,23 +5,26 @@ Recordemos que el sistema FIRtro consiste en una estructura de carpetas y archiv
 ## Estructura típica de archivos:
     /home/firtro
     |
-    ├── audio          status, config (configuración modular), inputs, curvas de loudness, otros.
-    ├── bin            ejecutables del sistema FIRtro
-    ├── bin_custom     ejecutables auxiliares ad hoc definidos por el usuario
-    ├── custom         otros archivos auxiliares ad hoc
-    ├── doc
-    ├── .install       contiene los scripts para instalar FIRtro
-    ├── lspk           carpetas para cada altavoz
-    |   ├── altavoz1       archivo de presets, filtros opcionales IIR (PEQ)
-    |   |   ├── 44100          brutefir_config, filtros FIR para xover y drc
-    |   |   └── 48000          brutefir_config, filtros FIR para xover y drc
-    |   └── altavoz2       etc
-    |       ├── 44100
-    |       └── 48000
-    ├── www            página web de control de FIRtro
+    ├── .mpdconf            Archivo de configuracion de MPD
+    ├── .mplayer/           Carpeta de configuracion de Mplayer
+    ├── audio/              status, config (configuración modular), inputs, curvas de loudness, otros.
+    ├── bin/                Ejecutables del sistema FIRtro
+    ├── bin_custom/         Ejecutables auxiliares ad hoc definidos por el usuario
+    ├── bin_custom.example/ Algunos ejemplos de ejecutables auxiliares
+    ├── custom/             Otros archivos auxiliares ad hoc
+    ├── doc/
+    ├── lspk/               Carpetas para cada altavoz
+    |   ├── altavoz1/           archivo de presets, filtros opcionales IIR (PEQ)
+    |   |   ├── 44100/              brutefir_config, filtros FIR para xover y drc
+    |   |   └── 48000/              brutefir_config, filtros FIR para xover y drc
+    |   └── altavoz2/           (idem)
+    |       ├── 44100/
+    |       └── 48000/
+    ├── www/                Página web de control de FIRtro
     ├── LICENSE
     ├── README.md
-    └── tmp            carpeta cajón de sastre para contenidos de uso temporal
+    └── tmp/                Carpeta para contenidos de uso temporal y descargas,
+                            AQUI se encuentra los ejecutables de instalación tras descargar FIRtro.
 
 # Descarga del repositorio FIRtro en nuestra máquina
 
@@ -58,6 +61,8 @@ Se describe [aquí](https://github.com/AudioHumLab/FIRtro/wiki/04c-Instalaci%C3%
 Adicionalmente debemos asegurar ciertos permisos:
 
     chmod +x /home/firtro/bin/*
+    chmod +x /home/firtro/bin_custom/*
+    chmod +x /home/firtro/bin_custom.example/*
     chmod -R 755 /home/firtro/www/*
     chmod 666 /home/firtro/www/config/config*
 
