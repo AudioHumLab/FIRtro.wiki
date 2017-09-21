@@ -32,21 +32,23 @@ Una vez montadas las placas, podemos verificar pinchándolo a un puerto USB del 
 
 Hay dos formas de hacer funcionar USB4ALL, modo CDC, donde se comporta y se maneja como un puerto serie, y modo MCD, donde el dispositivo se maneja via USB con una serie de rutinas específicas.
 
-El micro PIC fue inicialmente programado en modo CDC, pero se ha decidido cambiar el microprograma al modo MCD, viendo que **lcdproc** (*) soporta dicho modo y da mas juego.
+Utilizaremos el modo MCD ya que **lcdproc** (*) soporta dicho modo y da mas juego.
     
 **lcdproc** es un paquete estándar en Linux para gobernar pantallas LCD.
 
-No necesitaremos un programador PIC. El firmware lo cambiaremos "in-situ" activando el modo bootloader, mediante el jumper JP1. Basta tener puenteado el JP1 tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
+Si el microcontrolador es nuevo, necesitaremos grabar el bootloader con un programador. Este programa nos permitirá poder cambiar o actualizar el firmware a través del propio puerto USB sin tener que quitar el microprocesador. Ver instrucciones en la documentación usb4all_10_en.pdf
+
+Una vez tengamos el bootloader grabado, podemos ya poner el micro en su zócalo. PAra activar el bootloader, usaremos jumper JP1. Basta tenerlo puenteado tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
     
-Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en `misc/usb4all/usb4all_v10.zip` que deberemos descargar en un PC Windows:
+Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en misc/usb4all/usb4all_v10.zip que deberemos descargar en un PC Windows:
 
     bootloader_5   ->   Microchip Custom Driver
     USBoot-Windows ->   Software para cargar el firmware
     usb4all-mcd    ->   Firmware, para la placa USB4ALL de Alberto usar el de 40 pines
 
-**Nota:** Atención al conectarlo a Windows, nos solicitará un driver, hay que indicarle que use el existente en la carpeta "bootloader_5" que habremos descomprimido.
+**Nota:** Atención al conectarlo a Windows, nos solicitará un driver, hay que indicarle que use el existente en la carpeta "bootloader_5" que habremos descomprimido. EN W7 y W10 si nos da problemas al instalarlo, debemos deshabilitar el uso obligatorio de drivers firmados.
 
-Una vez realizado el cambio de firmware, dentro de la carpeta USBtest-Windows hay un programita para verificar que funciona, te permite inicializar el lcd y escribir cosas. Esto se puede probar con el firmware actual si se quiere, antes de cambiar nada, para verificar que el montaje es correcto.
+Una vez cargado el firmware, dentro de la carpeta USBtest-Windows hay un programita para verificar que funciona, te permite inicializar el lcd y escribir cosas.
     
 **Nota:** Si no funcionara ese programita de Windows, se puede probar desde Linux con el programa `server_lcdproc.py` disponible en bin/ de FIRtro.
 
