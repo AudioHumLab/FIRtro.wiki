@@ -16,9 +16,9 @@ El valor de `fs` en el archivo de estado determina la Fs a la que arranca FIRtro
 
 El cambio de la Fs del sistema puede establecerse:
 
-- Manualmente mediante la edición del archivo de estado como se describe arriba, y la ejecucución del script  `initfirtro.py audio`.
+- Manualmente mediante la edición del archivo de estado como se describe arriba, y la ejecución del script  `initfirtro.py audio`.
 - Con el comando `control clock nuevaFs [nuevaRef]`.
-- Con un comando `control input nuevaFuente`, para una fuente que especifique en `~audio/config` una `fs` distinta de la actual
+- Con un comando `control input nuevaFuente`, para una fuente que especifique en `audio/config` una `fs` distinta de la actual.
 
 Los comandos referidos implican el rearranque de los procesos jackd, brutefir y ecasound.
 
