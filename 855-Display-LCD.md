@@ -38,7 +38,7 @@ El micro PIC fue inicialmente programado en modo CDC, pero se ha decidido cambia
 
 No necesitaremos un programador PIC. El firmware lo cambiaremos "in-situ" activando el modo bootloader, mediante el jumper JP1. Basta tener puenteado el JP1 tan solo durante el conexionado al puerto USB del PC. Ello hace que el PIC se ponga en modo de recibir un nuevo firmware. JP1 es el 'conector' de 2 pines más cercano al pin 1 del PIC.
     
-Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en misc/usb4all/usb4all_v10.zip que deberemos descargar en un PC Windows:
+Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del manual, usb4all_10_en.pdf. Las herramientas necesarias estan en `misc/usb4all/usb4all_v10.zip` que deberemos descargar en un PC Windows:
 
     bootloader_5   ->   Microchip Custom Driver
     USBoot-Windows ->   Software para cargar el firmware
