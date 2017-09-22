@@ -6,7 +6,7 @@ FIRtro puede mostrar diversa información en un display LCD, por ejemplo
 - Reproducción en curso de MPD (o de spotify Mopidy)
 - Estado de la CPU, temperaturas, etc...
 
-![LCD_status]( https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/LCD_status.jpg )
+![LCD_status]( https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/LCD_status_p.jpg )
     
 ## Arquitectura
 
