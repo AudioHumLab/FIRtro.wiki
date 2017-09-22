@@ -125,8 +125,9 @@ Driver=hd44780
 ConnectionType=usb4all
 ```
 
-NOTA: es necesario el slash / al final de la línea DriverPath
+NOTA: Es necesario el slash / al final de la línea DriverPath
 
+Más info: http://lcdproc.sourceforge.net/docs/current-user.html
 
 5. Ejecutar el server recién compilado:
 
