@@ -171,7 +171,7 @@ El ejecutable se instalará en `/usr/local/bin/mpdlcd`, y el fichero de configur
 Actualmente se usa Systemd. Es necesario crear la 'unit' `lcdd.service` para que el sistema conozca el servicio. Se proporciona un archivo para declarar la unit en nuestro sistema, que copiaremos en `/etc` y activaremos:
 
     sudo cp /home/firtro/.install/etc/systemd/system/lcdd.service /etc/systemd/system/
-    sudo systemctl enable lcdd
+    sudo systemctl enable lcdd.service
     sudo systemctl start lcdd
 
 ### Arranque en SystemV
