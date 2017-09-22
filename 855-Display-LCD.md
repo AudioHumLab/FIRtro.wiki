@@ -5,7 +5,15 @@ FIRtro puede mostrar diversa información en un display LCD, por ejemplo
 - Estado del FIRtro
 - Reproducción en curso de MPD (o de spotify Mopidy)
 - Estado de la CPU, temperaturas, etc...
+
+![LCD_status]( https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/LCD_status.jpg )
     
+## Arquitectura
+
+La pantalla LCD está implementada de forma estandar en Linux. Se trata de una arquitectura clientes / servidor:
+- Un servidor maneja el LCD, normalmente se pone en funcionamiento al arranque de la máquina Linux
+- Los clientes pueden enviar información al servidor que irá mostrando las pantallas sucesivamente
+
 
 ## 1. Hardware
 
