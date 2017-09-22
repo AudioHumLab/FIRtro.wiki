@@ -179,4 +179,4 @@ Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
 
 A su vez estos script se llaman desde **`/etc/init.d/firtro`**, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
 
-También sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
+En Linux basados en Debian version < 8 también sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
