@@ -34,7 +34,7 @@ Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo
 
 ## Configuración recomendada: servicio de sistema (demonio)
 
-En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo del "servicio firtro" `/etc/init.d/firtro`.
+En la **[wiki](https://github.com/AudioHumLab/FIRtro/wiki/850-firtro-como-daemon-del-sistema--(init.d))** se proporciona un anexo con el contenido del archivo del "servicio firtro" **`/etc/init.d/firtro`**.
 
 Obsérvese que se lanzará el servicio emulando el perfil de usuario `firtro`:
 
@@ -42,8 +42,9 @@ Obsérvese que se lanzará el servicio emulando el perfil de usuario `firtro`:
     su -c "/home/firtro/bin/initfirtro.py all" -l firtro
     ....
 
-Una vez editado el archivo ajustamos sus permisos: 
+Se proporciona un archivo en `.install/etc/init.d/` que podemos usar directamente copiándolo a la carpeta de arranque se servicios, y ajustando sus permisos:
 
+    sudo cp /home/firtro/.install/etc/init.d/firtro /etc/init.d/
     sudo chmod 755 /etc/init.d/firtro
     sudo chown root:root /etc/init.d/firtro
 
