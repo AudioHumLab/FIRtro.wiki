@@ -73,7 +73,7 @@ Necesitaremos la version del paquete >= 0.5.6, que es la que soporta el USB4ALL.
     Listing... Done
     lcdproc/stable 0.5.7-7 armhf
 
-#### Si el paquete disponible es >= 0.5.6
+#### 3.1 Si el paquete disponible es >= 0.5.6
 
     sudo apt-get install lcdproc
 
@@ -85,7 +85,7 @@ Ahora ya podemos lanzar el server del LCD que atenderá conexiones de clientes
 
 Esto normalmente se ejecutará al arranque de la máquina, ver cómo más abajo.
 
-#### Si el paquete disponible es < 0.5.6 hay que compilar.
+#### 3.2 Si el paquete disponible es < 0.5.6 hay que compilar.
    
 Bajar fuentes y compilar. Antes de nada, tenemos dos opciones. Compilar y ejecutar el server a voluntad en ese directorio, o bien compilar e instalar para que los ficheros se copien en los directorios de sistema predeterminados, pudiendo dejar el server como un servicio.
 
@@ -136,13 +136,15 @@ Vale, si llegamos hasta aqui y funciona, ya hemos pasado lo peor!!
 
 ## 4. Sotfware de clientes
 
-### 4.1 Estado de la máquina
+### 4.1 Información de la máquina
 
 El propio paquete incluye el cliente **`lcdproc`** que podemos lanzar para mostrar carga de %CPU, etc.
 
-### 4.2 Estado del audio de FIRtro    
+### 4.2 Información del audio de FIRtro    
 
 A cargo de `bin/server_lcdproc.py`, que entrará en funcionamiento si lo habilitamos en `audio/config`.
+
+Ver una imagen de ejemplo al inicio de esta página.
 
 ### 4.3 Información del reproductor MPD
 
@@ -166,6 +168,6 @@ Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
         /usr/local/bin/startlcdproc
         /usr/local/bin/stoplcdproc
 
-A su vez estos script se llaman desde `/etc/init.d/firtro`, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
+A su vez estos script se llaman desde **`/etc/init.d/firtro`**, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
 
 También sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
