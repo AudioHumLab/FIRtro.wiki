@@ -3,7 +3,7 @@
 FIRtro puede mostrar diversa información en un display LCD, por ejemplo
 
 - Estado del FIRtro
-- Reproducción en curso de MPD (o de spotify Mopidy)
+- Reproducción en curso de MPD (o de Mopidy conectado a Spotify)
 - Estado de la CPU, temperaturas, etc...
 
 ![LCD_status]( https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/LCD_status_p.jpg )
@@ -61,11 +61,13 @@ Debe ser un PC Windows :-( El proceso se detalla en los puntos 9.1.2 y 9.1.3 del
 
 Una vez cargado el firmware, dentro de la carpeta USBtest-Windows hay un programita para verificar que funciona, te permite inicializar el lcd y escribir cosas.
     
-Si no funcionara ese programita de Windows, se puede probar desde Linux ejecutando el programa `bin/server_lcdproc.py` podremos escribir mensajes en la pantalla LCD. Este programa es usado por FIRtro para mostrar el estado.
+Si no funcionara ese programita de Windows, se puede probar desde Linux ejecutando el programa `bin/server_lcdproc.py` podremos escribir mensajes en la pantalla LCD. Este programa es usado por FIRtro para mostrar el estado. Nota: es necesario que esté corriendo el server LCDd, ver cómo más abajo.
 
 ## 3. Software principal: paquete `ldcproc`
 
-Necesitaremos la version >= 0.5.6, que es la que soporta el USB4ALL. Consultamos la versión del paquete disponible en nuestro sistema, por ejemplo en Debian 9.1 (stretch):
+Este paquete incluye el server, un proceso llamado **`LCDd`**.
+
+Necesitaremos la version del paquete >= 0.5.6, que es la que soporta el USB4ALL. Consultamos la versión disponible en nuestro sistema, por ejemplo en Debian 9.1 (stretch):
 
     firtro@firtro:~ $ apt list lcdproc
     Listing... Done
@@ -74,6 +76,14 @@ Necesitaremos la version >= 0.5.6, que es la que soporta el USB4ALL. Consultamos
 #### Si el paquete disponible es >= 0.5.6
 
     sudo apt-get install lcdproc
+
+Configurar el servidor en el archivo **`/etc/LCDd.conf`** para usar el driver USB4ALL como se describe más abajo. Si hemos usado la instalación automátizada de FIRtro ya está realizado. Se proporciona un archivo de configuracion en `miscel/usb4all/LCDd.conf`.
+
+Ahora ya podemos lanzar el server del LCD que atenderá conexiones de clientes
+
+    sudo LCDd
+
+Esto normalmente se ejecutará al arranque de la máquina, ver cómo más abajo.
 
 #### Si el paquete disponible es < 0.5.6 hay que compilar.
    
@@ -98,21 +108,23 @@ Los pasos básicos serían:
 
 Lo del --prefix solo hay que tenerlo en cuenta si vamos a realizar la instalación en /usr/local de la máquina (make install). Conviene tomar nota de lo que queda instalado ahí.
 
-4. Editar el fichero LCDd.conf y cambiar, o mejor coger directamente el que esta en `miscel/usb4all/pruebas/conf`:
+4. Editar el fichero LCDd.conf e incluir lo siguiente:
 
 ```
-# La seccion server
+# En la seccion server añadir el Driver a usar
 [server]
-DriverPath=/xx/xxx/xxxx/server/drivers/   <<<< OjO importante el slash al final
+DriverPath=/xx/xxx/xxxx/server/drivers/
 Driver=hd44780
 
-# La seccion driver
-## Hitachi HD44780 driver ##
+# Añadir una sección para nuestro driver Hitachi HD44780
 [hd44780]
 ConnectionType=usb4all
 ```
 
-5. Ejecutar el server
+NOTA: es necesario el slash / al final de la línea DriverPath
+
+
+5. Ejecutar el server recién compilado:
 
     ./server/LCDd -c LCDd.conf
 
@@ -155,3 +167,5 @@ Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
         /usr/local/bin/stoplcdproc
 
 A su vez estos script se llaman desde `/etc/init.d/firtro`, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
+
+También sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
