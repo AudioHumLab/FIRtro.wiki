@@ -33,6 +33,10 @@ FIRtro es un sistema cliente / servidor. Un programa servidor se ocupa de maneja
 - De cara al uso cotidiano, se dispone de herramientas gráficas y de un sistema de control **orientado a un usuario final** basado en una web cómodamente accesible desde cualquier navegador, por ejemplo un smartphone. También hay una interfaz basada en LIRC para mando a distancia IR (infrarojos).
 - Como gestor de biblioteca de música, se ha elegido MPD por su universalidad. Cada usuario puede entonces usar su cliente mpd favorito, por ejemplo gmpc.
 
+## La pantalla LCD:
+
+![LCD](https://github.com/AudioHumLab/FIRtro/raw/master/doc/screenshots/LCD_status_p.jpg)
+
 ## La web de control:
 
 ![Web de control](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/control%20web.png)
