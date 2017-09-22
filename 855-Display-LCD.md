@@ -186,3 +186,7 @@ Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
         /usr/local/bin/stoplcdproc
 
 A su vez estos script se llaman desde **`/etc/init.d/firtro`**, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
+
+### Pantalla del LCD en reposo
+
+![standby](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/LCD_standby_p.jpg)
