@@ -170,7 +170,19 @@ El ejecutable se instalará en `/usr/local/bin/mpdlcd`, y el fichero de configur
     
 ## 5. Arranque/parada del LCD en la máquina Linux.
 
-Es necesario lanzar y parar el server desde el script de inicio.
+### Arranque en Systemd
+
+Actualmente se usa Systemd. Es necesario crear la 'unit' `lcdd.service` para que el sistema conozca el servicio. Se proporciona un archivo para declarar la unit en nuestro sistema, que copiaremos en `/etc` y activaremos:
+
+    sudo cp /home/firtro/.install/etc/systemd/system/lcdd.service /etc/systemd/system/
+    sudo systemctl enable lcdd
+    sudo systemctl start lcdd
+
+### Arranque en SystemV
+
+En Linux basados en Debian version < 8 sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
+
+### Arranque controlado desde `/etc/init.d/firtro`
 
 Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
 
@@ -178,5 +190,3 @@ Estos dos script arrancan/paran el server, y el cliente lcdproc (carga CPU)
         /usr/local/bin/stoplcdproc
 
 A su vez estos script se llaman desde **`/etc/init.d/firtro`**, que es el servicio encargado de arrancar y parar FIRtro al inicio y apagado del sistema, ver en [Wiki](https://github.com/AudioHumLab/FIRtro/wiki/15-Autoarranque-de-FIRtro-en-el-encendido#autoarranque-en-una-m%C3%A1quina-dedicada-sin-escritorio-black-box)
-
-En Linux basados en Debian version < 8 también sería posible incluir la orden **`LCDd`** en el archivo **`/etc/rc.local`** que permite el autoarranque de ciertos programas de usuario.
