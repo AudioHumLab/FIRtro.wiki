@@ -77,7 +77,11 @@ Necesitaremos la version del paquete >= 0.5.6, que es la que soporta el USB4ALL.
 
     sudo apt-get install lcdproc
 
-Configurar el servidor en el archivo **`/etc/LCDd.conf`** para usar el driver USB4ALL como se describe más abajo. Si hemos usado la instalación automátizada de FIRtro ya está realizado. Se proporciona un archivo de configuracion en `miscel/usb4all/LCDd.conf`.
+Configurar el servidor en el archivo **`/etc/LCDd.conf`** para usar el driver USB4ALL como se describe más abajo.
+
+Si hemos usado la [instalación automatizada de FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04c-Instalaci%C3%B3n-automatizada), se proporciona un archivo de configuracion en `.install/etc/LCDd.conf` que podremos copiar en `/etc/`:
+
+    sudo cp .install/etc/LCDd.conf /etc/
 
 Ahora ya podemos lanzar el server del LCD que atenderá conexiones de clientes
 
