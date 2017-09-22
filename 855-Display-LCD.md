@@ -127,7 +127,11 @@ ConnectionType=usb4all
 
 NOTA: Es necesario el slash / al final de la línea DriverPath
 
-Más info: http://lcdproc.sourceforge.net/docs/current-user.html
+Más info:
+
+[lcdproc.sourceforge.net](http://lcdproc.sourceforge.net/docs/current-user.html)
+
+NUEVO site: **[github.com/lcdproc](https://github.com/lcdproc/lcdproc)**
 
 5. Ejecutar el server recién compilado:
 
