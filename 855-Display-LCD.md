@@ -149,7 +149,7 @@ El propio paquete incluye el cliente **`lcdproc`** que podemos lanzar para mostr
 
 A cargo de `bin/server_lcdproc.py`, que entrará en funcionamiento si lo habilitamos en `audio/config`.
 
-Ver una imagen de ejemplo al inicio de esta página.
+Podemos ver una imagen de ejemplo al inicio de esta página.
 
 ### 4.3 Información del reproductor MPD
 
