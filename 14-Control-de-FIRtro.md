@@ -7,7 +7,7 @@ Desde una terminal local o remota (ssh), se pueden ordenar cambios al vuelo dial
 
     control "comando parametros"
 
-Los comandos disponibles están descritos en la **Guía del servidor y de comandos.pdf**.
+Los comandos disponibles están descritos en la **[Guía del servidor y de comandos.pdf](https://github.com/AudioHumLab/FIRtro/blob/master/doc/es/FIRtro%20-%20guia%20del%20servidor%20y%20de%20comandos.pdf)**:
 
 Para los aficionados al terminal, en `/bin_custom.example` se proporcionan abreviaturas para lo más usual, por ejemplo `i mpd` selecciona la entrada mpd.
 
