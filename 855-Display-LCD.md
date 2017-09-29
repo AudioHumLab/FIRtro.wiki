@@ -168,7 +168,7 @@ El ejecutable se instalará en `/usr/local/bin/mpdlcd`, y el fichero de configur
 
 ### Arranque en Systemd
 
-Actualmente se usa Systemd. Es necesario crear la 'unit' `lcdd.service` para que el sistema conozca el servicio. Se proporciona un archivo para declarar la unit en nuestro sistema, que copiaremos en `/etc` y activaremos:
+Actualmente se usa Systemd. Es necesario crear la 'unit' `lcdd.service` para que el sistema conozca el servicio. Se proporciona un [archivo](https://github.com/AudioHumLab/FIRtro/blob/lcd_big/.install/etc/systemd/system/lcdd.service) para declarar la unit en nuestro sistema, que copiaremos en `/etc` y activaremos:
 
     sudo cp /home/firtro/.install/etc/systemd/system/lcdd.service /etc/systemd/system/
     sudo systemctl enable lcdd.service
