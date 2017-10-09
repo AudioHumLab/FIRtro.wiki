@@ -12,10 +12,9 @@ FIRtro puede mostrar diversa información en un display LCD, por ejemplo
 
 La pantalla LCD está implementada de forma estandar en Linux. Se trata de una arquitectura clientes / servidor, implementada en el paquete **`lcdproc`**:
 
-- Un servidor maneja el LCD, normalmente se pone en funcionamiento al arranque de la máquina Linux. El proceso servidor se denomina **`LDCd`**, viene incluido en el paquete.
+- Un servidor maneja el LCD, normalmente se pone en funcionamiento al arranque de la máquina Linux. El proceso servidor se denomina **`LDCd`**, viene incluido en el paquete. Se proporcionan facilidades de **presentación de texto, normalmente en 4 líneas de anchura 20 caractere**s. NO se proporcionan facilidades gráficas.
 
 - Los clientes pueden enviar información al servidor que irá mostrando las pantallas sucesivamente, a intervalos configurables. El paquete incluye el programa cliente del mismo nombre **`lcdproc`**, que se ocupa de mandar al servido información diversa (un reloj, %CPU, etc...)
-
 
 ## 1. Hardware
 
@@ -163,7 +162,15 @@ NOTA: se requiere la instalación de `mpdlcd` desde **pip** que es el catálogo 
     sudo install mpdlcd
 
 El ejecutable se instalará en `/usr/local/bin/mpdlcd`, y el fichero de configuracion en `/etc/mpdlcd.conf`. También se incluye un script para `initd` pero aquí no lo usaremos, FIRtro se encarga de inicar este cliente.
-    
+
+### 4.4 Información del reproductor Spotify de escritorio
+
+Si usamos FIRtro en una sesión de escritorio (atendida o desatendida **'black box'**), es posible correr un cliente de Spotify que podremos escuchar gracias al puerto de Pulseaudio en Jack. Adicionalmente este cliente Spotify puede ser gestionado desde otro dispositivo conectado a nuestra cuenta Spotify como un smartphone, tablet o notebook, sin necesidad de acceder al escritorio de FIRtro.
+
+Esta funcionalidad queda a cargo del script `spotify2lcd.py` que se puede habilitar en `audio/config`.
+
+Muestra el artista, album y pista, y el estado (playing/paused) de un cliente gráfico Spotify de un sistema con escritorio.
+
 ## 5. Arranque/parada del LCD en la máquina Linux.
 
 ### Arranque en Systemd
