@@ -86,7 +86,7 @@ Esto fuerza a aplicar los permisos realtime aunque no haya sesión iniciada.
 
 _**Pasos adicionales para Systemd**_
 
-Si nuestro sistema es Debian con Systemd es posible que necesitemos emular la compatibilidad con el método tradicional /etc/rc.local, para que dicho archivo tenga efecto al arranque de la máquina.
+Si nuestro sistema es Debian con Systemd es posible que necesitemos emular la compatibilidad con el método tradicional `/etc/rc.local`, para que dicho archivo tenga efecto al arranque de la máquina.
 
 Definimos un servicio llamado "rc-local", para ello editamos un nuevo archivo `sudo nano /etc/systemd/system/rc-local.service` con el siguiente contenido:
 
@@ -126,7 +126,7 @@ También podemos generar manualmente un archivo llamado `initfirtro.py.desktop` 
     Name=FIRtro
     Comment=
 
-Es posible rearrancar FIRtro manualmente abriendo un terminal con el comando `initfirtro.py all`. 
+Es posible rearrancar (o iniciar) FIRtro manualmente abriendo un terminal y ejecutando el comando `initfirtro.py all`. 
 
 ### Uso de FIRtro desde otros usuarios: ajustes adicionales 
 
