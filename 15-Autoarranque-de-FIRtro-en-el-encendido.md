@@ -6,7 +6,7 @@
 
 La gestión de servicios en **Linux Debian** se basa en **Systemd**.
 
-La gestión de servicios en Linux se ha basado tradicionalmente en **System V**. Normalmente los servicios se defienen en scripts de cierta complejidad que se alojan en la carpeta `/etc/init.d/` y son ejecutados según un esquema llamado `runlevel`.
+La gestión de servicios en Linux se ha basado tradicionalmente en **System V**. Normalmente los servicios se definen en scripts de cierta complejidad que se alojan en la carpeta `/etc/init.d/` y son ejecutados según un esquema llamado `runlevel`.
 
 Hay un sencillo mecanismo soportado por un servicio especial que al arranque de la máquina ejecutará lo que se indique en el archivo **`/etc/rc.local`**. Este archivo está pensado para que de forma sencilla podamos indicar aquí los programas personales que queremos que nuestra máquina ejecute al arranque.
 
