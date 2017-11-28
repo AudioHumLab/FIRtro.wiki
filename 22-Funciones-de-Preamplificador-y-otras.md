@@ -17,6 +17,13 @@ La conmutación se realiza a nivel de puertos de captura en Jack. El usuario deb
 
 La selección de una fuente de audio se consigue con la **página web de contro**l o mediante el comando `control input nombre_de_la_fuente`.
 
+# Preamplificador: monitores de la fuente de FIRtro.
+
+La fuente de FIRtro es la entrada seleccionada, que es procesada por Brutefir (o Ecasound). En audio/config se pueden definir "monitores" de esta señal fuente, para por ejemplo:
+
+- Visualizar la fuente en un Level Meter o RTA
+- Enviar la señal de la fuente por la LAN hacia otro equipo, por ejemplo con `zita-j2n` (zita-njbridge). 
+
 # Servidor de la biblioteca musical del usuario.
 
 FIRtro prevee la instalación del servidor musical MPD, que es la mejor solución para gestionar una biblioteca musical. MPD es un diseño cliente / servidor. En general el servidor corre en la misma máquina que tiene los altavoces (la de FIRtro en nuestro caso) y el cliente es la interfaz de usuario que puede estar en otra máquina (por ejemplo un portátil, una tablet, un smartphone).
@@ -50,14 +57,14 @@ FIRtro dispone del script `radio_channel.py` para cambiar el canal sintonizado s
 
 Algunas alternativas para enviar y recibir audio por la LAN:
 
-- **Netjack1 o Netjack2**. La máquina master corre Jack sobre una tarjeta de sonido. Las máquinas slave corren Jack sobre el backend net mediante el cual envían y reciben audio con la master. Ejemplo: un portátil (slave) puede recibir o enviar audio con FIRtro.
+### **Netjack1 o Netjack2**. La máquina master corre Jack sobre una tarjeta de sonido. Las máquinas slave corren Jack sobre el backend net mediante el cual envían y reciben audio con la master. Ejemplo: un portátil (slave) puede recibir o enviar audio con FIRtro.
 
-- **Zita-njbridge**. Excelente solución de cableado por la red entre varias máquinas corriendo Jack sobre sus propias tarjetas de sonido. Configuración flexible. El receptor es responsable de hacer el resampling necesario, basado en la excelente biblioteca `zita-resampler`, un proceso exigente, pero que con un buffer suficiente (a costa de latencia) puede funcionar en CPUs pequeñas como Raspberry Pi.
+### **Zita-njbridge**. Excelente solución de cableado por la red entre varias máquinas corriendo Jack sobre sus propias tarjetas de sonido. Configuración flexible. El receptor es responsable de hacer el resampling necesario, basado en la excelente biblioteca `zita-resampler`, un proceso exigente, pero que con un buffer suficiente (a costa de latencia) puede funcionar en CPUs pequeñas como Raspberry Pi.
 
-- **JackTrip**. Permite habilitar puertos de audio por red en un servidor Jack que corre sobre tarjeta de sonido física. Por ejemplo para interconectar dos máquinas FIRtro.
+### **JackTrip**. Permite habilitar puertos de audio por red en un servidor Jack que corre sobre tarjeta de sonido física. Por ejemplo para interconectar dos máquinas FIRtro.
 
     **ALERTA**: la versión actual de JackTrip en Linux Debian/Ubuntu hace que el extremo cliente se autoconecte a system:playback_X, esto peligroso en FIRtro ya que ahí están las vías de los altavoces activos sin atenuación. SE RECOMIENDA instalar la última versión (https://github.com/jcacerec/jacktrip/archive/master.zip) y ejecutar jacktrip con la opción --nojackportsconnect . Será necesario disponer en nuestro sistema de los paquetes librtaudio-dev y qt4-default.
 
-- **Pulseaudio** (habitualmente en máquinas con escritorio). Permite enviar audio en broadacast RTP. Por ejemplo una máquina FIRtro con desktop autocarga el módulo `module-rtp-recv`, entonces si se recibe audio de una máquina remota, pulseaudio lo presentará en Jack de FIRtro como cualquier otra apliciación del escritorio. Para enviar audio, PA dispone del módulo `module-rtp-send`, y del módulo `module-jack-source` que presenta Jack como una fuente de sonido en PA.
+### **Pulseaudio** (habitualmente en máquinas con escritorio). Permite enviar audio en broadacast RTP. Por ejemplo una máquina FIRtro con desktop autocarga el módulo `module-rtp-recv`, entonces si se recibe audio de una máquina remota, pulseaudio lo presentará en Jack de FIRtro como cualquier otra apliciación del escritorio. Para enviar audio, PA dispone del módulo `module-rtp-send`, y del módulo `module-jack-source` que presenta Jack como una fuente de sonido en PA.
 
 Cabe destacar que con Netjack NO hay resampling, el mecanismo interno  asegura que master y slave funcionan sincronizados. En el resto de soluciones mencionadas se hace resampling, cada extremo tiene reloj autónomo.
