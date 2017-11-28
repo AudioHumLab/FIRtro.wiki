@@ -19,7 +19,7 @@ La selección de una fuente de audio se consigue con la **página web de contro*
 
 # Preamplificador: monitores de la fuente de FIRtro.
 
-La fuente de FIRtro es la entrada seleccionada, que es procesada por Brutefir (o Ecasound). En audio/config se pueden definir "monitores" de esta señal fuente, para por ejemplo:
+La fuente de FIRtro es la entrada seleccionada, que es procesada por Brutefir (o Ecasound). En `audio/config` se pueden definir "monitores" de esta señal fuente, para por ejemplo:
 
 - Visualizar la fuente en un Level Meter o RTA
 - Enviar la señal de la fuente por la LAN hacia otro equipo, por ejemplo con `zita-j2n` ([zita-njbridge](https://github.com/AudioHumLab/FIRtro/wiki/22-Funciones-de-preamplificador,-biblioteca-musical.#zita-njbridge)). 
