@@ -63,10 +63,13 @@ La máquina master corre Jack sobre una tarjeta de sonido. Las máquinas slave c
 
 ## Zita-njbridge
 
-Excelente solución de cableado por la red entre varias máquinas corriendo Jack sobre sus propias tarjetas de sonido. Configuración flexible. El receptor es responsable de hacer el resampling necesario, basado en la excelente biblioteca `zita-resampler`, un proceso exigente, pero que con un buffer suficiente (a costa de latencia) puede funcionar en CPUs pequeñas como Raspberry Pi.
+Excelente solución de "cableado de audio" por la red entre varias máquinas corriendo JACK. Configuración flexible. Permite muli-cast (uno a muchos). Cada receptor es el responsable de hacer el resampling necesario, basado en la excelente biblioteca `zita-resampler`, un proceso exigente, pero que con un buffer suficiente (a costa de latencia) puede funcionar en CPUs pequeñas como Raspberry Pi.
 
 ## JackTrip
-Permite habilitar puertos de audio por red en un servidor Jack que corre sobre tarjeta de sonido física. Por ejemplo para interconectar dos máquinas FIRtro. También es posible correr Jacktrip en una máquina sin JACK.
+
+Permite habilitar puertos de audio por red en un servidor Jack que corre sobre tarjeta de sonido física. Por ejemplo para interconectar dos máquinas FIRtro. Se establecerán conexiones bidireccionales en cada extremo.
+
+También es posible correr Jacktrip en una máquina sin JACK, el audio será derivado al "default sound system" del sistema.
 
 **ALERTA**:la versión actual de JackTrip en Linux Debian/Ubuntu hace que el extremo cliente se autoconecte a system:playback_X, esto peligroso en FIRtro ya que ahí están las vías de los altavoces activos sin atenuación. SE RECOMIENDA instalar la última versión (https://github.com/jcacerec/jacktrip/archive/master.zip) y ejecutar jacktrip con la opción --nojackportsconnect . Será necesario disponer en nuestro sistema de los paquetes librtaudio-dev y qt4-default.
 
