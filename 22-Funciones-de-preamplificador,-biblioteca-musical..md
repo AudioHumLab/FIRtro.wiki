@@ -51,7 +51,7 @@ Futuros cambios (nuevos archivos o desaparición de archivos musicales) pueden s
 
 Es posible instalar en la máquina un tarjeta DVB-T para recibir las emisoras de radio de nuestra región. El software mplayer se ocupa de manejar la tarjeta. Ver la **Guía de instalación mplayer CD DVB**.
 
-FIRtro dispone del script `radio_channel.py` para cambiar el canal sintonizado según los disponibles en `~/audio/radio`. El cambio de canal también puede ordenarse desde la web de control o con un mando a distancia IR.
+FIRtro dispone de comandos para cambiar el canal sintonizado según los disponibles en `~/audio/radio`. El cambio de canal también puede ordenarse desde la web de control o con un mando a distancia IR.
 
 # Audio por la LAN.
 
