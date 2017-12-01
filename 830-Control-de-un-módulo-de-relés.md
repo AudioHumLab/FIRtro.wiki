@@ -21,6 +21,10 @@ Lo podemos controlar con el script **`~/bin_custom/reles.py`**.
 
 El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/tosr0x) publicado [aquí](https://github.com/amorphic/tosr0x). El controlador `tosr0x.py` ya está incluido en `~/bin_custom`.
 
+Es necesario disponer del módulo `pyserial` de Python:
+
+    sudo pip install pyserial
+
 Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
 
     sudo usermod -G dialout -a <username>
