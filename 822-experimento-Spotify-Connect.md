@@ -164,3 +164,7 @@ El archivo `/home/firtro/.asoundrc` sería como el de arriba, pero apuntando hac
         }
     ...
 
+El routing de audio de Spotify sería:
+
+    librespot > alsa > alsa2jack_plugin > jack ---> FIRtro
+
