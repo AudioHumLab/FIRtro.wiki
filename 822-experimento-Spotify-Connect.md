@@ -1,8 +1,10 @@
 # Introducción
 
-En general, una máquina FIRtro de cierta capacidad es capaz de implementar un cliente Spotify internamente, pero si se trata de un FIRtro con una CPU modesta (por ejemplo una RPI), es interesante que el proceso reproductor de Spotify resida en otra máquina.
+En general, una máquina FIRtro de cierta capacidad es capaz de implementar un cliente Spotify internamente, pero si se trata de un FIRtro con una CPU modesta (por ejemplo una RPI 2), es interesante que el proceso reproductor de Spotify resida en otra máquina.
 
-# Spotify Connect en un mini ordenador dedicado
+Al final en el apartado 2 veremos también como incorporar el reproductor Spotify Connect en un FIRtro blackbox.
+
+# 1. Spotify Connect en un mini ordenador dedicado
 
 El proyecto consiste en dedicar un mini ordenador por ejemplo una Raspberry Pi a la reproducción de Spotify.
 
@@ -26,6 +28,7 @@ Y el routing en el receptor será el inverso, en concreto en un FIRtro será as�
 **NOTA:**
 
 En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibir en varios receptores conectados a nuestra LAN. También es posible usar zita-njbridge en modo uno-a-uno, ver la man de ayuda.
+
 
 ## Configuración en el emisor
 
@@ -136,3 +139,28 @@ En el caso de ser un receptor FIRtro (branch testing), bastará con:
         xo:         lp
         lirc_event: 
         resampled:  no
+
+# 2. Spotify Connect en un FIRtro
+
+Si la capacidad de CPU lo permite, podemos hacer correr el proceso `librespot` en la máquina firtro. Por ejemplo con un script `/home/firtro/bin_custom/spoconn.sh`:
+
+```
+#!/bin/bash
+killall librespot
+sleep 3
+# Se debe tener .asoundrc con el plugin de Jack para que las aplicaiones Alsa aparezcan en Jack
+# Arranca librespot (reproductor de spotify connect) sobre Alsa (jack plugin)
+/usr/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
+```
+
+El archivo `/home/firtro/.asoundrc` sería como el de arriba, pero apuntando hacia los puertos de FIRtro:
+
+    ...
+    pcm.rawjack {
+        type jack
+        playback_ports {
+            0 brutefir:input-0
+            1 brutefir:input-1
+        }
+    ...
+
