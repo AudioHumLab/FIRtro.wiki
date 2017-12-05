@@ -1,4 +1,8 @@
-# Proyecto: Spotify Connect
+# Introducción
+
+En general, una máquina FIRtro de cierta capacidad es capaz de implementar un cliente Spotify internamente, pero si se trata de un FIRtro con una CPU modesta (por ejemplo una RPI), es interesante que el proceso reproductor de Spotify resida en otra máquina.
+
+# Spotify Connect en un mini ordenador dedicado
 
 El proyecto consiste en dedicar un mini ordenador por ejemplo una Raspberry Pi a la reproducción de Spotify.
 
@@ -18,6 +22,7 @@ El routing de audio en este proyecto será en el emisor:
 Y el routing en el receptor será el inverso, en concreto en un FIRtro será así:
 
     LAN > zitan2j > jack ---> FIRtro
+
 
 ## Configuración en el emisor
 
