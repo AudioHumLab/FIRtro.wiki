@@ -142,7 +142,7 @@ En el caso de ser un receptor FIRtro (branch testing), bastará con:
 
 # 2. Spotify Connect en un FIRtro
 
-Si la capacidad de CPU lo permite, podemos hacer correr el proceso `librespot` en la máquina firtro. Por ejemplo con un script `/home/firtro/bin_custom/spoconn.sh`:
+Si la capacidad de CPU lo permite, podemos hacer correr el proceso `librespot` en la máquina FIRtro. Por ejemplo con un script `/home/firtro/bin_custom/spoconn.sh`:
 
 ```
 #!/bin/bash
