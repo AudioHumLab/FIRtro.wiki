@@ -23,6 +23,9 @@ Y el routing en el receptor será el inverso, en concreto en un FIRtro será as�
 
     LAN > zitan2j > jack ---> FIRtro
 
+**NOTA:**
+
+En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibir en varios receptores conectados a nuestra LAN. También es posible usar zita-njbridge en modo uno-a-uno, ver la man de ayuda.
 
 ## Configuración en el emisor
 
