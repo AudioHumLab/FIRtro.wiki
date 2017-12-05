@@ -88,7 +88,7 @@ En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibi
 
         # Arranca 'librespot' (reproductor Spotify Connect) 
         # sobre el backend Alsa (que aparecerá en Jack)
-        /usr/bin/librespot --name $(hostname) --backend alsa --bitrate 320 --disable-audio-cache &
+        /usr/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
 
 
 5)  Para autoarranque al encendido, podemos ponerlo en `/etc/rc.local`:
