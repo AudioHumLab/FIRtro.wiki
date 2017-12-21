@@ -567,7 +567,7 @@ Ejemplo de montaje:
 
     sudo nano /etc/fstab
 
-        //192.168.1.90/media/music /mnt/nas_music cifs credentials=/root/.smbpasswd,sec=ntlm 0 0    
+        //192.168.1.90/media/music /mnt/nas_music cifs _netdev,credentials=/root/.smbpasswd,sec=ntlm,noperm 0 0    
 
 Las credenciales las guardamos en /root para ello debemos emular ser root (el administrador):
 
