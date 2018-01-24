@@ -1,21 +1,24 @@
 # Comentarios sobre la cadena de ganancias y el nivelado de vías.
 
-Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a `~/custom/brutefir.ini` y a `~/lspk/miAltavoz/brutefir_config`. 
+Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a `~/custom/brutefir.ini` y a `~/lspk/miAltavoz/44100/brutefir_config`. 
 
 Son numerosos los posibles puntos de ajuste de ganacia a nivel de vía:
 
-1. La ganacia de cada filtro FIR (`coeff`)
-2. La de cada salida o vía de Brutefir (`filter`)
-3. La de cada canal de la tarjeta de sonido (`alsamixer`) (*)
+1. La ganacia de cada filtro FIR (cargado en cada declaración `coeff`)
+2. La ganancia de cada etapa 'filter' de Brutefir (etapas de convolución usadas para xover o para drc)
+
+   IMPORTANTE: La salida de Brutefir no deberá exceder los 0 dBFS
+
+3. La atenuación de cada canal de la tarjeta de sonido (`alsamixer`) (*)
 4. Atenuadores fijos de linea antes del amplificador de cada vía.
 5. La propia ganancia del amplificador de la vía.
 6. Posible “lpad” antes de un tweeter.
 7. La sensibilidad del propio driver.
 8. La ganancia in room de un altavoz de graves (la influencia del espacio de radiación pared (2pi) +6dB, pared y suelo (pi) +12dB, o rincón (pi/2) +18dB.
 
-Cuando diseñamos el firtro FIR de corte de una vía tomamos nota de la ganancia del firtro y la incorporamos en la sección `coeff` de Brutefir que carga dicho filtro, de manera que la convolución resulte en ganancia unitaria, ver comentarios más abajo.
+Cuando diseñamos el firtro FIR de corte de una vía con DSD tomamos nota de la ganancia relativa de cada firtro y la incorporamos en la sección `coeff` de Brutefir que cargará dicho filtro, de manera que la convolución resulte equilibrada, ver comentarios más abajo.
 
-Se recomienda que las salidas de Brutefir “vean” una ganacia SPL similar en todas las vías conectadas, es más que esta homogeneidad sea vista desde la propia tarjeta de sonido, dejando en ésta todos los canales a 0 dB para tener la mejor S/N posible de los DAC (*).
+Lo ideal sería que las salidas de Brutefir “vean” una ganacia SPL similar en todas las vías conectadas, es más que esta homogeneidad sea vista desde la propia tarjeta de sonido, dejando en ésta todos los canales a 0 dB para tener la mejor S/N posible de los DAC (*).
 
 ### (*) IMPORTANTE el ajuste del mixer de la tarjeta de sonido
 Ver [aqui](https://github.com/AudioHumLab/FIRtro/wiki/17-Herramientas-y-troubleshooting-(II)-ALSA) para revisar el mixer de las tarjetas.
@@ -51,14 +54,14 @@ También podemos usar ganancias de los DAC distintas de 0 dB, las podemos defini
 
 # Comentarios sobre la ganacia de los FIR diseñados
 
-En cuanto a los pcm de filtros FIR de cruce de vía (también los FIR de drc), éstos tienen una ganancia intrínseca que puede diferir de ser  unitaria, dependiendo de cómo se hayan confeccionado. DSD proporciona ese valor. Ese valor debe trasladarse al parámetro `attenuation` de cada `coeff` declarado en `brutefir_config`, al objeto de que la convolución de ese `coeff` con la señal resulte de ganancia unitaria.
+En cuanto a los pcm de filtros FIR de cruce de vía (también los FIR de drc), éstos tienen una ganancia intrínseca que pudiera ser positiva, dependiendo de cómo se hayan confeccionado, incurriendo entonces en clipping digital a la salida del convolver si no se atenúa de forma controlada. DSD proporciona un valor de ganacia para cada filtro calculado. Ese valor debe trasladarse al parámetro `attenuation` de cada `coeff` declarado en `brutefir_config`, al objeto de que la convolución de ese `coeff` con la señal no resulte en una **salida > 0 dBFS**.
 
 Podemos reflejar ese valor en un archivo .INI acompañando a cada archivo .PCM de filtrado para que la herramienta brutefir_config.py confeccione el archivo de configuración de brutefir automáticamente. Ejemplo:
 
     lspk/miAltavoz/44100/lp-hi.pcm 
-    lspk/miAltavoz/44100/**lp-hi.ini** 
-        **[miscel] **     
-        **gain =  -9.8** 
+    lspk/miAltavoz/44100/lp-hi.ini
+        [miscel]
+        gain =  -9.8 
 
 Esto se refleja en brutefir_config:
 
