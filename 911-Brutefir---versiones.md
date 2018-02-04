@@ -41,3 +41,55 @@ Todas las pruebas se han realizado sobre una misma configuración de 3 vias + dr
            "S24_LE").
          * Refreshed JACK I/O module to make up to date with current API
            versions.
+
+
+## Compilar Brutefir
+
+#### Instalar las herramientas necesarias (siendo root)
+
+    $ sudo apt-get install build-essential flex libasound2-dev libjack-jackd2-dev libfftw3-dev
+
+Nota: Si usásemos jackd1 (version 0.xxx.xxx) habría que averigüar la libjack adecuada
+
+#### Crear un directorio de compilación, por ejemplo
+
+    $ mkdir ~/tmp
+    $ cd tmp
+
+#### Bajar el archivo del código de la versión vigente de Brutefir:
+
+El enlace está en: http://www.ludd.luth.se/~torger/brutefir.html#download
+
+Para ver el nombre del archivo a descargar:
+
+    $ curl -s  http://www.ludd.luth.se/~torger/brutefir.html | grep "tar.gz"
+    You are free to <a href="files/brutefir-1.0m.tar.gz">download version
+
+Entonces lo descargaremos así:
+
+    $ wget http://www.ludd.luth.se/~torger/files/brutefir-1.0m.tar.gz
+    $ tar -xvzf brutefir-1.0m.tar.gz
+
+#### Compilar:
+
+    $ cd brutefir-1.0m
+    $ make
+
+Esto tarda un poco ...
+
+#### Instalar en el sistema (siendo root)
+
+    $ sudo make install
+
+El resultado será:
+
+    install -d /usr/local/bin /usr/local/lib/brutefir
+    install brutefir /usr/local/bin
+    install cli.bflogic eq.bflogic file.bfio alsa.bfio oss.bfio jack.bfio /usr/local/lib/brutefir
+    
+#### Finalmente podemos borrar el directorio ~/tmp
+
+    $ cd ~
+    $ rm -r ~/tmp
+
+
