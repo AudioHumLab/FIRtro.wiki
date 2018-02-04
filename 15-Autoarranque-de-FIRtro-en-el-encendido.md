@@ -130,25 +130,25 @@ Es posible rearrancar (o iniciar) FIRtro manualmente abriendo un terminal y ejec
 
 ### Uso de FIRtro desde otros usuarios: ajustes adicionales 
 
-Para ejecución de FIRtro por parte de otro `USUARIO` distinto de `firtro`:
+Para ejecución de FIRtro por parte de otro `$USER` distinto de `firtro`:
 
-1) Añadimos el directorio de scripts de FIRtro al PATH del usuario editando el archivo `/home/USUARIO/.bashrc`:
+1) Añadimos el directorio de scripts de FIRtro al PATH del usuario editando el archivo `/home/$USER/.bashrc`:
 
         ...
         export PATH=$PATH:/home/firtro/bin:/home/firtro/bin_custom 
 
 2) Hacer un enlace a los archivos de configuración de MPLAYER:
 
-        mkdir -p /home/USUARIO/.mplayer
-        ln -s /home/firtro/.mplayer/config        /home/USUARIO/.mplayer/
-        ln -s /home/firtro/.mplayer/channels.conf /home/USUARIO/.mplayer/
+        mkdir -p /home/$USER/.mplayer
+        ln -s /home/firtro/.mplayer/config        /home/$USER/.mplayer/
+        ln -s /home/firtro/.mplayer/channels.conf /home/$USER/.mplayer/
 
-3) Preparar el directorio interno de MPD y tener una copia de `.mpdconf` modificada para que `USUARIO` pueda ejecutar el servidor de música MPD.
+3) Preparar el directorio interno de MPD y tener una copia de `.mpdconf` modificada para que `$USER` pueda ejecutar el servidor de música MPD.
 
-        mkdir -p /home/USARIO/.config/mpd/playlists
-        cp /home/firtro/.mpdconf /home/USARIO/
-        sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
+        mkdir -p /home/$USER/.config/mpd/playlists
+        cp /home/firtro/.mpdconf /home/$USER/
+        sed -i -e 's/home\/firtro/home\/'$USER'/g' /home/$USER/.mpdconf
 
 4) Copiar el archivo de configuración básica de Brutefir para ejecutar FIRtro:
 
-        cp /home/firtro/.brutefir_defaults /home/USUARIO/
+        cp /home/firtro/.brutefir_defaults /home/$USER/
