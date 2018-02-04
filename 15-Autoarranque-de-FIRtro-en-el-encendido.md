@@ -130,7 +130,7 @@ Es posible rearrancar (o iniciar) FIRtro manualmente abriendo un terminal y ejec
 
 ### Uso de FIRtro desde otros usuarios: ajustes adicionales 
 
-Para ejecución de FIRtro por parte de otro `$USER` distinto de `firtro`:
+Para ejecución de FIRtro por parte de otro `USER` distinto de `firtro`:
 
 1) Añadimos el directorio de scripts de FIRtro al PATH del usuario editando el archivo `/home/$USER/.bashrc`:
 
@@ -143,7 +143,7 @@ Para ejecución de FIRtro por parte de otro `$USER` distinto de `firtro`:
         ln -s /home/firtro/.mplayer/config        /home/$USER/.mplayer/
         ln -s /home/firtro/.mplayer/channels.conf /home/$USER/.mplayer/
 
-3) Preparar el directorio interno de MPD y tener una copia de `.mpdconf` modificada para que `$USER` pueda ejecutar el servidor de música MPD.
+3) Preparar el directorio interno de MPD y tener una copia de `.mpdconf` modificada para que `USER` pueda ejecutar el servidor de música MPD.
 
         mkdir -p /home/$USER/.config/mpd/playlists
         cp /home/firtro/.mpdconf /home/$USER/
@@ -153,6 +153,14 @@ Para ejecución de FIRtro por parte de otro `$USER` distinto de `firtro`:
 
         cp /home/firtro/.brutefir_defaults /home/$USER/
 
-5) Preparamos un directorio temporal
+5) Incluimos a 'USER' en los grupos de usuarios adecuados incluido 'firtro'
+
+        sudo usermod -a -G cdrom,audio,video,plugdev,firtro $USER
+
+6) Permitimos al grupo 'firtro' la escritura de los archivos de configuracion de /home/firtro/audio/ 
+
+        sudo chmod 664 /home/firtro/audio/*
+
+7) Y preparamos un directorio temporal accesorio
 
         mkdir /home/$USER/tmp
