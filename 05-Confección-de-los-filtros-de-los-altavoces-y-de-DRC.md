@@ -28,7 +28,27 @@ FIRtro ofrece una utilidad para importar dicho .txt de paramétricos, que será 
 
 Si se desea, REW también proporciona la IR (impulse response) equivalente a dichos paramétricos de corrección de sala, en formato (.wav). 
 
-Esta última IR es en definitiva un FIR que puede ser usado en FIRtro como filtro de DRC. DSD proporciona un script Octave para convertir la IR en formato .wav a formato .pcm  que será utilizable en el módulo Brutefir de FIRtro. Para la conversión, también podemos recurrir a `sox` (la navaja suiza de los formatos de audio).
+Esta última IR es en definitiva un FIR que puede ser usado en FIRtro como filtro de DRC. DSD proporciona un script Octave para convertir la IR en formato .wav a formato .pcm  que será utilizable en el módulo Brutefir de FIRtro. Para la conversión, también podemos recurrir a `sox` (la navaja suiza de los formatos de audio):
+
+    #   Comprobamos el formato del wav:
+    sox --info drc_L_REW.wav 
+    
+    Input File     : 'drc_L_REW.wav'
+    Channels       : 1
+    Sample Rate    : 44100
+    Precision      : 16-bit
+    Duration       : 00:00:02.97 = 131072 samples = 222.912 CDDA sectors
+    File Size      : 262k
+    Bit Rate       : 706k
+    Sample Encoding: 16-bit Signed Integer PCM
+
+    #   Convertimos usando la extensión f32 reconocida
+    #   por SoX no son necesarios más parámetros
+    sox    drc_L_REW.wav      drc_L_REW.f32
+    
+    #   Renombramos a .pcm  que es lo típico en firtro
+    mv drc_L_REW.f32 drc_L_REW.pcm
+
 
 ## Traslado de los filtros confeccionados a la máquina FIRtro.
 
