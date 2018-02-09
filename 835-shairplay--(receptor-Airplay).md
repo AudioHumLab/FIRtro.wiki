@@ -59,7 +59,7 @@ Editamos  `~/audio/config`
 
     ; Shairport - Opcional
     load_shairport = True
-    shairport_path = /path/to/shairport
+    shairport_path = /path/to/shairport_o_shairport-sync
     shairport_options = -d -a FIRtro -o alsa -- -d jack
 
 Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, editando `/home/usuarioQueEjecutaFIRtro/.asoundrc`:
@@ -97,6 +97,5 @@ Editamos  `~/audio/config`
 
     ; Shairport - Opcional
     load_shairport = True
-    shairport_path = /path/to/shairport
+    shairport_path = /path/to/shairport_o_shairport-sync
     shairport_options = -d -a FIRtro -o pulse
-
