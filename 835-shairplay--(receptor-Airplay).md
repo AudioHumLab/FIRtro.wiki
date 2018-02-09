@@ -8,7 +8,7 @@ Se necesita el servicio de Apple "avahi", herramientas de conectividad SSL y plu
 
     sudo apt-get install avahi-daemon libavahi-client-dev libssl-dev libasound2-plugins
 
-Descargamos [shairport](https://github.com/abrasive/shairport) y lo compilamos:
+Descargamos **[shairport](https://github.com/abrasive/shairport)** y lo compilamos:
 
     # lo siguiente se ejecutará desde un usuarioX con privilegios sudo:
     mk dir ~/tmp
@@ -25,34 +25,41 @@ Descargamos [shairport](https://github.com/abrasive/shairport) y lo compilamos:
     # desde el terminal del usuarioX podemos borrar la descarga de shairport
     rm -r -f ~/tmp/shairport*
 
-### Instalación alternativa
+Hay una versión mejorada llamada **[shairport-sync](https://github.com/mikebrady/shairport-sync)**.
+
+### Instalación alternativa desde los paquetes Debian
 
 Algunas distribucions de Linux como Debian scratch (testing) o Ubuntu 16.04 ya incluyen el paquete shairport y/o el más reciente shairport-sync:
 
-    aptitude search shairport
-    p   libshairport-dev        - emulates an AirPort Express (development files)          
-    p   libshairport2           - emulates an AirPort Express (shared library)             
-    p   shairport-sync          - AirPlay audio player                                     
+    $ apt list shairport*
+    Listing... Done
+    shairport-sync/stable,now 2.8.6-1 armhf                                   
 
-Si optamos por instalarlo, debemos desactivar el servicio (demonio) que se instala por defecto, ya que deseamos ejecuar shairport en la sesión del usuario que ejecuta FIRtro, al objeto de que shairport dirija el audio al servidor de audio propio de la sesión.
+Podemos instalarlo:
+
+    sudo apt install shairport-sync
+
+#### IMPORTANTE:
+
+Si optamos por instalarlo desde los paquetes Debian, debemos desactivar el servicio (demonio) que se instala por defecto, ya que deseamos ejecuar shairport en la sesión del usuario que ejecuta FIRtro, al objeto de que shairport dirija el audio al servidor de audio propio de la sesión.
 
     sudo service shairport-sync stop
     sudo update-rc.d shairport-sync remove
     sudo systemctl disable shairport-sync.service # para máquinas con systemd
 
-## Configuración 
+## Configuración en FIRtro
 
 ### FIRtro sin Pulseaudio (*black box*)
 
 El audio recibido se encamina al plugin *jack* de ALSA, ya que shairport solo dispone de drivers de salida con Alsa, con Pulseaudio y con 'pipes'. El routing de audio será:
 
-[iOS/Mac Device] --(( WiFi Airplay protocol ))-- [FIRtro machine: shairport ---> alsa ---> jack]
+    iOS/Mac -->> WiFi -->> FIRtro: shairport -> alsa -> jack
 
 Editamos  `~/audio/config`
 
     ; Shairport - Opcional
     load_shairport = True
-    shairport_path = /home/firtro/bin_custom/shairport
+    shairport_path = /path/to/shairport
     shairport_options = -d -a FIRtro -o alsa -- -d jack
 
 Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, editando `/home/usuarioQueEjecutaFIRtro/.asoundrc`:
@@ -84,13 +91,12 @@ Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, 
 
 El audio recibido se encamina a Pulseaudio como cualquier otra fuente de audio del sistema de escritorio. El routing de audio será:
 
-[iOS/Mac Device] --(( WiFi Airplay protocol ))-- [FIRtro machine: shairport ---> pulseaudio ---> jack]
+    iOS/Mac -->> WiFi -->> FIRtro: shairport -> pulseaudio -> jack
 
 Editamos  `~/audio/config`
 
     ; Shairport - Opcional
     load_shairport = True
-    shairport_path = /home/firtro/bin_custom/shairport
+    shairport_path = /path/to/shairport
     shairport_options = -d -a FIRtro -o pulse
-
 
