@@ -142,15 +142,20 @@ En el caso de ser un receptor FIRtro (branch testing), bastará con:
 
 # 2. Spotify Connect en un FIRtro
 
-Si la capacidad de CPU lo permite, podemos hacer correr el proceso `librespot` en la máquina FIRtro. Por ejemplo con un script `/home/firtro/bin_custom/spoconn.sh`:
+Si la capacidad de CPU lo permite, podemos hacer correr el proceso `librespot` en la máquina FIRtro. Por ejemplo con un script `/home/firtro/bin_custom/librespot_alsa.sh`:
 
 ```
 #!/bin/bash
 killall librespot
 sleep 3
+
+# ALSA:
 # Se debe tener .asoundrc con el plugin de Jack para que las aplicaiones Alsa aparezcan en Jack
 # Arranca librespot (reproductor de spotify connect) sobre Alsa (jack plugin)
 /usr/local/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
+
+# PULSEAUDIO: NO FUNCIONA, quizás pq no se ha compilado con el backend pulseaudio :-/
+# /usr/local/bin/librespot --name $(hostname) --backend pulseaudio --bitrate 320 --disable-audio-cache &
 ```
 
 El archivo `/home/firtro/.asoundrc` sería como el de arriba, pero apuntando hacia los puertos de FIRtro:
