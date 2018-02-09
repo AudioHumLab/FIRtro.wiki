@@ -32,7 +32,7 @@ En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibi
 
 ## Configuración en el emisor
 
-1. Instalar `librespot` en `/usr/bin/`. El binario se puede obtener precompilado para Raspberry Pi en [https://github.com/dtcooper/raspotify](https://github.com/dtcooper/raspotify). El original está en [https://github.com/plietar/librespot](https://github.com/plietar/librespot).
+1. Instalar `librespot` en `/usr/local/bin/`. El binario se puede obtener precompilado para Raspberry Pi en [https://github.com/dtcooper/raspotify](https://github.com/dtcooper/raspotify). El original está en [https://github.com/plietar/librespot](https://github.com/plietar/librespot).
 
 2. Paquetes a instalar: `jackd zita-njbridge libasound2 libasound2-plugins`
 
@@ -91,7 +91,7 @@ En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibi
 
         # Arranca 'librespot' (reproductor Spotify Connect) 
         # sobre el backend Alsa (que aparecerá en Jack)
-        /usr/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
+        /usr/local/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
 
 
 5)  Para autoarranque al encendido, podemos ponerlo en `/etc/rc.local`:
@@ -150,7 +150,7 @@ killall librespot
 sleep 3
 # Se debe tener .asoundrc con el plugin de Jack para que las aplicaiones Alsa aparezcan en Jack
 # Arranca librespot (reproductor de spotify connect) sobre Alsa (jack plugin)
-/usr/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
+/usr/local/bin/librespot --name $(hostname) --backend alsa --device jack --bitrate 320 --disable-audio-cache &
 ```
 
 El archivo `/home/firtro/.asoundrc` sería como el de arriba, pero apuntando hacia los puertos de FIRtro:
