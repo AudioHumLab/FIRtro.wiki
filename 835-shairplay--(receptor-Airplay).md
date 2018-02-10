@@ -19,8 +19,8 @@ Descargamos **[shairport](https://github.com/abrasive/shairport)** y lo compilam
     ./configure    # estar atento a los avisos
     make
 
-    # si todo ha ido bien, desde un terminal del usuario firtro copiamos el ejecutable:
-    cp /home/usuarioX/tmp/shairport-master/shairport /home/firtro/bin_custom/shairport
+    # si todo ha ido bien, desde un terminal del usuario firtro copiamos el ejecutable en el sistema:
+    cp /home/usuarioX/tmp/shairport-master/shairport /usr/local/bin/
 
     # desde el terminal del usuarioX podemos borrar la descarga de shairport
     rm -r -f ~/tmp/shairport*
@@ -57,9 +57,9 @@ El audio recibido se encamina al plugin *jack* de ALSA, ya que shairport solo di
 
 Editamos  `~/audio/config`
 
-    ; Shairport - Opcional
+    ; SHAIRPORT
     load_shairport = True
-    shairport_path = /path/to/shairport_o_shairport-sync
+    shairport_path = /usr/local/bin/shairport (o 'shairport-sync')
     shairport_options = -a FIRtro -o alsa -- -d jack
 
 Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, editando `/home/usuarioQueEjecutaFIRtro/.asoundrc`:
@@ -67,7 +67,7 @@ Habilitamos el plugin de ALSA indicando el puerto de JACK al que se conectará, 
     pcm.rawjack {
         type jack
         playback_ports {
-            0 ecasound:in_1  # (i) o brutefir:input-0/1 si no usamos Ecasound
+            0 ecasound:in_1  # (i) o brutefir si no usamos ecasound
             1 ecasound:in_2
         }
         capture_ports {
@@ -95,7 +95,7 @@ El audio recibido se encamina a Pulseaudio como cualquier otra fuente de audio d
 
 Editamos  `~/audio/config`
 
-    ; Shairport - Opcional
+    ; SHAIRPORT
     load_shairport = True
-    shairport_path = /path/to/shairport_o_shairport-sync
-    shairport_options = -a FIRtro -o pulse (OjO en shairport-sync es '-o pa')
+    shairport_path = /usr/local/bin/shairport (o 'shairport-sync')
+    shairport_options = -a FIRtro -o pulse    (OjO en shairport-sync usar '-o pa')
