@@ -63,6 +63,12 @@ Editamos  /Users/miusuario/.octaverc para que cargue signal al arranque:
 
     pkg load signal
 
+## Octave en Windows
+
+TO DO
+
+Creo que hay un paquete instalable en Sourceforge.
+
 # Instalación de DSD
 
 Consultar https://github.com/rripio/DSD/blob/master/doc/octave-install_es.pdf
@@ -92,4 +98,3 @@ En mi instalación, prefiero no activar gnuplot porque las lineas de las gráfic
 
 
 Ya.
-
