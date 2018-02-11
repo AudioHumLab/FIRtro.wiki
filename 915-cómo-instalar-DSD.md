@@ -1,0 +1,95 @@
+DSD necesita el lenguage de programación científico Octave.
+
+## Octave en Linux
+
+Paquetes a instalar, mediante apt en Debian:
+
+    sudo apt install octave octave-signal octave-statistics octave-plot
+
+## Octave en Mac OS
+
+Instalar XCode desde la Apple store
+
+Instalar las “XCode command line tools” de Apple
+    xcode-select --install
+
+Nos apoyamos en Homebrew, que es un gestor de paquetes de sw libre para MacOS.
+
+Instalar homebrew según se indica aquí:
+
+    https://brew.sh/
+
+Activar los paquetes científicos en Homebrew:
+
+    brew tap homebrew/science
+
+Instalar Aquaterm para MacOS (necesario para el uso que hace DSD de gnuplot)
+
+    http://sourceforge.net/projects/aquaterm/
+
+Instalar gnuplot (necesario para Octave)
+
+    brew install --build-from-source --with-aquaterm gnuplot
+
+Instalamos Octave:
+
+    brew install --build-from-source octave
+
+_brew cask install gfortran (esto creo que no es necesario)_
+
+Como hay que instalar y compilar paquetes dentro de Octave, comprobamos las Dependencies del sistema Octave  e instalaremos lo que nos pudiera faltar para hacer builds:
+
+    brew info octave
+    … … … 
+    ==> Dependencies
+    Build: automake , autoconf , gnu-sed ✔, pkg-config ✔
+    … … … 
+
+Vemos que nos faltan dos, los instalamos:
+
+    brew install automake autoconf
+
+Luego necesitaremos dos packages de Octave-Forge: Signal y Control. Nos bajamos los tar*, y estando en Octave, los instalamos:
+
+    octave: > pkg install /path/to/Downloads/control-3.0.0.tar
+    octave: > pkg install /path/to/Downloads/signal-1.3.2.tar
+
+* OjO también es posible bajarlos e instalarlos automágicamente:
+
+    octave: > pkg install -forge control
+    octave: > pkg install -forge signal
+
+Editamos  /Users/miusuario/.octaverc para que cargue signal al arranque:
+
+    pkg load signal
+
+# Instalación de DSD
+
+Consultar https://github.com/rripio/DSD/blob/master/doc/octave-install_es.pdf
+
+En resumen, descargamos en nuestra carpeta home de trabajo el zip del paquete DSD. Se descomprimirá en su propia carpeta.
+ 
+    wget https://github.com/rripio/DSD/archive/master.zip
+    unzip master.zip
+    rm master.zip
+    mv DSD-master DSD
+
+Entramos en Octave y ordenamos lo siguiente para que reconozca los scripts de DSD:
+
+    octave: > addpath ('/home/usuario/DSD')
+    octave: > savepath
+    octave: > exit
+
+Editamos el archivo /home/usuario/.octaverc para añadir lo siguiente:
+
+    warning off Octave:possible-matlab-short-circuit-operator;
+    more on;
+    graphics_toolkit ('gnuplot');
+
+NOTAS:
+Para usar gnuplot en Octave + MacOS se necesita Aquaterm (Sourceforge).
+En mi instalación, prefiero no activar gnuplot porque las lineas de las gráficas se pintan demasiado finas.
+
+
+Ya.
+
