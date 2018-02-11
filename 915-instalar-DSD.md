@@ -11,6 +11,7 @@ Paquetes a instalar, mediante apt en Debian:
 Instalar XCode desde la Apple store
 
 Instalar las “XCode command line tools” de Apple
+
     xcode-select --install
 
 Nos apoyamos en Homebrew, que es un gestor de paquetes de sw libre para MacOS.
@@ -49,12 +50,12 @@ Vemos que nos faltan dos, los instalamos:
 
     brew install automake autoconf
 
-Luego necesitaremos dos packages de Octave-Forge: Signal y Control. Nos bajamos los tar*, y estando en Octave, los instalamos:
+Luego necesitaremos dos packages de Octave-Forge: Signal y Control. Nos bajamos los tar, y estando en Octave, los instalamos:
 
     octave: > pkg install /path/to/Downloads/control-3.0.0.tar
     octave: > pkg install /path/to/Downloads/signal-1.3.2.tar
 
-* OjO también es posible bajarlos e instalarlos automágicamente:
+OjO también es posible bajarlos e instalarlos automágicamente:
 
     octave: > pkg install -forge control
     octave: > pkg install -forge signal
