@@ -60,7 +60,7 @@ OjO también es posible bajarlos e instalarlos automágicamente:
     octave: > pkg install -forge control
     octave: > pkg install -forge signal
 
-Editamos  /Users/miusuario/.octaverc para que cargue signal al arranque:
+Editamos `/Users/miusuario/.octaverc` para que cargue signal al arranque:
 
     pkg load signal
 
@@ -87,7 +87,7 @@ Entramos en Octave y ordenamos lo siguiente para que reconozca los scripts de DS
     octave: > savepath
     octave: > exit
 
-Editamos el archivo /home/usuario/.octaverc para añadir lo siguiente:
+Editamos el archivo `/home/usuario/.octaverc` para añadir lo siguiente:
 
     warning off Octave:possible-matlab-short-circuit-operator;
     more on;
