@@ -20,6 +20,10 @@ También podemos considerar algunas herramientas para confección de filtros:
 
 DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. **DSD ecualiza la respuesta del altavoz de forma automática a partir de una medida cuasi anecoica**.
 
+Sitio web de DSD https://github.com/rripio/DSD
+
+Una ayuda para su instalación: https://github.com/AudioHumLab/FIRtro/wiki/915-instalar-DSD
+
 ## Room EQ Wizard
 
 REW proporciona un archivo de filtros paramétricos de corrección de sala en formato .txt. 
