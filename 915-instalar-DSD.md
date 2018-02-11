@@ -83,9 +83,14 @@ En resumen, descargamos en nuestra carpeta home de trabajo el zip del paquete DS
 
 Entramos en Octave y ordenamos lo siguiente para que reconozca los scripts de DSD:
 
+    firtro@firtro:~$ octave
+    GNU Octave, version 4.2.1
+    Copyright (C) 2017 John W. Eaton and others.
+    ... .. .
     octave: > addpath ('/home/usuario/DSD')
     octave: > savepath
     octave: > exit
+    firtro@firtro:~$ _
 
 Editamos el archivo `/home/usuario/.octaverc` para añadir lo siguiente:
 
