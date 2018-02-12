@@ -66,9 +66,9 @@ Editamos `/Users/miusuario/.octaverc` para que cargue signal al arranque:
 
 ## Octave en Windows
 
-TO DO
+https://www.gnu.org/software/octave/
 
-Creo que hay un paquete instalable en Sourceforge.
+https://sourceforge.net/projects/octave/
 
 # Instalación de DSD
 
