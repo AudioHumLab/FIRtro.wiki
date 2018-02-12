@@ -27,6 +27,14 @@ La elección de uno y otro queda a criterio del usuario.
 
 Los filtros IIR consumen mucha menos CPU entonces son interesantes si la potencia disponible de CPU es limitada.
 
+### Cambios al vuelo:
+
+Hay dos caminos para cambiar los filtros DRC al vuelo:
+
+* Comandos o botones de la web: Los FIR se pueden cambiar mediante comandos por ejemplo "control drc 1" o mediante los botones equivalentes de la web de control. Los IIR se pueden cambiar por comandos.
+
+* Funcionalidad [Presets](https://github.com/AudioHumLab/FIRtro/wiki/08-Presets-de-usuario): Los presets permiten definir si se usarán las etapas **`drc`** (FIR) o/y **`peq`** (IIR)
+
 ## DRC basado en FIR
 
 FIRtro gestiona una etapa de convolución de Brutefir que carga FIRs para DRC, alternando entre distintos juegos de filtros `.pcm` (coeff)
