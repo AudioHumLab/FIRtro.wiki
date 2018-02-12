@@ -12,7 +12,7 @@ En FIRtro, consideramos que estos ajustes forman parte del diseño integral de l
         system_eq = True
         room_gain = 3
         house_corner = 500
-        house_atten = 1
+        house_atten = 2
 
 
 Se entiende entonces que estas "room target curves" no han sido aplicadas a la hora de confeccionar los filtros para DRC.
