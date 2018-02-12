@@ -43,7 +43,7 @@ FIRtro gestiona una etapa de convolución en Brutefir que carga FIRs para DRC, p
 
 ## DRC basado en IIR (eq paramétrico 'peq')
 
-Alternativamente se puede dejar desactivada la etapa de DRC FIR de Brutefir
+Alternativamente se puede dejar sin efecto la etapa de DRC FIR de Brutefir
 
     filter "f_drc_L" {
     ...
