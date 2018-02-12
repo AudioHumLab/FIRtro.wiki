@@ -39,7 +39,7 @@ Hay dos caminos para cambiar los filtros DRC al vuelo:
 
 ## DRC basado en FIR
 
-FIRtro gestiona una etapa de convolución de Brutefir que carga FIRs para DRC, alternando entre distintos juegos de filtros `.pcm` (coeff)
+FIRtro gestiona una etapa de convolución en Brutefir que carga FIRs para DRC, pudiendo alternar entre distintos juegos de filtros `.pcm` (coeff)
 
 ## DRC basado en IIR (eq paramétrico 'peq')
 
