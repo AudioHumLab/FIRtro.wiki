@@ -10,14 +10,16 @@ En FIRtro, consideramos que estos ajustes forman parte del diseño integral de l
 
         [equalization]
         system_eq = True
-        room_gain = 6
+        room_gain = 3
         house_corner = 500
-        house_atten = 3
+        house_atten = 1
 
 
 Se entiende entonces que estas "room target curves" no han sido aplicadas a la hora de confeccionar los filtros para DRC.
 
 Es posible controlar su activación con el botón [SysEQ] o con el comando equivalente 'syseq', lo que permite una flexibilidad extra en la fases de evaluación del impacto psicoacústico de estas curvas en la sala.
+
+![SysEQ](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/SysEQ.png)
 
 # DRC (Digital Room Correction)
 
