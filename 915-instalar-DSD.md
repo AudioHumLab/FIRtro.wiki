@@ -1,4 +1,25 @@
-DSD necesita el lenguage de programación científico Octave.
+DSD necesita del lenguage de programación científico Octave. 
+
+En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa que para "ejecutar" DSD, en definitiva deberemos entrar en el entorno de Octave y usar alguno de los scripts de DSD, por ejemplo:
+
+    $ octave
+    GNU Octave, version 4.2.1
+    
+    octave:1> RRxof tw 44100 mp
+    
+    RRxof
+    RR Loudspeaker Crossover and Equalizer designer
+    (C) 2012 Roberto Ripio
+    Running from /Users/rafaelsanchez/DSD
+    GSFs =  44100
+    FSOutPrefix = mp-tw
+    Calculado en:1.4445 s
+    
+    octave:2> exit
+    
+    $ octave
+    
+![filtro](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/dsd%20ej1.png)
 
 ## Octave en Linux
 
