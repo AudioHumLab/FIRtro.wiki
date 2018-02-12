@@ -1,6 +1,6 @@
 # Ecualización del sistema (system eq)
 
-Podemos  aplicar curvas psicoacústicas, i.e. "room target curves", que son aconsejables para un sonido "in room". 
+Podemos  aplicar curvas psicoacústicas, i.e. "room target curves", que son aconsejables para la respuesta "in room".
 
 Estas curvas target consisten en una ganacia en graves (room gain), y un tramo de caida en agudos (house curve), como los target considerados en programas de EQ de sala como REW Room Eq Wizard.
 
