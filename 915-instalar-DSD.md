@@ -2,7 +2,7 @@ DSD necesita del lenguage de programación científico Octave.
 
 En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa que para "ejecutar" DSD, en definitiva deberemos entrar en el entorno de Octave y usar alguno de los scripts de DSD, por ejemplo:
 
-    firtro@firtro:~ $ octave
+    ~ $ octave
     GNU Octave, version 4.2.1
     
     octave:1> RRxof tw 44100 lp
@@ -17,7 +17,7 @@ En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa 
     
     octave:2> exit
     
-    firtro@firtro:~ $ 
+    ~ $ 
     
 ![filtro](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/dsd%20ej1.png)
 
