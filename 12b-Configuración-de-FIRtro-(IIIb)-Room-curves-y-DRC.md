@@ -24,7 +24,7 @@ En FIRtro, consideramos que estos ajustes forman parte del diseño integral de l
 
 Se entiende entonces que estas "room target curves" no han sido aplicadas a la hora de confeccionar los filtros para DRC.
 
-Se consideran estandar valores de room gain +6 dB y house att -3 dB, según el estudio de Brüel&Kjae de los años 70.
+Se consideran estandar valores de room gain +6 dB y house att -3 dB, según el estudio de Brüel&Kjaer de los años 70.
 
 Pero la curva idónea depende finalmente del tipo de altavoz y de la posición de escucha. En general, a menos importancia del campo semidifuso, menos caída en la "house curve": altavoces muy direccionales, habitación muy absorbente, escucha muy cercana... Y en general, a habitación más grande, menos ganancia en "room gain". 
 
