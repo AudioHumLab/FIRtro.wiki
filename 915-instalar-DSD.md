@@ -12,7 +12,7 @@ En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa 
     (C) 2012 Roberto Ripio
     Running from /Users/rafaelsanchez/DSD
     GSFs =  44100
-    FSOutPrefix = mp-wo
+    FSOutPrefix = lp-wo
     Calculado en:1.4445 s
     
     octave:2> exit
