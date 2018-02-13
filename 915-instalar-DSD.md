@@ -5,7 +5,7 @@ En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa 
     firtro@firtro:~ $ octave
     GNU Octave, version 4.2.1
     
-    octave:1> RRxof tw 44100 mp
+    octave:1> RRxof tw 44100 lp
     
     RRxof
     RR Loudspeaker Crossover and Equalizer designer
