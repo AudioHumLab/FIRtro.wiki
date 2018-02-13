@@ -5,14 +5,14 @@ En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa 
     ~ $ octave
     GNU Octave, version 4.2.1
     
-    octave:1> RRxof tw 44100 lp
+    octave:1> RRxof wo 44100 lp
     
     RRxof
     RR Loudspeaker Crossover and Equalizer designer
     (C) 2012 Roberto Ripio
     Running from /Users/rafaelsanchez/DSD
     GSFs =  44100
-    FSOutPrefix = mp-tw
+    FSOutPrefix = mp-wo
     Calculado en:1.4445 s
     
     octave:2> exit
