@@ -1,8 +1,15 @@
 # Ecualización del sistema (system eq)
 
-Podemos  aplicar curvas psicoacústicas, i.e. "room target curves", que son aconsejables para la respuesta "in room".
+## La estrategia de ecualización en FIRtro
 
-Estas curvas target consisten en una ganacia en graves (room gain), y un tramo de caida en agudos (house curve), como los target considerados en programas de EQ de sala como REW Room Eq Wizard.
+FIRtro propone un modelo de filtrado que ecualiza a plano y luego permite aplicar curvas target generales a posteriori. 
+
+Ello permite separar las diferentes fases: por un lado las irregularidades de la respuesta in room y por otro lado modelar un target psicoacústico general.
+
+Las curvas psicoacústicas se modelan separadas en dos tramos con parámetros ajustables: 
+
+* **House Curve**: caída de la respuesta hacia los agudos
+* **Room gain**: expectativa psicoacústica de que los graves van a sonar algo más llenos dentro de una habitación.
 
 En FIRtro, consideramos que estos ajustes forman parte del diseño integral de la caja dentro de la sala para la que se ha concebido, por tanto estos ajustes se pueden definir en el archivo:
 
@@ -16,6 +23,10 @@ En FIRtro, consideramos que estos ajustes forman parte del diseño integral de l
 
 
 Se entiende entonces que estas "room target curves" no han sido aplicadas a la hora de confeccionar los filtros para DRC.
+
+Se consideran estandar valores de room gain +6 dB y house att -3 dB, según el estudio de Brüel&Kjae de los años 70.
+
+La curva idónea 
 
 Es posible controlar su activación con el botón [SysEQ] o con el comando equivalente 'syseq', lo que permite una flexibilidad extra en la fases de evaluación del impacto psicoacústico de estas curvas en la sala.
 
