@@ -30,6 +30,10 @@ El usuario podrá afinar el alcance de la ecualización editando el correspondie
     % EF Equalization Filter: Avoid equalization of upper range           
     EFBassOnly=false;
 
+    % TW Transition window: Schroeder range
+    TWSchroeder=200;        % End of modal range (Hz) (Schroeder freq.?)
+    TWIntervalSchroeder=1;  % octaves of progressive elimination of eq.
+
     % TR Target Response: Bass rolloff
     TRLowXoF=0;             % Target HP Butterworth xover freq
     %                        (use 0 for no crossover)
@@ -43,10 +47,6 @@ El usuario podrá afinar el alcance de la ecualización editando el correspondie
     TRRoomGain=false;       % Target Room Gain.
     TRR_gain=6;             % Ganancia en DC sobre la respuesta plana.
     TRDSS=false;            % Target Linkwitz DSS curve.
-
-    % TW Transition window: Schroeder range
-    TWSchroeder=200;        % End of modal range (Hz) (Schroeder freq.?)
-    TWIntervalSchroeder=1;  % octaves of progressive elimination of eq.
 
     % TW Transition window: EQ scope and limits
     TWLimitLowF1=20;        % Lím. absoluto de la eq (Low) < TWLimitLowF2
