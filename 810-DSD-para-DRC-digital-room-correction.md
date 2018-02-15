@@ -1,4 +1,4 @@
-Se dispone del script RRreq para generar un FIR de DRC a partir de una medida IR (impulso) tomada en el punto de escucha previsto. El formato del archivo del IR puede ser `.wav`, `.pir` (ARTA), `.pcm` (raw float) o `.txt` (raw text values). 
+Se dispone del script **`RRreq`** para generar un FIR de DRC a partir de una medida IR (impulso) tomada en el punto de escucha previsto. El formato del archivo del IR puede ser `.wav`, `.pir` (ARTA), `.pcm` (raw float) o `.txt` (raw text values). 
 
 El uso de DSD básicamente consiste en tomar una medida IR en punto de escucha, por ejemplo con ARTA guardamos `L.pir`. Luego lo procesamos en Octave con el script de DSD `RRreq`, y obtendremos un archivo `drc-L.pcm` que podremos cargar en la etapa del convolver Brutefir destinada al efecto.
 
