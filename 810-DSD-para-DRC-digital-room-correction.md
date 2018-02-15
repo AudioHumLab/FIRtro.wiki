@@ -1,7 +1,8 @@
-Se dispone del script RRreq para generar un FIR de DRC a partir de una medida IR (impulso) tomada en el punto de escucha previsto.
-El formato del archivo del IR puede ser .wav, .pir (ARTA), .pcm (raw float) o .txt (raw text values).
-Al igual que hicimos con script de corte y eq de vías, debemos elaborar un archivo de texto con los parámetros con que se calculará la ecualización.
-Ejemplo de archivo de parametrización .req para generar el FIR de DRC para un canal:
+Se dispone del script RRreq para generar un FIR de DRC a partir de una medida IR (impulso) tomada en el punto de escucha previsto. El formato del archivo del IR puede ser `.wav`, `.pir` (ARTA), `.pcm` (raw float) o `.txt` (raw text values). 
+
+El uso de DSD básicamente consiste en tomar una medida IR en punto de escucha, por ejemplo con ARTA guardamos `L.pir`. Luego lo procesamos en Octave con el script de DSD `RRreq`, y obtendremos un archivo `drc-L.pcm` que podremos cargar en la etapa del convolver Brutefir destinada al efecto.
+
+El usuario podrá afinar el alcance de la ecualización editando el correspondiente archivo `L.req` de parametrización del alcance de la EQ que aplicará el script `RRreq`. 
 
 ## Ejemplo de archivo de parametrización DRC de un canal 
 
