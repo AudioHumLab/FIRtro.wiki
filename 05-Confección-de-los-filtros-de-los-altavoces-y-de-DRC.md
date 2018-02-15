@@ -20,9 +20,15 @@ También podemos considerar algunas herramientas para confección de filtros:
 
 DSD proporciona FIRs en formato .pcm (raw pcm) utilizable por Brutefir. **DSD ecualiza la respuesta del altavoz de forma automática a partir de una medida cuasi anecoica**.
 
-Sitio web de DSD https://github.com/rripio/DSD
+Para el uso de DSD consultar la documentación del paquete en su sitio web https://github.com/rripio/DSD
 
-Una ayuda para su instalación: https://github.com/AudioHumLab/FIRtro/wiki/915-instalar-DSD
+Ayudas en esat Wiki:
+
+Instalación de DSD: https://github.com/AudioHumLab/FIRtro/wiki/915-instalar-DSD
+
+Uso del DSD para confeccionar filtros de xover y eq del altavoz: TO DO
+
+Uso del DSD para confeccionar filtros DRC: https://github.com/AudioHumLab/FIRtro/wiki/810-DSD-para-DRC-digital-room-correction
 
 ## Room EQ Wizard
 
