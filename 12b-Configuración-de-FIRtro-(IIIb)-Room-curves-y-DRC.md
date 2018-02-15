@@ -2,7 +2,7 @@
 
 ## La estrategia de ecualización en FIRtro
 
-FIRtro propone un modelo de filtrado que ecualiza a plano y luego permite aplicar curvas target generales a posteriori. 
+FIRtro propone un modelo de filtrado que ecualiza a plano y luego permite aplicar curvas target generales a posteriori, denominadas **SysEQ**.
 
 Ello permite separar las diferentes fases: por un lado las irregularidades de la respuesta in room y por otro lado modelar un target psicoacústico general.
 
@@ -28,7 +28,7 @@ Se consideran estandar valores de room gain +6 dB y house att -3 dB, según el e
 
 Pero la curva idónea depende finalmente del tipo de altavoz y de la posición de escucha. En general, a menos importancia del campo semidifuso, menos caída en la "house curve": altavoces muy direccionales, habitación muy absorbente, escucha muy cercana... Y en general, a habitación más grande, menos ganancia en "room gain". 
 
-Es posible controlar su activación con el botón [SysEQ] o con el comando equivalente 'syseq', lo que permite una flexibilidad extra en la fases de evaluación del impacto psicoacústico de estas curvas en la sala.
+Es posible controlar su activación con el botón **[SysEQ]** o con el comando equivalente **`syseq`**, lo que permite una flexibilidad extra en la fases de evaluación del impacto psicoacústico de estas curvas en la sala.
 
 ![SysEQ](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/SysEQ_small.png)
 
