@@ -30,7 +30,7 @@ Pero la curva idónea depende finalmente del tipo de altavoz y de la posición d
 
 Es posible controlar su activación con el botón [SysEQ] o con el comando equivalente 'syseq', lo que permite una flexibilidad extra en la fases de evaluación del impacto psicoacústico de estas curvas en la sala.
 
-![SysEQ](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/SysEQ.png)
+![SysEQ](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/SysEQ_small.png)
 
 # DRC (Digital Room Correction)
 
