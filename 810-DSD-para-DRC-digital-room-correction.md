@@ -2,7 +2,7 @@ Se dispone del script **`RRreq`** para generar un FIR de DRC a partir de una med
 
 El uso de DSD básicamente consiste en tomar una medida IR en punto de escucha, por ejemplo con ARTA guardamos `L.pir`. Luego lo procesamos en Octave con el script de DSD `RRreq`, y obtendremos un archivo `drc-L.pcm` que podremos cargar en la etapa del convolver Brutefir destinada al efecto.
 
-El usuario podrá afinar el alcance de la ecualización editando el correspondiente archivo `L.req` de parametrización del alcance de la EQ que aplicará el script `RRreq`. 
+El usuario podrá afinar el alcance de la ecualización editando el correspondiente archivo `L.req` de parametrización de la EQ que aplicará el script `RRreq`. 
 
 ## Ejemplo de archivo de parametrización DRC de un canal 
 
