@@ -55,7 +55,7 @@ Una vez instalado el S.O., si no lo hemos hecho ya, añadiremos un usuario llama
 
 IMPORTANTE: para lo que sigue (visudo), se recomienda disponer del editor nano:
 
-    sudo apt intall nano
+    sudo apt install nano
 
 Si queremos que el usuario firtro pueda instalar software:
 
