@@ -53,6 +53,10 @@ Una vez instalado el S.O., si no lo hemos hecho ya, añadiremos un usuario llama
 
     sudo adduser firtro
 
+IMPORTANTE: para lo que sigue (visudo), se recomienda disponer del editor nano:
+
+    sudo apt intall nano
+
 Si queremos que el usuario firtro pueda instalar software:
 
     sudo visudo  
