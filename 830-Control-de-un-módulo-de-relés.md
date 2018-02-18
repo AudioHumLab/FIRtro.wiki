@@ -23,6 +23,7 @@ El script usa el [controlador del módulo TOSR04](https://github.com/amorphic/to
 
 Es necesario disponer del módulo `pyserial` de Python:
 
+    sudo apt install python-pip # gestor de paquetes de Python, probablemente ya instalado.
     sudo pip install pyserial
 
 Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
