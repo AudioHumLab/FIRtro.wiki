@@ -25,7 +25,13 @@ En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa 
 
 Paquetes a instalar, mediante apt en Debian:
 
-    sudo apt install octave octave-signal octave-statistics octave-plot
+    sudo apt install octave octave-signal octave-statistics octave-plot gnuplot ghostscript
+
+Nota: parece que recientemente octave-plot no está disponible
+
+Editamos `/Users/miusuario/.octaverc` para que cargue signal al arranque:
+
+    pkg load signal
 
 ## Octave en Mac OS
 
