@@ -33,6 +33,10 @@ Editamos `/Users/miusuario/.octaverc` para que cargue signal al arranque:
 
     pkg load signal
 
+### Octave en la máquina FIRtro
+
+La máquina FIRtro (incluso una pequeña SoC como Raspberry Pi) puede calcular los filtros con DSD, simplemente siguiendo estas instrucciones. Para poder ver las gráficas al momento necesitaremos conectarnos a ella mediante ssh con capacidades XForwarding ssh -X firtro@IPdeFIRtro desde una máquina con un Xserver (Xquartz en MacOS, X11 en Linux, Exceed o Xming en Windows).
+
 ## Octave en Mac OS
 
 Instalar XCode desde la Apple store
