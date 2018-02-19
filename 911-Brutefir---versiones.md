@@ -87,9 +87,9 @@ El resultado será:
     install brutefir /usr/local/bin
     install cli.bflogic eq.bflogic file.bfio alsa.bfio oss.bfio jack.bfio /usr/local/lib/brutefir
     
-#### Finalmente podemos borrar el directorio ~/tmp
+#### Finalmente podemos borrar el código fuente Brutefir descargado
 
     $ cd ~
-    $ rm -r ~/tmp
+    $ rm -r tmp/brutefir*
 
 
