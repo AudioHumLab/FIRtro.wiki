@@ -2,7 +2,7 @@ DSD necesita del lenguage de programación científico Octave.
 
 En realidad, DSD es un conjunto de scripts escritos en Octave, lo que significa que para "ejecutar" DSD, en definitiva deberemos entrar en el entorno de Octave y usar alguno de los scripts de DSD, por ejemplo:
 
-    ~ $ octave
+    ~ $ octave --no-gui
     GNU Octave, version 4.2.1
     
     octave:1> RRxof wo 44100 lp
