@@ -325,7 +325,7 @@ Complemento para lectura resaltada de códigos de programa (como Python):
 Librerias para los programas que usan Jack y ALSA:
 
     sudo apt-get install libjack-jackd2-dev # (o libjack-dev si usamos JACK1)
-    sudo apt-get install libasound2-dev
+    sudo apt-get install libasound2-dev libasound2-plugins
 
 Utilidades para enlazar jackd con tarjetas de sonido adicionales y con la red:
 
