@@ -99,3 +99,4 @@ En **[anexo](https://github.com/AudioHumLab/FIRtro/wiki/804-archivo-brutefir.ini
     hi_r   = system:playback_4              14.0      -1          0
     sw_1   = system:playback_5              12.0      -1          7.3
 
+IMPORTANTE: se recomienda que el mapeo de los graves se realice a system:playback_1/2, debido a que si accidentalmente ocurriera una conexión inesperada en jack, ésta suele ocurrir en los dos primeros puertos de la tarjeta del sistema.
