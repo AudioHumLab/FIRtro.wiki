@@ -10,8 +10,13 @@ Veamos algunos ejemplos:
 
 Deberemos compilar el binario usbrelay según las instrucciones de arriba y lo podremos usar con el script que se facilita a modo de ejemplo en **`/home/firtro/bin_custom.example/ampli.sh`**
 
-Se facilta también el binario ya compilado para Raspberry Pi 3 en `/home/firtro/bin_custom.example/rpi3/usbrelay`
+Podemos optar por usar el binario ya compilado para Raspberry Pi 2/3 que está disponible en
 
+`/home/firtro/bin_custom.example/rpi3/usbrelay`
+
+además deberemos instalar una librería ejecutando 
+
+`sudo apt install libhidapi-libusb0`
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
