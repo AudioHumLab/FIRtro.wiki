@@ -348,8 +348,9 @@ Opc.1)
 Opc.2) 
 
     wget https://netix.dl.sourceforge.net/project/py-jack/py-jack/0.5.2/pyjack-0.5.2.tar.gz
+    tar xvzf pyjack-0.5.2.tar.gz
 
-Descomprimir y ver el README para su instalación (sudo)
+Ver el README para su instalación (sudo)
 
 # 5 Control por IR infrarrojos (LIRC)
 
