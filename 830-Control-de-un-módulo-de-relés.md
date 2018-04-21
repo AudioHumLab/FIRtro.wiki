@@ -6,6 +6,8 @@ Veamos algunos ejemplos:
 
 ## Módulo de relés USB low cost
 
+![ubs relay 2](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/USB%20Relay%202.png)
+
 **https://github.com/darrylb123/usbrelay**
 
 Deberemos compilar el binario usbrelay según las instrucciones de arriba y lo podremos usar con el script que se facilita a modo de ejemplo en **`/home/firtro/bin_custom.example/ampli.sh`**
@@ -17,6 +19,15 @@ Podemos optar por usar el binario ya compilado para Raspberry Pi 2/3 que está d
 además deberemos instalar una librería ejecutando 
 
 `sudo apt install libhidapi-libusb0`
+
+Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
+
+    sudo usermod -G dialout -a <username>
+
+E incluir lo siguiente en `/etc/udev/rules.d/50-usb.rules`:
+
+    # allow access to usb devices for users in dialout group
+    SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
