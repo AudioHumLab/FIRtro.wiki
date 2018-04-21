@@ -20,14 +20,15 @@ además deberemos instalar una librería ejecutando
 
 `sudo apt install libhidapi-libusb0`
 
-Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
+Es necesario habilitar permisos de acceso a USB para el grupo `dialout`:
 
-    sudo usermod -G dialout -a <username>
+    /etc/udev/rules.d/50-usb.rules
+        # allow access to usb devices for users in dialout group
+        SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
 
-E incluir lo siguiente en `/etc/udev/rules.d/50-usb.rules`:
+E incluir al usuario `firtro` en dicho grupo
 
-    # allow access to usb devices for users in dialout group
-    SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
+    sudo usermod -G dialout -a firtro
 
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
@@ -42,14 +43,15 @@ Es necesario disponer del módulo `pyserial` de Python:
     sudo apt install python-pip # gestor de paquetes de Python, probablemente ya instalado.
     sudo pip install pyserial
 
-Es necesario habilitar permisos de acceso a USB para el usuario `firtro`:
+Es necesario habilitar permisos de acceso a USB para el grupo `dialout`:
 
-    sudo usermod -G dialout -a <username>
+    /etc/udev/rules.d/50-usb.rules
+        # allow access to usb devices for users in dialout group
+        SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
 
-E incluir lo siguiente en `/etc/udev/rules.d/50-usb.rules`:
+E incluir al usuario `firtro` en dicho grupo
 
-    # allow access to usb devices for users in dialout group
-    SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
+    sudo usermod -G dialout -a firtro
 
 ### Ejemplo de uso
 
