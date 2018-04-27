@@ -29,6 +29,11 @@ Y el routing en el receptor será el inverso, en concreto en un FIRtro será as�
 
 En este experimento hemos elegido **multicast** (uno-a-varios) para poder recibir en varios receptores conectados a nuestra LAN. También es posible usar zita-njbridge en modo uno-a-uno, ver la man de ayuda.
 
+    Modo uno-a-uno:
+    zita-j2n --chan 2 --16bit destIPaddr udpPort
+    Modo multi-cast uno-a-muchos:
+    zita-j2n --chan 2 --16bit 224.0.0.1 udpPort eth0
+
 
 ## Configuración en el emisor
 
@@ -172,4 +177,3 @@ El archivo `/home/firtro/.asoundrc` sería como el de arriba, pero apuntando hac
 El routing de audio de Spotify sería:
 
     librespot > alsa > alsa2jack_plugin > jack ---> FIRtro
-
