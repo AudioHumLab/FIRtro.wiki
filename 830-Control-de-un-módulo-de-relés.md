@@ -7,6 +7,8 @@ Veamos algunos ejemplos:
 ## Módulo de relés USB low cost
 
 ![usb relay 2 jpg](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/usb%20relay%202.jpg)
+![regleta con reles lowcost](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/regleta-lowcost-con-reles.jpg)
+![wiring](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/regleta-lowcost-cableado.jpg)
 
 **https://github.com/darrylb123/usbrelay**
 
