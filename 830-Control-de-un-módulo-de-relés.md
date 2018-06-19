@@ -10,7 +10,16 @@ Veamos algunos ejemplos:
 ![regleta con reles lowcost](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/regleta-lowcost-con-reles.jpg)
 ![wiring](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/regleta-lowcost-cableado.jpg)
 
+Este módulo de relés se controla con el software `usbrelay` disponible en:
 **https://github.com/darrylb123/usbrelay**
+
+La regleta de la foto se ha intervenido según el esquema del dibujo.
+
+El segundo y tercer zócalos están gobernados por el relé 1 en el circuito NO (normally OPEN), por tanto no tiene tensión en reposo. Ahí van enchufados sendos altavoces activos.
+
+El primer zócalo está gobernado por el relé 2 en el circuito NC (normally closed), por tanto tiene tensión con el circuito en reposo. Ahí se puede conectar por ejemplo una Raspberry Pi.
+
+El script `bin_custom/ampli.sh` actualmente solo gobierna el relé 1, pero se puede adaptar facilmente para gobernar ambos relés.
 
 Deberemos compilar el binario usbrelay según las instrucciones de arriba y lo podremos usar con el script que se facilita a modo de ejemplo en **`/home/firtro/bin_custom.example/ampli.sh`**
 
