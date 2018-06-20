@@ -513,14 +513,14 @@ Sin embargo, el problema puede ser debido a que el directorio decarado en playli
 
 #### NOTA para otros usuarios en un sistema de escritorio:
 
-Es posible que un `USARIO` existente distinto de `firtro` pueda ejecutar FIRtro en su sesión, y también MPD.
-Para ello el `USARIO` debe disponer en su “home” de una copia del archivo original `.mpdconf` de `firtro`, y debidamente modificada apuntando a su propio directorio:
+Es posible que un `USUARIO` existente distinto de `firtro` pueda ejecutar FIRtro en su sesión, y también MPD.
+Para ello el `USUARIO` debe disponer en su “home” de una copia del archivo original `.mpdconf` de `firtro`, y debidamente modificada apuntando a su propio directorio:
 
-    cp /home/firtro/.mpdconf /home/USARIO/.mpdconf
+    cp /home/firtro/.mpdconf /home/USUARIO/.mpdconf
     # Modificamos el archivo reapuntando a nuestro 'home'
-    sed -i -e 's/home\/firtro/home\/USARIO/g' /home/USARIO/.mpdconf
+    sed -i -e 's/home\/firtro/home\/USUARIO/g' /home/USUARIO/.mpdconf
     # Y preparamos nuestro directorio para ser usado por mpd
-    mkdir -p /home/USARIO/.config/mpd/playlists
+    mkdir -p /home/USUARIO/.config/mpd/playlists
 
 ## 7.2 El reproductor multimedia Mplayer
 
