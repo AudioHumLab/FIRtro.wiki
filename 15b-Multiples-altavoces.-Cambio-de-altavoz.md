@@ -6,6 +6,6 @@ Para que FIRtro funcione con alguno de los posibles altavoces que tengamos en **
 
 Para comodidad y uso por ejemplo con un botón de la web de control, se proporcionan dos scripts:
 
-[firtro_change_lspk.sh](https://github.com/AudioHumLab/FIRtro/blob/master/bin_custom.example/firtro_change_lspk.sh)
+[lspk_change.sh](https://github.com/AudioHumLab/FIRtro/blob/master/bin_custom.example/lspk_change.sh)
 
-[firtro_rotate_lspk.sh](https://github.com/AudioHumLab/FIRtro/blob/master/bin_custom.example/firtro_rotate_lspk.sh)
+[lspk_rotate.sh](https://github.com/AudioHumLab/FIRtro/blob/master/bin_custom.example/lspk_rotate.sh)
