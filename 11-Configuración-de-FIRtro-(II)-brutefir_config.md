@@ -30,7 +30,7 @@ Algunas aplicaciones de reproducción como MPD, y otras, vienen diseñadas por d
 
 # Generación automática de `brutefir_config`
 
-Para comodidad, disponemos del script **`brutefir_config.py`** que permite generar de forma automática el archivo `brutefir_config` en la carpeta del altavoz.
+Para comodidad, disponemos del script **`do_brutefir_config.py`** que permite generar de forma automática el archivo `brutefir_config` en la carpeta del altavoz.
 
 El contenido resultante en `brutefir_config` será en función de:
 
