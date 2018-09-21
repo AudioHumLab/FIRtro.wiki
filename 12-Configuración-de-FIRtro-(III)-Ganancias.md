@@ -35,7 +35,7 @@ Podemos ajustar las salidas `filter` de Brutefir. El siguiente ejemplo correspon
         coeff:        "c_lp-hi3";
     };
 
-Los ajustes de atenuación y polaridad expuestos arriba se pueden configurar en el archivo `custom/brutefir.ini` para que la herramienta `brutefir_config.py` genere automáticamente el complejo archivo `brutefir_config` en la carpeta del altavoz.
+Los ajustes de atenuación y polaridad expuestos arriba se pueden configurar en el archivo `custom/brutefir.ini` para que la herramienta `do_brutefir_config.py` genere automáticamente el complejo archivo `brutefir_config` en la carpeta del altavoz.
 
 ## Ajustes en los DAC de la tarjeta de sonido:
 
@@ -56,7 +56,7 @@ También podemos usar ganancias de los DAC distintas de 0 dB, las podemos defini
 
 En cuanto a los pcm de filtros FIR de cruce de vía (también los FIR de drc), éstos tienen una ganancia intrínseca que pudiera ser positiva, dependiendo de cómo se hayan confeccionado, incurriendo entonces en clipping digital a la salida del convolver si no se atenúa de forma controlada. DSD proporciona un valor de ganacia para cada filtro calculado. Ese valor debe trasladarse al parámetro `attenuation` de cada `coeff` declarado en `brutefir_config`, al objeto de que la convolución de ese `coeff` con la señal no resulte en una **salida > 0 dBFS**.
 
-Podemos reflejar ese valor en un archivo .INI acompañando a cada archivo .PCM de filtrado para que la herramienta brutefir_config.py confeccione el archivo de configuración de brutefir automáticamente. Ejemplo:
+Podemos reflejar ese valor en un archivo .INI acompañando a cada archivo .PCM de filtrado para que la herramienta do_brutefir_config.py confeccione el archivo de configuración de brutefir automáticamente. Ejemplo:
 
     lspk/miAltavoz/44100/lp-hi.pcm 
     lspk/miAltavoz/44100/lp-hi.ini
