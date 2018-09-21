@@ -10,7 +10,7 @@ NOTA: en esta aplicación, toda la configuración residirá en un único directo
 
 Esta es una configuración experimental. Por ejemplo, el subwoofer puede ser compartido con uno u otro altavoz, con distintos filtros o delays, o puede ser desactivado, simplemente eligiendo el preset oportuno.
 
-`brutefir_config` generado con el script **`brutefir_config.py`**
+`brutefir_config` generado con el script **`do_brutefir_config.py`**
 
     # ------------------------------
     # ------ GENERAL SETTINGS ------
