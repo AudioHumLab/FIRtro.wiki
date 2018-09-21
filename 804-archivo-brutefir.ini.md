@@ -1,6 +1,6 @@
 # Anexo. El archivo auxiliar ~/custom/brutefir.ini
 
-Este archivo es opcional y sirve de ayuda para confeccionar automáticamente el archivo `brutefir_config` en el directorio de nuestro altavoz con la [herramienta](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-%28II%29-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config) `brutefir_config.py`.
+Este archivo es opcional y sirve de ayuda para confeccionar automáticamente el archivo `brutefir_config` en el directorio de nuestro altavoz con la [herramienta](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-%28II%29-brutefir_config#generaci%C3%B3n-autom%C3%A1tica-de-brutefir_config) `do_brutefir_config.py`.
 
 Ejemplo:
 
