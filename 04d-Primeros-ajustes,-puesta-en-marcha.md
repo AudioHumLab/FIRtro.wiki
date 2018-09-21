@@ -227,17 +227,17 @@ Si queremos probar con un sistema full range (una vía):
 
 Leer la ayuda del script:
 
-    brutefir_config.py -h
+    do_brutefir_config.py -h
 
 Al usar el script con nuestra nueva 'plantilla', se mostrará el resultado en pantalla:
 
-    brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
+    do_brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
 
 **Importante:** Revisar los mensajes.
 
 Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/MiAltavoz/44100/brutefir_config`.
 
-    brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini -w
+    do_brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini -w
 
 ## Uso de nuestro nuevo altavoz
 
