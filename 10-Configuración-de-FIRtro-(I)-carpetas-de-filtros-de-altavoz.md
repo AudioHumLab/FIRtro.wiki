@@ -10,32 +10,19 @@ La carpeta del altavoz debe tener la siguiente estructura básica:
 
     /home/firtro/lspk/mialtavoz/
                            └── 44100/
-                                   ├── drc-1/
-                                   ├── drc-2/ (… etc son opcionales)
 
 Un ejemplo:
 
     firtro@firtro:~$ tree lspk/mialtavoz/
     lspk/mialtavoz/
     ├── 44100
-    │   ├── [brutefir_config]
-    │   ├── drc-1
-    │   │   ├── L escucha_3m.ini
-    │   │   ├── L escucha_3m.pcm
-    │   │   ├── R escucha_3m.ini
-    │   │   └── R escucha_3m.pcm
-    │   ├── drc-1-L.pcm (softlink --->  drc-1/L escucha_3m.pcm )
-    │   ├── drc-1-R.pcm (softlink --->  drc-1/R escucha_3m.pcm )
-    │   ├── drc-2
-    │   │   ├── L escucha_2m.ini
-    │   │   ├── L escucha_2m.pcm
-    │   │   ├── R escucha_2m.ini
-    │   │   └── R escucha_2m.pcm
-    │   ├── drc-2-L.pcm (softlink --->  drc-2/L escucha_2m.pcm )
-    │   ├── drc-2-R.pcm (softlink --->  drc-2/R escucha_2m.pcm )
+    │   ├── brutefir_config
+    │   ├── drc-1-L_prueba1.pcm
+    │   ├── drc-1-R_prueba1.pcm
+    │   ├── drc-2-L_prueba2.pcm
+    │   ├── drc-2-R_prueba2.pcm
     … 
     …
-    │   ├── filters.ini
     │   ├── lp-hi.ini
     │   ├── lp-hi.pcm
     │   ├── lp-lo.ini
@@ -58,11 +45,10 @@ A continuación comentamos **`resaltados`** los archivos que debemos incorporar 
 ### Contenido de la subcarpeta de Fs 44100:
 
 - La colección de archivos **`xxxx.pcm`** de `filtrado de cruce de vías` (o 'full range' para un sistema pasivo) para esta Fs=44100.
-- El archivo **`brutefir_config`**: es complejo y podemos generarlo con la herramienta descrita más adelante.
-- El archivo filters.ini es de uso interno, contiene la lista ordenada de todos los .pcm, es generado automáticamente por la herramienta referida. Sirve para referencia a la hora de confeccionar presets.ini. Muestra la ganancia de cada .pcm para comodidad.
-- Archivos **`xxx.pcm`** de `drc`. Con el fin de ordenar los archivos y de posibilitar un nombrado intuitivo, los .pcm de drc se han separado en subcarpetas. Una herramienta interna genera un _symlink_ para compatibilidad con el mecanismo original de selección de filtros drc (comando drc N, ver la Guia del servidor y comandos.pdf). Ese mecanismo está cubierto actualmente con el mecanismo de selección de presets de usuario que se explica en secciones anteriores.
 
-El nombre de los archivos .pcm de las carpetas de drc deben empezar por L o R para identificar el canal.
+- El archivo **`brutefir_config`**: es complejo y podemos generarlo con la herramienta descrita más adelante.
+
+- Archivos **`xxx.pcm`** de `drc`. El nombre de los archivos para drc debe ser del tipo `drc-N-Cdddddddd.pcm`, siendo `N` un secuencial `1` `2` etc, `C` es el canal (`L` o `R`) y `dddddd` es una cadena descriptiva opcional.
 
 ### Contenido de la carpeta rew:
 
