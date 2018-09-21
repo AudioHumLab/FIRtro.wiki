@@ -74,49 +74,49 @@ Esta es una configuración experimental. Por ejemplo, el subwoofer puede ser com
     # --------------------------------
     
     coeff "c_drc1_L" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-1/L RRreq C5.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-1-L RRreq C5.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.0;
     };
     coeff "c_drc1_R" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-1/R RRreq C5.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-1-R RRreq C5.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.0;
     };
     coeff "c_drc3_L" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-3/L RRreq CD 3.1m.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-3-L RRreq CD 3.1m.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.8;
     };
     coeff "c_drc3_R" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-3/R RRreq CD 3.1m.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-3-R RRreq CD 3.1m.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.0;
     };
     coeff "c_drc2_R" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-2/R RRreq FR_80Hz2nd_emula.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-2-R RRreq FR_80Hz2nd_emula.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.03;
     };
     coeff "c_drc2_L" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-2/L RRreq FR_80Hz2nd_emula.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-2-L RRreq FR_80Hz2nd_emula.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.03;
     };
     coeff "c_drc4_L" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-4/L RRreq CD 3.1m BassOnly.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-4-L RRreq CD 3.1m BassOnly.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.0;
     };
     coeff "c_drc4_R" {
-            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-4/R RRreq CD 3.1m BassOnly.pcm";
+            filename:    "/home/firtro/lspk/c5+cd+rel/44100/drc-4-R RRreq CD 3.1m BassOnly.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: 0.0;
