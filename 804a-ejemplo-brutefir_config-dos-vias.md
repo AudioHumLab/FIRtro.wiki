@@ -64,13 +64,13 @@ Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
     # --------------------------------
     
     coeff "c_drc1_L" {
-            filename:    "/home/firtro/lspk/seasflat/44100/drc-1/L_drc_pba1.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/drc-1-L_prueba.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.0;
     };
     coeff "c_drc1_R" {
-            filename:    "/home/firtro/lspk/seasflat/44100/drc-1/R_drc_pba1.pcm";
+            filename:    "/home/firtro/lspk/seasflat/44100/drc-1-R_prueba.pcm";
             format:      "FLOAT_LE";
             shared_mem:  false;
             attenuation: -1.0;
@@ -165,5 +165,4 @@ Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
             to_outputs:   "hi_R"/6.0/1;
             coeff:        "c_lp-hi1";
     };
-
 
