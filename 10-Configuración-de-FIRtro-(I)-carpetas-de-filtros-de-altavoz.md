@@ -68,6 +68,6 @@ Aquí se encontrarán otros archivos como son las gráficas de los filtros (.png
 
 ### NOTAS: 
 
-- La herramienta brutefir_config.py necesita que cada archivo de filtro .pcm se acompañe de otro .ini conteniendo la ganacia de ese filtro. Ese valor se trasladará al archivo de configuración del convolver Brutefir (brutefir_config). Ver más abajo los **comentarios sobre la ganancia del los FIR**. Esto es debido a que los archivos .pcm no pueden contener metadatos.
+- La herramienta `do_brutefir_config.py` necesita que cada archivo de filtro .pcm se acompañe de otro .ini conteniendo la ganacia de ese filtro. Ese valor se trasladará al archivo de configuración del convolver Brutefir (brutefir_config). Ver más abajo los **comentarios sobre la ganancia del los FIR**. Esto es debido a que los archivos .pcm no pueden contener metadatos.
 
 - Podemos tener tantos .pcm como deseemos, por ejemplo para evaluar distintos filtrados en el altavoz. La funcionalidad presets nos servirá para definir distintas combinaciones seleccionables al vuelo.
