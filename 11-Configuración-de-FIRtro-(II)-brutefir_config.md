@@ -32,42 +32,82 @@ Algunas aplicaciones de reproducción como MPD, y otras, vienen diseñadas por d
 
 Para comodidad, disponemos del script **`do_brutefir_config.py`** que permite generar de forma automática el archivo `brutefir_config` en la carpeta del altavoz.
 
-El contenido resultante en `brutefir_config` será en función de:
+```
+    ~$ do_brutefir_config.py -h
 
-- (1) Un archivo de usuario **`~/custom/brutefir.ini`** que especifica parámetros generales:
+    Construye un archivo 'brutefir_config' para FIRtro.
 
-    - la longitud y particionado de filtros, si se usa dither, etc 
-    - el mapeo de entradas y salidas (VIAS) en JACK, así como la polaridad, atenuación y delays de las salidas.
-    (Ver [apartado](https://github.com/AudioHumLab/FIRtro/wiki/11-Configuraci%C3%B3n-de-FIRtro-(II)-brutefir_config#mapeo-de-v%C3%ADas-configurable-en-custombrutefirini) más abajo)
+    Uso:
+        do_brutefir_config.py lskp/ALTAVOZ  [FS] [-w | -h]
 
-- (2) Y de **la relación de pcms de filtrado que se encuentren en la carpeta del altavoz**. Cada archivo `filtro.pcm` debe acompañarse de un archivo `filtro.ini` que contiene la ganancia del filtro, para ser tenida en cuenta a la hora de declarar los `coeff` en `brutefir_config`.
+            FS          fs por defecto 44100
+            -w          escribe la salida en lspk/ALTAVOZ/FS/brutefir_config
+            -h --help   muestra esta ayuda
 
-También se genera el archivo informativo `~/lspk/altavoz/Fs/filters.ini`, con la clasificación de filtros pcm encontrados y su ganancia.
+    El archivo 'brutefir_config' se construye en función de:
 
-En función de los nombres de archivos de filtro encontrados, se construirá una estructura de filtrado multivía adecuada, o full range en su caso.
+    1. Un archivo de configuración 'lspk/ALTAVOZ/brutefir_config.ini' preparado
+       por el USUARIO que especifica los parámetros necesarios:
 
-## Nombrado de los `archivos.pcm` de filtros FIR
+        - La longitud y particionado de filtros, si se usa dither, etc
 
-Los archivos.pcm deben nombrarse indicando el tipo de filtro, un guión y la vía de corte. Luego puede seguirse un guión bajo y un texto descriptivo, finalizando con `.pcm`:
+        - El MAPEO de entradas y salidas en JACK, así como la polaridad,
+          atenuación y delays de las salidas.
 
-    tt-vv_descriptivo.pcm. 
+    2. La relación de pcms de filtrado que el USUARIO haya depositado
+       en la carpeta de audio altavoz 'lspk/ALTAVOZ/FS'
 
-Por ejemplo
+    Cada .pcm puede acompañarse de un .ini indicando la ganancia del FIR,
+    entonces se incorporará en la declaración 'coeff' correspondiente.
 
-    lp-lo_mi2vias.pcm        paso bajo para ecualizar la via de graves, filtro de fase lineal (lp).
-    lp-hi_mi2vias.pcm        paso alto para ecualizar la vía de agudos, fase lineal.
-    lp-sw_miSub.pcm          paso bajo para ecualizar un subwoofer, fase lineal
-    mp-fr_miCajaPasiva.pcm   paso banda para ecualizar una caja pasiva, fase mínima.
+    Este script hace uso del módulo 'scanfilters.py' que genera el archivo auxiliar
+    'lspk/ALTAVOZ/FS/filters.scan', con la clasificación de filtros pcm encontrados
+    en la carpeta del altavoz.
+
+    Se construirá una estructura de filtrado adecuada en función de los NOMBRES de
+    los archivos .PCM encontrados.
+
+    En caso de encontrar filtros 'sw' para subwoofer se incluirá una etapa de filtrado
+    a partir de la mezcla ponderada de los canales L y R.
+
+    Se priorizan los filtros 'lp' para construir la cadena de filtrado,
+    si no existieran se usarán los 'mp'.
+```
+
+##    REGLAS DE NOMBRADO de archivos pcm:
+
+```
+    Todos los .pcm admiten opcionalmente una cadena '_descriptivo' antes del sufijo '.pcm'
+
+    - pcms de DRC
+
+        drc-N-C.pcm
+        drc-N-C_descriptivo.pcm
+
+        N: secuencial desde 1
+        C: canal 'L' o  'R' al que va destinado
+
+    - pcms de VIAS ordinarias (separadas en cada canal)
+
+        aa-bb.pcm
+        aa-bb-C.pcm                 Opcional para dedicar el pcm a un CANAL
+        aa-bb_descriptivo.pcm
+        aa-bb-C_descriptivo.pcm
+
+        aa: 'lp' 'mp'
+        bb: 'hi' 'mi' 'lo' 'fr'     (fr indica "full range")
+        C:  'L' 'R'                 (opcional)
+
+    - pcms de SUBWOOFER (recibirán la señal de todos los canales)
+
+        aa-sw-ID.pcm
+        aa-sw-ID_descriptivo.pcm
+
+        aa: 'lp' 'mp'
+        ID: identificador         (preferiblemente breve)
+```
 
 Gracias a esta sintaxis, se podrá construir el archivo `brutefir_config` con la cadena de filtros adecuada.
-
-### Subwofers
-
-En caso de encontrar filtros xx-**sw**_xxx.pcm para subwoofer se incluirá automáticamente una etapa de filtrado a partir de la mezcla ponderada de las señales L y R provenientes de la etapa de drc, la misma etapa que proporciona la señal a las etapas de filtrado de vías.
-
-### Altavoces con filtros pasivos o full range
-
-En caso de encontrar filtros xx-**fr**_xxx.pcm, la estructura de filtrado se adaptará a una única via.
 
 ### Ejemplo de pareja de archivos para definir un filtro.
 
