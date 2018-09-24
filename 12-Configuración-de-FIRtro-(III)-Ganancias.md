@@ -1,6 +1,6 @@
 # Comentarios sobre la cadena de ganancias y el nivelado de vías.
 
-Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a `~/custom/brutefir.ini` y a `~/lspk/miAltavoz/44100/brutefir_config`. 
+Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a `lspk/MiAltavoz/brutefir_config.ini` y a `~/lspk/miAltavoz/44100/brutefir_config`. 
 
 Son numerosos los posibles puntos de ajuste de ganacia a nivel de vía:
 
