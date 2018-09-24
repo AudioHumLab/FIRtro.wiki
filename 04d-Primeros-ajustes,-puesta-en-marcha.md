@@ -179,7 +179,9 @@ Cuando queramos definir nuestro altavoz, podemos copiar una de las carpetas de e
 
 ## Ajuste de filtrado `lspk/MiAltavoz`
 
-Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreto en la subcarpeta de la Fs de trabajo.
+Para el funcionamiento de **Brutefir**, debemos disponer de un archivo **`brutefir_config`** en la carpeta del altavoz, en concreto en la subcarpeta de la FS de trabajo:
+
+    lspk/AMiAltavoz/44100/brutefir_config
 
 Las carpetas de altavoces de ejemplo que se proporcionan con filtros `.pcm` y archivo `brutefir_config` ya predefinidos.
 
@@ -195,12 +197,12 @@ Es un archivo complejo, pero podemos generarlo automáticamente en dos fases:
 
 1.- Copiamos una de las 'plantillas' de ejemplo para adaptarla a nuestra configuración de vías
 
-    cp /home/firtro/custom/brutefir_ejemplo2vias.ini /home/firtro/custom/brutefir_MiAltavoz.ini
+    cp lspk/ejemplo2vias/brutefir_config.ini lspk/MiAltavoz/brutefir_config.ini
 
-Y lo editamos `nano /home/firtro/custom/brutefir_MiAltavoz.ini`
+Y lo editamos `nano lspk/MiAltavoz/brutefir_config.ini`
 
     [general]
-    ... ajustes generales incluyendo la Fs ...
+    ... ajustes generales (sin la Fs)
     ...
     [inputs]
     ...
@@ -231,13 +233,13 @@ Leer la ayuda del script:
 
 Al usar el script con nuestra nueva 'plantilla', se mostrará el resultado en pantalla:
 
-    do_brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini
+    do_brutefir_config.py lspk/MiAltavoz/brutefir_config.ini
 
 **Importante:** Revisar los mensajes.
 
 Añadiendo la opción ` -w` escribiremos la configuración visualizada con el mapeo de vías y filtros a usar en el archivo de destino `lspk/MiAltavoz/44100/brutefir_config`.
 
-    do_brutefir_config.py /home/firtro/custom/brutefir_ejemplo2vias.ini -w
+    do_brutefir_config.py lspk/MiAltavoz/brutefir_config.ini -w
 
 ## Uso de nuestro nuevo altavoz
 
