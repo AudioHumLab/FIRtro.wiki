@@ -121,24 +121,24 @@ Se usan 4 puertos de salida de Brutefir mapeados a Jack system:playback_1...4
     
     filter "f_eq_L" {
             from_inputs:  "in_L";
-            to_filters:   "f_drc_L";
+            to_filters:   "f_drc_L", "f_drc_R" ;
             coeff:        "c_eq0";
     };
     filter "f_eq_R" {
             from_inputs:  "in_R";
-            to_filters:   "f_drc_R";
+            to_filters:   "f_drc_L", "f_drc_R" ;
             coeff:        "c_eq1";
     };
     
-    # --- DRC filtering:
+    # --- DRC filtering (se reciben los dos canales para poder hacer MONO):
     
     filter "f_drc_L" {
-            from_filters: "f_eq_L";
+            from_filters: "f_eq_L"//1, "f_eq_R"//0 ;
             to_filters:   "f_lo_L", "f_hi_L";
             coeff:        c_drc1_L;
     };
     filter "f_drc_R" {
-            from_filters: "f_eq_R";
+            from_filters: "f_eq_L"//0, "f_eq_R"//1 ;
             to_filters:   "f_lo_R", "f_hi_R";
             coeff:        c_drc1_R;
     };
