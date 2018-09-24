@@ -1,6 +1,9 @@
 # Comentarios sobre la cadena de ganancias y el nivelado de vías.
 
-Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a `lspk/MiAltavoz/brutefir_config.ini` y a `~/lspk/miAltavoz/44100/brutefir_config`. 
+Este asunto sería objeto de una guía de diseño de sistemas de altavoces activos que excede este texto. Haremos una simple reseña en lo que respecta a 
+
+    `lspk/MiAltavoz/brutefir_config.ini`
+    `lspk/miAltavoz/44100/brutefir_config`
 
 Son numerosos los posibles puntos de ajuste de ganacia a nivel de vía:
 
@@ -32,10 +35,10 @@ Podemos ajustar las salidas `filter` de Brutefir. El siguiente ejemplo correspon
     filter "f_hi_L" {
         from_filters: "f_drc_L";
         to_outputs:   "hi_L"/4.7/-1;
-        coeff:        "c_lp-hi3";
+        coeff:        "c_lp-hi_0";
     };
 
-Los ajustes de atenuación y polaridad expuestos arriba se pueden configurar en el archivo `custom/brutefir.ini` para que la herramienta `do_brutefir_config.py` genere automáticamente el complejo archivo `brutefir_config` en la carpeta del altavoz.
+Los ajustes de atenuación y polaridad expuestos arriba se pueden configurar en el archivo `lspk/MiAltavoz/brutefir_config.ini` para que la herramienta `do_brutefir_config.py` genere automáticamente el complejo archivo `brutefir_config` en la subcarpeta de la FS.
 
 ## Ajustes en los DAC de la tarjeta de sonido:
 
