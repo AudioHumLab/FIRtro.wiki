@@ -62,8 +62,12 @@ Y esto es todo lo necesario.
 
 Si elegimos esta opción debemos considerar lo expuesto en la introducción.
 
-Editar el archivo `sudo nano /etc/rc.local` insertando la orden de arranque de FIRtro:
+Editar el archivo `sudo nano /etc/rc.local` insertando la orden de arranque de FIRtro, normalmente al final antes de `exit 0`:
 
+    #!/bin/sh -e
+    ...
+    ...
+    ...
     su -l firtro -c "/home/firtro/bin/initfirtro.py all" 
     exit 0 
 
