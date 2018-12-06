@@ -22,13 +22,13 @@ Debemos conocer el sistema que tiene nuestro Linux, si tenemos Systemd obtendrem
     systemd 229
     +PAM +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ -LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD -IDN
 
-Si lo anterior no funciona, es porque nuestro sistema tiene el tradiconal System V.
+Si lo anterior no funciona, es porque nuestro sistema tiene el tradicional System V.
 
 La gestion de servicios en System V se realiza con los comandos `update-rc.d` y `service`.
 
 La gestion de servicios en Systemd se realiza con el comando `systemctl`.
 
-Este asunto es complejo y excede esta introducción, pero podemos ver un ejemplo de gestión de servicios en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
+Este asunto es complejo y excede el propósito de esta introducción, pero podemos ver un ejemplo de gestión de servicios en el [apartado de instalación de MPD en FIRtro](https://github.com/AudioHumLab/FIRtro/wiki/04a-Instalación-de-Linux-y-paquetes-para-FIRtro#71-servidor-de-música-mpd-music-player-daemon).
 
 # Autoarranque en una máquina dedicada sin escritorio (black box):
 
