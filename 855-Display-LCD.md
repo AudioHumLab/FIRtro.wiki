@@ -106,8 +106,10 @@ Los pasos básicos serían:
   
 3. Nos situamos en ese directorio y lo configuramos. En principio solo para soportar el USB4ALL
 
+    ```
     ./configure --prefix=/usr/local --enable-drivers=hd44780
     make
+    ```
 
 Lo del --prefix solo hay que tenerlo en cuenta si vamos a realizar la instalación en /usr/local de la máquina (make install). Conviene tomar nota de lo que queda instalado ahí.
 
