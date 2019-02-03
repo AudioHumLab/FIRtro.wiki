@@ -149,7 +149,7 @@ Prepare `/etc/udev/rules.d/50-usb.rules`
 
 And include your user into the `dialout` group:
 
-    sudo usermod -G dialout -a predic
+    sudo usermod -G dialout -a firtro
 
 
 ## 4. Sotfware de clientes
