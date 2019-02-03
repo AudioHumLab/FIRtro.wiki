@@ -72,7 +72,7 @@ Necesitaremos la version del paquete >= 0.5.6, que es la que soporta el USB4ALL.
     Listing... Done
     lcdproc/stable 0.5.7-7 armhf
 
-#### 3.1 Si el paquete disponible es >= 0.5.6
+### 3.1 Si el paquete disponible es >= 0.5.6
 
     sudo apt-get install lcdproc
 
@@ -88,7 +88,7 @@ Ahora ya podemos lanzar el server del LCD que atenderá conexiones de clientes
 
 Esto normalmente se ejecutará al arranque de la máquina, ver cómo más abajo.
 
-#### 3.2 Si el paquete disponible es < 0.5.6 hay que compilar.
+### 3.2 Si el paquete disponible es < 0.5.6 hay que compilar.
    
 Bajar fuentes y compilar. Antes de nada, tenemos dos opciones. Compilar y ejecutar el server a voluntad en ese directorio, o bien compilar e instalar para que los ficheros se copien en los directorios de sistema predeterminados, pudiendo dejar el server como un servicio.
 
@@ -139,6 +139,18 @@ Más info: [lcdproc.sourceforge.net](http://lcdproc.sourceforge.net/docs/current
     ./clients/lcdproc K   (mostrará un reloj)
 
 Vale, si llegamos hasta aqui y funciona, ya hemos pasado lo peor!!
+
+### 3.3 usb4all needs USB permissions
+
+Prepare `/etc/udev/rules.d/50-usb.rules`
+
+    # allow access to usb devices for users in dialout group
+    SUBSYSTEM=="usb", MODE="0666", GROUP="dialout"
+
+And include your user into the `dialout` group:
+
+    sudo usermod -G dialout -a predic
+
 
 ## 4. Sotfware de clientes
 
