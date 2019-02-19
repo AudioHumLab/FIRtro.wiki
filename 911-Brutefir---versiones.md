@@ -68,7 +68,7 @@ Para ver el nombre del archivo a descargar:
 Entonces lo descargaremos así:
 
     $ wget http://www.ludd.luth.se/~torger/files/brutefir-1.0o.tar.gz
-    $ tar -xvzf brutefir-1.0o.tar.gz
+    $ tar xvzf brutefir-1.0o.tar.gz
 
 #### Compilar:
 
