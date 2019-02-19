@@ -92,4 +92,8 @@ El resultado será:
     $ cd ~
     $ rm -r tmp/brutefir*
 
+#### Para usar la nueva versión
 
+ajustaremos en `audio/config`
+
+    brutefir_path: /usr/local/bin/brutefir
