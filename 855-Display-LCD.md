@@ -94,7 +94,11 @@ Esto normalmente se ejecutará al arranque de la máquina, ver cómo más abajo.
 
 **Actualización** 2018: las nuevas versiones > 0.5.7 de paquetes Debian no integran *usb4all*
    
-Bajar fuentes y compilar. Antes de nada, tenemos dos opciones. Compilar y ejecutar el server a voluntad en ese directorio, o bien compilar e instalar para que los ficheros se copien en los directorios de sistema predeterminados, pudiendo dejar el server como un servicio.
+Bajar fuentes 0.5.7 y compilar:
+
+https://sourceforge.net/projects/lcdproc/files/
+
+Antes de nada, tenemos dos opciones. Compilar y ejecutar el server a voluntad en ese directorio, o bien compilar e instalar para que los ficheros se copien en los directorios de sistema predeterminados, pudiendo dejar el server como un servicio.
 
 Los pasos básicos serían:
 
