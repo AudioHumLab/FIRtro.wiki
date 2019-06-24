@@ -41,6 +41,8 @@ E incluir al usuario `firtro` en dicho grupo
 
     sudo usermod -G dialout -a firtro
 
+Reiniciar.
+
 ## Modulo de relés "4 Channel USB/Wireless Relay Module TOSR04"
 
 ![TOSR04](https://github.com/AudioHumLab/FIRtro/blob/master/doc/screenshots/4%20Channel%20USB-Wireless%20Relay%20Module%20TOSR04.jpg)
