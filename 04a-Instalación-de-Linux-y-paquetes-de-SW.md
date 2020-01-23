@@ -59,13 +59,19 @@ IMPORTANTE: para lo que sigue (visudo), se recomienda disponer del editor nano:
 
 Si queremos que el usuario firtro pueda instalar software:
 
-    sudo visudo  
+    EDITOR=nano sudo visudo  
 
 Se abrirá el editor nano y añadimos al final UNA de las siguientes lineas
 
         firtro ALL=(ALL) ALL            #  -> Pide password
 
         firtro ALL=(ALL) NOPASSWD:ALL   #  -> No pide password
+
+#### Permiso especial para que 'firtro' pueda reiniciar la máquina sin password:
+
+        # 'firtro' user can reboot the machine:
+        firtro          ALL=NOPASSWD:/sbin/reboot
+
 
 #### Ajuste automatizado del entorno del usuario `firtro`:
 
