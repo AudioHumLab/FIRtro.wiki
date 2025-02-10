@@ -128,7 +128,7 @@ Es controlada por el script **`~/bin_custom/regleta.py`**.
     esac
     exit 0
 
-3) Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
+3) OBSOLETO Añadir una regla en **`/etc/udev/rules.d/45-regleta.rules`** 
 
     En base a la información de `lsusb`:
     
@@ -138,11 +138,17 @@ Es controlada por el script **`~/bin_custom/regleta.py`**.
         
     `ATTRS{idVendor}=="04b4",ATTRS{idProduct}=="fd13", SUBSYSTEMS=="usb", ACTION=="add",MODE="0666",GROUP="regleteros"`
 
-4) Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
+4) OBSOLETO Crear el grupo `regleteros`, añadiendo al usuario `firtro` y al usuario `www-data` de `apache2` parra poder usar la regleta de enchufes desde la página web:
 
-    `sudo addgroup regleteros`
+    `sudo addgroup MIUSUARIO regleteros`
     `sudo addgroup firtro regleteros`
     `sudo addgroup www-data regleteros`
+
+
+NUEVO en Debian >= 12 el paquete `sispmctl` crea un el grupo `sispmctl` al que tenemos que añadir nuestro usuario:
+
+    sudo usermod -aG sispmctl <your_username>
+
 
 5) Activar el demonio (servicio) en el arranque:
 
